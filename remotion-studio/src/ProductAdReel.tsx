@@ -14,6 +14,8 @@ import {
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { wipe } from "@remotion/transitions/wipe";
 import { slide } from "@remotion/transitions/slide";
+import { flip } from "@remotion/transitions/flip";
+import { clockWipe } from "@remotion/transitions/clock-wipe";
 import { Check, Flame, Ruler, ShoppingBag, Sparkles, Star } from "lucide-react";
 import rawConfig from "./product_config.json";
 import rawTimeline from "./product_timeline.json";
@@ -24,31 +26,53 @@ const cfg = rawConfig as any;
 const timeline = rawTimeline as any;
 const P = cfg.palette;
 const TF: number = timeline.transitionFrames;
+const STYLE = cfg.styleProfile || {
+  theme: "warm_editorial",
+  hookLayout: "top_banner",
+  proofLayout: "glass_bars",
+  editorialLayout: "polaroid_left",
+  colorLayout: "grid_2x2",
+  captionStyle: "pill_dark",
+  transitionPack: "editorial_wipe",
+  letterbox: false,
+};
+
+const isPaperDark = STYLE.theme === "midnight_cinema";
 
 const ProductOverlay: React.FC<{ mode: "dark" | "paper"; label: string }> = ({ mode, label }) => {
-  const isPaper = mode === "paper";
+  const isPaper = mode === "paper" && !isPaperDark;
   return (
     <AbsoluteFill style={{ pointerEvents: "none", zIndex: 50 }}>
+      {STYLE.letterbox && (
+        <>
+          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 118, backgroundColor: "#050608" }} />
+          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 118, backgroundColor: "#050608" }} />
+        </>
+      )}
       <AbsoluteFill
         style={{
           background: isPaper
-            ? "radial-gradient(circle at 50% 50%, transparent 60%, rgba(130, 108, 82, 0.16) 100%)"
-            : "radial-gradient(circle at 50% 45%, transparent 45%, rgba(12, 8, 6, 0.56) 100%)",
+            ? "radial-gradient(circle at 50% 50%, transparent 60%, rgba(130, 108, 82, 0.14) 100%)"
+            : "radial-gradient(circle at 50% 45%, transparent 45%, rgba(8, 6, 6, 0.50) 100%)",
         }}
       />
       <div
         style={{
           position: "absolute",
-          top: 90,
-          left: 60,
-          right: 60,
+          top: STYLE.letterbox ? 46 : 88,
+          left: 56,
+          right: 56,
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
           fontFamily: MONO_FONT,
           fontSize: 21,
           letterSpacing: 2,
-          color: isPaper ? "rgba(29,23,20,0.62)" : "rgba(255,248,240,0.78)",
+          color: STYLE.letterbox
+            ? "rgba(255,255,255,0.75)"
+            : isPaper
+            ? "rgba(20,20,24,0.68)"
+            : "rgba(255,248,240,0.80)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -68,13 +92,180 @@ const ProductOverlay: React.FC<{ mode: "dark" | "paper"; label: string }> = ({ m
   );
 };
 
-/* ---------- SCENE 1: Real Try-On Video Hook ---------- */
+/* ---------- SCENE 1: 3 Hook Layout Variants ---------- */
 const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, karaoke }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const hIn = spring({ frame: frame - 5, fps, config: { damping: 13, stiffness: 175 } });
-  const subIn = spring({ frame: frame - 24, fps, config: { damping: 16, stiffness: 185 } });
+  const hIn = spring({ frame: frame - 4, fps, config: { damping: 12, stiffness: 185 } });
+  const subIn = spring({ frame: frame - 20, fps, config: { damping: 15, stiffness: 190 } });
+  const layout = STYLE.hookLayout;
 
+  if (layout === "split_screen") {
+    return (
+      <AbsoluteFill style={{ backgroundColor: P.paperBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
+        {/* Top 58%: crisp live try-on video */}
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 1120,
+            overflow: "hidden",
+            borderBottom: `6px solid ${P.ink}`,
+          }}
+        >
+          <HandheldCam intensity={6} baseScale={1.04} zoomPerFrame={0.0005}>
+            <OffthreadVideo
+              src={staticFile(sc.videoFile)}
+              startFrom={Math.round((sc.videoStartSec || 0) * fps)}
+              muted
+              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 55%" }}
+            />
+          </HandheldCam>
+          <div
+            style={{
+              position: "absolute",
+              bottom: 24,
+              left: 52,
+              padding: "10px 24px",
+              backgroundColor: P.ink,
+              color: P.highlight,
+              fontFamily: MONO_FONT,
+              fontSize: 24,
+              fontWeight: 900,
+              letterSpacing: 2,
+              transform: `translateY(${(1 - hIn) * 30}px)`,
+            }}
+          >
+            {sc.eyebrow}
+          </div>
+        </div>
+
+        {/* Bottom 42%: high-impact graphic poster block */}
+        <div
+          style={{
+            position: "absolute",
+            top: 1126,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            padding: "44px 56px",
+            backgroundColor: P.paperBg,
+          }}
+        >
+          <div
+            style={{
+              fontSize: 78,
+              fontWeight: 900,
+              color: P.ink,
+              lineHeight: 1.12,
+              letterSpacing: -2,
+              transform: `translateY(${(1 - hIn) * 36}px)`,
+              opacity: Math.min(1, hIn),
+            }}
+          >
+            {sc.headlineLine1}
+            <br />
+            <span style={{ color: P.cta }}>{sc.headlineLine2}</span>
+          </div>
+          <div
+            style={{
+              marginTop: 22,
+              display: "inline-block",
+              padding: "12px 26px",
+              backgroundColor: P.ink,
+              color: "#FFFFFF",
+              fontSize: 28,
+              fontWeight: 800,
+              boxShadow: `6px 6px 0px ${P.cta}`,
+              opacity: Math.min(1, subIn),
+            }}
+          >
+            {sc.subline}
+          </div>
+        </div>
+
+        <ProductOverlay mode="dark" label={sc.label} />
+        <KaraokeCaption lines={karaoke} mode="paper" variant={STYLE.captionStyle} accentColor={P.cta} />
+      </AbsoluteFill>
+    );
+  }
+
+  if (layout === "center_kinetic") {
+    return (
+      <AbsoluteFill style={{ backgroundColor: P.darkBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
+        <HandheldCam intensity={9} baseScale={1.06} zoomPerFrame={0.0006}>
+          <OffthreadVideo
+            src={staticFile(sc.videoFile)}
+            startFrom={Math.round((sc.videoStartSec || 0) * fps)}
+            muted
+            style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.62) contrast(1.08)" }}
+          />
+        </HandheldCam>
+        <AbsoluteFill
+          style={{
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "0 56px 140px",
+            textAlign: "center",
+          }}
+        >
+          <div
+            style={{
+              padding: "12px 28px",
+              borderRadius: 999,
+              backgroundColor: P.cta,
+              color: "#FFFFFF",
+              fontSize: 26,
+              fontWeight: 900,
+              marginBottom: 28,
+              transform: `scale(${0.75 + hIn * 0.25})`,
+              opacity: Math.min(1, hIn),
+            }}
+          >
+            {sc.eyebrow}
+          </div>
+          <div
+            style={{
+              fontSize: 94,
+              fontWeight: 900,
+              color: "#FFFFFF",
+              lineHeight: 1.1,
+              letterSpacing: -3,
+              textShadow: "0 18px 50px rgba(0,0,0,0.75)",
+              transform: `scale(${0.8 + hIn * 0.2})`,
+              opacity: Math.min(1, hIn),
+            }}
+          >
+            {sc.headlineLine1}
+            <br />
+            <span style={{ color: P.highlight }}>{sc.headlineLine2}</span>
+          </div>
+          <div
+            style={{
+              marginTop: 34,
+              padding: "14px 32px",
+              borderRadius: 16,
+              backgroundColor: "rgba(10,12,16,0.72)",
+              backdropFilter: "blur(12px)",
+              border: `1.5px solid ${P.accent}`,
+              fontSize: 32,
+              fontWeight: 800,
+              color: "#FFFFFF",
+              opacity: Math.min(1, subIn),
+            }}
+          >
+            {sc.subline}
+          </div>
+        </AbsoluteFill>
+        <ProductOverlay mode="dark" label={sc.label} />
+        <KaraokeCaption lines={karaoke} mode="dark" variant={STYLE.captionStyle} accentColor={P.highlight} />
+      </AbsoluteFill>
+    );
+  }
+
+  // Default: top_banner
   return (
     <AbsoluteFill style={{ backgroundColor: P.darkBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
       <HandheldCam intensity={7} baseScale={1.03} zoomPerFrame={0.0005}>
@@ -88,10 +279,9 @@ const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(22,16,13,0.72) 0%, rgba(22,16,13,0.08) 36%, rgba(22,16,13,0.18) 65%, rgba(22,16,13,0.88) 100%)",
+            "linear-gradient(180deg, rgba(16,14,13,0.74) 0%, rgba(16,14,13,0.08) 38%, rgba(16,14,13,0.20) 68%, rgba(16,14,13,0.88) 100%)",
         }}
       />
-
       <div
         style={{
           position: "absolute",
@@ -109,12 +299,11 @@ const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
             gap: 10,
             padding: "10px 24px",
             borderRadius: 999,
-            backgroundColor: "rgba(29, 23, 20, 0.78)",
+            backgroundColor: P.surfaceGlass || "rgba(24,19,16,0.8)",
             border: `1.5px solid ${P.accent}`,
             color: P.highlight,
             fontSize: 24,
             fontWeight: 800,
-            letterSpacing: 1.5,
           }}
         >
           <Sparkles size={22} /> {sc.eyebrow}
@@ -140,29 +329,28 @@ const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
             display: "inline-block",
             padding: "12px 24px",
             backgroundColor: "rgba(246, 241, 233, 0.92)",
-            color: P.ink,
+            color: "#141517",
             fontSize: 30,
             fontWeight: 800,
             borderRadius: 12,
             opacity: Math.min(1, subIn),
-            transform: `translateX(${(1 - subIn) * -24}px)`,
           }}
         >
           {sc.subline}
         </div>
       </div>
-
       <ProductOverlay mode="dark" label={sc.label} />
-      <KaraokeCaption lines={karaoke} mode="dark" />
+      <KaraokeCaption lines={karaoke} mode="dark" variant={STYLE.captionStyle} accentColor={P.highlight} />
     </AbsoluteFill>
   );
 };
 
-/* ---------- SCENE 2: Real Fleece-Flip Close-Up + Floating Specs ---------- */
+/* ---------- SCENE 2: 3 Proof Layout Variants ---------- */
 const SceneVideoProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, karaoke }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const headIn = spring({ frame: frame - 4, fps, config: { damping: 14, stiffness: 180 } });
+  const layout = STYLE.proofLayout;
 
   return (
     <AbsoluteFill style={{ backgroundColor: P.darkBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
@@ -178,37 +366,28 @@ const SceneVideoProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, ka
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(22,16,13,0.78) 0%, rgba(22,16,13,0.12) 38%, rgba(22,16,13,0.35) 68%, rgba(22,16,13,0.92) 100%)",
+            "linear-gradient(180deg, rgba(14,12,11,0.78) 0%, rgba(14,12,11,0.12) 38%, rgba(14,12,11,0.34) 68%, rgba(14,12,11,0.92) 100%)",
         }}
       />
 
-      {/* Micro pops for specs */}
-      {[18, 44, 70].map((d) => (
+      {[16, 42, 68].map((d) => (
         <Sequence key={d} from={d} durationInFrames={10}>
           <Audio src={staticFile("audio_product/sfx_pop.wav")} volume={0.36} />
         </Sequence>
       ))}
 
-      <div
-        style={{
-          position: "absolute",
-          top: 175,
-          left: 60,
-          right: 60,
-          opacity: Math.min(1, headIn),
-        }}
-      >
+      <div style={{ position: "absolute", top: 172, left: 56, right: 56, opacity: Math.min(1, headIn) }}>
         <div
           style={{
             display: "inline-flex",
             alignItems: "center",
             gap: 10,
             padding: "10px 24px",
-            borderRadius: 999,
+            borderRadius: layout === "floating_tags" ? 8 : 999,
             backgroundColor: P.cta,
             color: "#FFFFFF",
             fontSize: 25,
-            fontWeight: 800,
+            fontWeight: 900,
           }}
         >
           <Flame size={22} /> {sc.eyebrow}
@@ -226,57 +405,278 @@ const SceneVideoProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, ka
         </div>
       </div>
 
-      {/* Bottom floating frosted glass spec pills above caption */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: 430,
-          left: 56,
-          right: 84,
-          display: "flex",
-          flexDirection: "column",
-          gap: 16,
-        }}
-      >
-        {sc.specs.map((sp: any, idx: number) => {
-          const p = spring({ frame: frame - 18 - idx * 26, fps, config: { damping: 14, stiffness: 185 } });
-          return (
-            <div
-              key={sp.title}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "22px 28px",
-                borderRadius: 22,
-                backgroundColor: "rgba(24, 19, 16, 0.80)",
-                backdropFilter: "blur(14px)",
-                border: `1.5px solid ${P.accent}99`,
-                transform: `translateX(${(1 - p) * -45}px)`,
-                opacity: Math.min(1, p),
-              }}
-            >
-              <span style={{ fontSize: 32, fontWeight: 900, color: P.highlight }}>{sp.title}</span>
-              <span style={{ fontSize: 27, fontWeight: 700, color: "#F7F3EE" }}>{sp.desc}</span>
-            </div>
-          );
-        })}
-      </div>
+      {/* Layout Variant A: Floating staggered comic/brutalist callout tags */}
+      {layout === "floating_tags" && (
+        <div style={{ position: "absolute", top: 470, left: 52, right: 64, display: "flex", flexDirection: "column", gap: 38 }}>
+          {sc.specs.map((sp: any, idx: number) => {
+            const p = spring({ frame: frame - 16 - idx * 26, fps, config: { damping: 12, stiffness: 195 } });
+            const alignRight = idx % 2 === 1;
+            const rot = alignRight ? 2.2 : -2.2;
+            return (
+              <div
+                key={sp.title}
+                style={{
+                  alignSelf: alignRight ? "flex-end" : "flex-start",
+                  padding: "20px 30px",
+                  backgroundColor: idx === 0 ? P.highlight : "#FFFFFF",
+                  color: "#111318",
+                  border: "3px solid #111318",
+                  boxShadow: "8px 8px 0px #111318",
+                  borderRadius: 16,
+                  maxWidth: 680,
+                  transform: `rotate(${rot}deg) scale(${0.75 + p * 0.25})`,
+                  opacity: Math.min(1, p),
+                }}
+              >
+                <div style={{ fontSize: 34, fontWeight: 900 }}>{sp.title}</div>
+                <div style={{ fontSize: 25, fontWeight: 700, marginTop: 4, opacity: 0.85 }}>{sp.desc}</div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Layout Variant B: Crisp bottom card drawer with 3 columns */}
+      {layout === "bottom_sheet" && (
+        <div
+          style={{
+            position: "absolute",
+            bottom: 430,
+            left: 52,
+            right: 52,
+            padding: "30px 26px",
+            borderRadius: 28,
+            backgroundColor: P.paperCard,
+            border: `3px solid ${P.ink}`,
+            boxShadow: "0 24px 60px rgba(0,0,0,0.5)",
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr 1fr",
+            gap: 16,
+          }}
+        >
+          {sc.specs.map((sp: any, idx: number) => {
+            const p = spring({ frame: frame - 16 - idx * 20, fps, config: { damping: 13, stiffness: 185 } });
+            return (
+              <div
+                key={sp.title}
+                style={{
+                  textAlign: "center",
+                  padding: "10px 8px",
+                  borderRight: idx < 2 ? "1.5px solid rgba(20,20,24,0.12)" : "none",
+                  transform: `translateY(${(1 - p) * 24}px)`,
+                  opacity: Math.min(1, p),
+                }}
+              >
+                <div style={{ fontSize: 34, fontWeight: 900, color: P.cta }}>{sp.title}</div>
+                <div style={{ fontSize: 22, fontWeight: 700, color: isPaperDark ? "#E6EAF2" : P.ink, marginTop: 10, lineHeight: 1.35 }}>
+                  {sp.desc}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Layout Variant C: glass_bars */}
+      {layout === "glass_bars" && (
+        <div
+          style={{
+            position: "absolute",
+            bottom: 430,
+            left: 56,
+            right: 84,
+            display: "flex",
+            flexDirection: "column",
+            gap: 16,
+          }}
+        >
+          {sc.specs.map((sp: any, idx: number) => {
+            const p = spring({ frame: frame - 18 - idx * 26, fps, config: { damping: 14, stiffness: 185 } });
+            return (
+              <div
+                key={sp.title}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "22px 28px",
+                  borderRadius: 22,
+                  backgroundColor: P.surfaceGlass || "rgba(24, 19, 16, 0.80)",
+                  backdropFilter: "blur(14px)",
+                  border: `1.5px solid ${P.accent}99`,
+                  transform: `translateX(${(1 - p) * -45}px)`,
+                  opacity: Math.min(1, p),
+                }}
+              >
+                <span style={{ fontSize: 32, fontWeight: 900, color: P.highlight }}>{sp.title}</span>
+                <span style={{ fontSize: 27, fontWeight: 700, color: "#F7F3EE" }}>{sp.desc}</span>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       <ProductOverlay mode="dark" label={sc.label} />
-      <KaraokeCaption lines={karaoke} mode="dark" />
+      <KaraokeCaption lines={karaoke} mode="dark" variant={STYLE.captionStyle} accentColor={P.highlight} />
     </AbsoluteFill>
   );
 };
 
-/* ---------- SCENE 3: Warm Fashion Magazine Tearsheet ---------- */
+/* ---------- SCENE 3: 3 Editorial Layout Variants ---------- */
 const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, karaoke }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-
   const photoIn = spring({ frame: frame - 5, fps, config: { damping: 14, stiffness: 165 } });
-  const hiProg = interpolate(frame, [18, 46], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const hiProg = interpolate(frame, [16, 44], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const layout = STYLE.editorialLayout;
 
+  if (layout === "magazine_hero_top") {
+    return (
+      <AbsoluteFill style={{ backgroundColor: P.paperBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
+        <div style={{ padding: "168px 56px 0", position: "relative", zIndex: 10 }}>
+          {/* Dual side-by-side editorial photographs on top */}
+          <div style={{ display: "grid", gridTemplateColumns: "1.25fr 1fr", gap: 20, marginBottom: 38 }}>
+            <div
+              style={{
+                borderRadius: 24,
+                overflow: "hidden",
+                border: `3px solid ${P.ink}`,
+                boxShadow: `8px 8px 0px ${P.ink}`,
+                height: 540,
+                transform: `scale(${0.92 + photoIn * 0.08})`,
+                opacity: Math.min(1, photoIn),
+              }}
+            >
+              <Img src={staticFile(sc.photoMain)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 40%" }} />
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+              <div
+                style={{
+                  padding: "20px 22px",
+                  borderRadius: 20,
+                  backgroundColor: P.ink,
+                  color: P.highlight,
+                  fontFamily: MONO_FONT,
+                  fontSize: 22,
+                  fontWeight: 900,
+                }}
+              >
+                {sc.issueText}
+                <div style={{ fontSize: 34, color: "#FFFFFF", marginTop: 8 }}>{sc.issueTag}</div>
+              </div>
+              <div
+                style={{
+                  flex: 1,
+                  borderRadius: 20,
+                  overflow: "hidden",
+                  border: `3px solid ${P.ink}`,
+                  backgroundColor: P.paperCard,
+                }}
+              >
+                <Img src={staticFile(sc.detailPhoto)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              </div>
+            </div>
+          </div>
+
+          <div style={{ fontSize: 70, fontWeight: 900, color: P.ink, lineHeight: 1.14, marginBottom: 32 }}>
+            {sc.headlineLine1} · <span style={{ color: P.cta }}>{sc.headlineLine2}</span>
+          </div>
+
+          {/* 3-column crisp bottom cards */}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 18 }}>
+            {sc.points.map((pt: any, idx: number) => {
+              const p = spring({ frame: frame - 22 - idx * 16, fps, config: { damping: 14, stiffness: 185 } });
+              return (
+                <div
+                  key={pt.tag}
+                  style={{
+                    padding: "24px 20px",
+                    borderRadius: 20,
+                    backgroundColor: P.paperCard,
+                    border: `2.5px solid ${P.ink}`,
+                    boxShadow: `6px 6px 0px ${P.ink}`,
+                    transform: `translateY(${(1 - p) * 32}px)`,
+                    opacity: Math.min(1, p),
+                  }}
+                >
+                  <div style={{ fontSize: 22, fontWeight: 900, color: P.cta, marginBottom: 10 }}>{pt.tag}</div>
+                  <div style={{ fontSize: 26, fontWeight: 800, color: isPaperDark ? "#F2F4F8" : P.ink, lineHeight: 1.35 }}>
+                    {pt.title}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <ProductOverlay mode="paper" label={sc.label} />
+        <KaraokeCaption lines={karaoke} mode="paper" variant={STYLE.captionStyle} accentColor={P.cta} />
+      </AbsoluteFill>
+    );
+  }
+
+  if (layout === "swiss_poster") {
+    return (
+      <AbsoluteFill style={{ backgroundColor: P.paperBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
+        <div style={{ padding: "172px 56px 0", position: "relative", zIndex: 10 }}>
+          <div style={{ textAlign: "center", marginBottom: 34 }}>
+            <div style={{ fontFamily: MONO_FONT, fontSize: 24, fontWeight: 800, color: P.cta, letterSpacing: 4 }}>
+              {sc.issueText}
+            </div>
+            <div style={{ marginTop: 14, fontSize: 82, fontWeight: 900, color: P.ink, lineHeight: 1.08, letterSpacing: -2 }}>
+              {sc.headlineLine1}
+              <br />
+              {sc.headlineLine2}
+            </div>
+          </div>
+
+          <div
+            style={{
+              height: 460,
+              borderRadius: 28,
+              overflow: "hidden",
+              border: `4px solid ${P.ink}`,
+              boxShadow: `10px 10px 0px ${P.ink}`,
+              marginBottom: 32,
+              transform: `scale(${0.92 + photoIn * 0.08})`,
+              opacity: Math.min(1, photoIn),
+            }}
+          >
+            <Img src={staticFile(sc.photoMain)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 52%" }} />
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {sc.points.map((pt: any, idx: number) => {
+              const p = spring({ frame: frame - 20 - idx * 18, fps, config: { damping: 14, stiffness: 190 } });
+              return (
+                <div
+                  key={pt.tag}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "20px 28px",
+                    backgroundColor: P.paperCard,
+                    border: `2.5px solid ${P.ink}`,
+                    transform: `translateX(${(1 - p) * -40}px)`,
+                    opacity: Math.min(1, p),
+                  }}
+                >
+                  <span style={{ fontFamily: MONO_FONT, fontSize: 28, fontWeight: 900, color: P.cta }}>
+                    0{idx + 1} · {pt.tag}
+                  </span>
+                  <span style={{ fontSize: 28, fontWeight: 800, color: isPaperDark ? "#F2F4F8" : P.ink }}>{pt.title}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <ProductOverlay mode="paper" label={sc.label} />
+        <KaraokeCaption lines={karaoke} mode="paper" variant={STYLE.captionStyle} accentColor={P.cta} />
+      </AbsoluteFill>
+    );
+  }
+
+  // Default: polaroid_left
   return (
     <AbsoluteFill style={{ backgroundColor: P.paperBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
       <AbsoluteFill
@@ -286,7 +686,6 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
           backgroundSize: "84px 84px",
         }}
       />
-
       <div style={{ padding: "180px 60px 0", position: "relative", zIndex: 10 }}>
         <div
           style={{
@@ -326,7 +725,6 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
           </span>
         </div>
 
-        {/* Lookbook photo + detail inset + 3 editorial cards */}
         <div style={{ marginTop: 38, display: "flex", gap: 26, alignItems: "flex-start" }}>
           <div style={{ width: 375, flexShrink: 0 }}>
             <div
@@ -338,36 +736,24 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
                 opacity: Math.min(1, photoIn),
               }}
             >
-              <Img
-                src={staticFile(sc.photoMain)}
-                style={{ width: "100%", height: 500, objectFit: "cover", objectPosition: "center 35%" }}
-              />
-              <div
-                style={{
-                  marginTop: 10,
-                  fontFamily: MONO_FONT,
-                  fontSize: 17,
-                  color: "#6B625C",
-                  textAlign: "center",
-                }}
-              >
+              <Img src={staticFile(sc.photoMain)} style={{ width: "100%", height: 500, objectFit: "cover", objectPosition: "center 35%" }} />
+              <div style={{ marginTop: 10, fontFamily: MONO_FONT, fontSize: 17, color: "#6B625C", textAlign: "center" }}>
                 {sc.photoCaption}
               </div>
             </div>
-            {/* Waistband detail card tucked below */}
             <div
               style={{
                 marginTop: 22,
                 border: `2px solid ${P.ink}`,
                 backgroundColor: "#FFFFFF",
                 padding: 10,
-                boxShadow: "6px 6px 0px #1D1714",
+                boxShadow: `6px 6px 0px ${P.ink}`,
                 opacity: Math.min(1, photoIn),
               }}
             >
               <Img src={staticFile(sc.detailPhoto)} style={{ width: "100%", height: 155, objectFit: "cover" }} />
-              <div style={{ marginTop: 8, fontSize: 20, fontWeight: 800, color: P.ink, textAlign: "center" }}>
-                宽边高弹松紧腰实拍
+              <div style={{ marginTop: 8, fontSize: 20, fontWeight: 800, color: "#141517", textAlign: "center" }}>
+                细节实拍特写
               </div>
             </div>
           </div>
@@ -382,7 +768,7 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
                     padding: "26px 26px",
                     backgroundColor: P.paperCard,
                     border: `2.5px solid ${P.ink}`,
-                    boxShadow: "7px 7px 0px #1D1714",
+                    boxShadow: `7px 7px 0px ${P.ink}`,
                     transform: `translateX(${(1 - p) * 45}px)`,
                     opacity: Math.min(1, p),
                   }}
@@ -400,34 +786,32 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
                   >
                     {pt.tag}
                   </div>
-                  <div style={{ fontSize: 31, fontWeight: 900, color: P.ink, lineHeight: 1.32 }}>{pt.title}</div>
+                  <div style={{ fontSize: 31, fontWeight: 900, color: isPaperDark ? "#F2F4F8" : P.ink, lineHeight: 1.32 }}>{pt.title}</div>
                 </div>
               );
             })}
           </div>
         </div>
       </div>
-
       <ProductOverlay mode="paper" label={sc.label} />
-      <KaraokeCaption lines={karaoke} mode="paper" />
+      <KaraokeCaption lines={karaoke} mode="paper" variant={STYLE.captionStyle} accentColor={P.cta} />
     </AbsoluteFill>
   );
 };
 
-/* ---------- SCENE 4: 4-Color Lookbook Grid + Height Size Guide ---------- */
+/* ---------- SCENE 4: 3 Color-Showcase Layout Variants ---------- */
 const SceneColorGrid: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, karaoke }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-
   const headIn = spring({ frame: frame - 3, fps, config: { damping: 16, stiffness: 180 } });
-  const guideIn = spring({ frame: frame - 82, fps, config: { damping: 13, stiffness: 175 } });
+  const guideIn = spring({ frame: frame - 78, fps, config: { damping: 13, stiffness: 175 } });
+  const layout = STYLE.colorLayout;
 
   return (
     <AbsoluteFill style={{ backgroundColor: P.darkBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
       <AbsoluteFill
         style={{
-          background:
-            "radial-gradient(circle at 80% 15%, rgba(232, 168, 107, 0.22) 0%, transparent 55%), radial-gradient(circle at 15% 85%, rgba(217, 83, 56, 0.16) 0%, transparent 55%)",
+          background: `radial-gradient(circle at 80% 15%, ${P.accent}33 0%, transparent 55%), radial-gradient(circle at 15% 85%, ${P.cta}26 0%, transparent 55%)`,
         }}
       />
 
@@ -437,67 +821,186 @@ const SceneColorGrid: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
         </Sequence>
       ))}
 
-      <div style={{ padding: "178px 56px 0", position: "relative", zIndex: 10 }}>
-        <div style={{ marginBottom: 30, opacity: Math.min(1, headIn) }}>
+      <div style={{ padding: "172px 52px 0", position: "relative", zIndex: 10 }}>
+        <div style={{ marginBottom: 28, opacity: Math.min(1, headIn) }}>
           <div style={{ fontFamily: MONO_FONT, fontSize: 24, fontWeight: 800, color: P.accent, letterSpacing: 2.5 }}>
             {sc.eyebrow}
           </div>
-          <div style={{ marginTop: 10, fontSize: 60, fontWeight: 900, color: "#FFFFFF" }}>{sc.headline}</div>
+          <div style={{ marginTop: 10, fontSize: 58, fontWeight: 900, color: "#FFFFFF" }}>{sc.headline}</div>
         </div>
 
-        {/* 2x2 real try-on lookbook grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
-          {sc.colors.map((c: any, idx: number) => {
-            const p = spring({ frame: frame - 14 - idx * 14, fps, config: { damping: 13, stiffness: 185 } });
-            return (
-              <div
-                key={c.name}
-                style={{
-                  borderRadius: 24,
-                  overflow: "hidden",
-                  backgroundColor: "#211B18",
-                  border: `2px solid ${P.accent}55`,
-                  boxShadow: "0 18px 42px rgba(0,0,0,0.45)",
-                  transform: `scale(${0.86 + p * 0.14})`,
-                  opacity: Math.min(1, p),
-                }}
-              >
-                <Img
-                  src={staticFile(c.image)}
-                  style={{ width: "100%", height: 360, objectFit: "cover", objectPosition: c.objectPos || "center 65%" }}
-                />
+        {/* Layout Variant A: 4 Tall Vertical Fashion Runway Strips! */}
+        {layout === "vertical_strips" && (
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 14 }}>
+            {sc.colors.map((c: any, idx: number) => {
+              const p = spring({ frame: frame - 12 - idx * 14, fps, config: { damping: 13, stiffness: 180 } });
+              return (
                 <div
+                  key={c.name}
                   style={{
-                    padding: "14px 20px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
+                    height: 780,
+                    borderRadius: 24,
+                    overflow: "hidden",
+                    position: "relative",
+                    border: `2.5px solid ${P.accent}77`,
+                    transform: `translateY(${(1 - p) * (idx % 2 === 0 ? 80 : -80)}px)`,
+                    opacity: Math.min(1, p),
                   }}
                 >
-                  <span style={{ fontSize: 30, fontWeight: 900, color: "#FFFFFF" }}>{c.name}</span>
+                  <Img
+                    src={staticFile(c.image)}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: c.objectPos || "center 70%" }}
+                  />
                   <div
                     style={{
-                      width: 28,
-                      height: 28,
-                      borderRadius: "50%",
-                      backgroundColor: c.swatch,
-                      border: "2.5px solid #FFFFFF",
+                      position: "absolute",
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      padding: "48px 12px 20px",
+                      background: "linear-gradient(180deg, transparent 0%, rgba(10,10,12,0.92) 70%)",
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      gap: 10,
                     }}
-                  />
+                  >
+                    <div
+                      style={{
+                        width: 28,
+                        height: 28,
+                        borderRadius: "50%",
+                        backgroundColor: c.swatch,
+                        border: "2.5px solid #FFFFFF",
+                      }}
+                    />
+                    <span style={{ fontSize: 26, fontWeight: 900, color: "#FFFFFF", textAlign: "center" }}>
+                      {c.name}
+                    </span>
+                  </div>
                 </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Layout Variant B: 1 Huge Hero Color + 3 Bottom Thumbs */}
+        {layout === "featured_plus_3" && (
+          <div>
+            <div
+              style={{
+                height: 490,
+                borderRadius: 26,
+                overflow: "hidden",
+                position: "relative",
+                border: `3px solid ${P.highlight}`,
+                marginBottom: 18,
+              }}
+            >
+              <Img
+                src={staticFile(sc.colors[0].image)}
+                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: sc.colors[0].objectPos || "center 65%" }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  bottom: 20,
+                  left: 24,
+                  padding: "10px 24px",
+                  borderRadius: 999,
+                  backgroundColor: P.highlight,
+                  color: "#111318",
+                  fontSize: 28,
+                  fontWeight: 900,
+                }}
+              >
+                主推色 · {sc.colors[0].name}
               </div>
-            );
-          })}
-        </div>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
+              {sc.colors.slice(1).map((c: any, idx: number) => {
+                const p = spring({ frame: frame - 26 - idx * 14, fps, config: { damping: 14, stiffness: 185 } });
+                return (
+                  <div
+                    key={c.name}
+                    style={{
+                      borderRadius: 20,
+                      overflow: "hidden",
+                      border: `2px solid ${P.accent}66`,
+                      backgroundColor: "#1D1B1A",
+                      transform: `translateY(${(1 - p) * 32}px)`,
+                      opacity: Math.min(1, p),
+                    }}
+                  >
+                    <Img
+                      src={staticFile(c.image)}
+                      style={{ width: "100%", height: 240, objectFit: "cover", objectPosition: c.objectPos || "center 78%" }}
+                    />
+                    <div style={{ padding: "10px 12px", fontSize: 24, fontWeight: 800, color: "#FFFFFF", textAlign: "center" }}>
+                      {c.name}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Layout Variant C: grid_2x2 */}
+        {layout === "grid_2x2" && (
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+            {sc.colors.map((c: any, idx: number) => {
+              const p = spring({ frame: frame - 14 - idx * 14, fps, config: { damping: 13, stiffness: 185 } });
+              return (
+                <div
+                  key={c.name}
+                  style={{
+                    borderRadius: 24,
+                    overflow: "hidden",
+                    backgroundColor: "#211B18",
+                    border: `2px solid ${P.accent}55`,
+                    boxShadow: "0 18px 42px rgba(0,0,0,0.45)",
+                    transform: `scale(${0.86 + p * 0.14})`,
+                    opacity: Math.min(1, p),
+                  }}
+                >
+                  <Img
+                    src={staticFile(c.image)}
+                    style={{ width: "100%", height: 360, objectFit: "cover", objectPosition: c.objectPos || "center 65%" }}
+                  />
+                  <div
+                    style={{
+                      padding: "14px 20px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <span style={{ fontSize: 30, fontWeight: 900, color: "#FFFFFF" }}>{c.name}</span>
+                    <div
+                      style={{
+                        width: 28,
+                        height: 28,
+                        borderRadius: "50%",
+                        backgroundColor: c.swatch,
+                        border: "2.5px solid #FFFFFF",
+                      }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
 
         {/* Height-based length picker bar */}
         <div
           style={{
-            marginTop: 28,
+            marginTop: 26,
             display: "grid",
             gridTemplateColumns: "1fr 1fr",
             gap: 18,
-            transform: `translateY(${(1 - guideIn) * 26}px)`,
+            transform: `translateY(${(1 - guideIn) * 24}px)`,
             opacity: Math.min(1, guideIn),
           }}
         >
@@ -505,9 +1008,9 @@ const SceneColorGrid: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
             <div
               key={sg.range}
               style={{
-                padding: "20px 22px",
-                borderRadius: 20,
-                backgroundColor: idx === 0 ? "rgba(232,168,107,0.18)" : "rgba(217,83,56,0.18)",
+                padding: "18px 22px",
+                borderRadius: 18,
+                backgroundColor: idx === 0 ? `${P.accent}24` : `${P.cta}26`,
                 border: `1.5px solid ${idx === 0 ? P.accent : P.cta}`,
               }}
             >
@@ -531,7 +1034,7 @@ const SceneColorGrid: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
       </div>
 
       <ProductOverlay mode="dark" label={sc.label} />
-      <KaraokeCaption lines={karaoke} mode="dark" />
+      <KaraokeCaption lines={karaoke} mode="dark" variant={STYLE.captionStyle} accentColor={P.highlight} />
     </AbsoluteFill>
   );
 };
@@ -555,7 +1058,7 @@ const SceneSocialProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, k
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(22,16,13,0.74) 0%, rgba(22,16,13,0.10) 38%, rgba(22,16,13,0.28) 66%, rgba(22,16,13,0.90) 100%)",
+            "linear-gradient(180deg, rgba(16,14,13,0.74) 0%, rgba(16,14,13,0.10) 38%, rgba(16,14,13,0.28) 66%, rgba(16,14,13,0.90) 100%)",
         }}
       />
 
@@ -567,7 +1070,7 @@ const SceneSocialProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, k
             gap: 8,
             padding: "10px 22px",
             borderRadius: 999,
-            backgroundColor: "rgba(29,23,20,0.82)",
+            backgroundColor: P.surfaceGlass || "rgba(24,19,16,0.82)",
             border: `1.5px solid ${P.highlight}`,
             color: P.highlight,
             fontSize: 24,
@@ -589,7 +1092,6 @@ const SceneSocialProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, k
         </div>
       </div>
 
-      {/* 3 clean glass proof stats */}
       <div
         style={{
           position: "absolute",
@@ -609,7 +1111,7 @@ const SceneSocialProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, k
               style={{
                 padding: "24px 16px",
                 borderRadius: 22,
-                backgroundColor: "rgba(22, 17, 14, 0.82)",
+                backgroundColor: P.surfaceGlass || "rgba(22, 17, 14, 0.82)",
                 backdropFilter: "blur(14px)",
                 border: `1.5px solid ${P.accent}99`,
                 textAlign: "center",
@@ -625,16 +1127,15 @@ const SceneSocialProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, k
       </div>
 
       <ProductOverlay mode="dark" label={sc.label} />
-      <KaraokeCaption lines={karaoke} mode="dark" />
+      <KaraokeCaption lines={karaoke} mode="dark" variant={STYLE.captionStyle} accentColor={P.highlight} />
     </AbsoluteFill>
   );
 };
 
-/* ---------- SCENE 6: Warm Luxury Shopping CTA ---------- */
+/* ---------- SCENE 6: Shopping CTA ---------- */
 const SceneOutroCTA: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, karaoke }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-
   const cardIn = spring({ frame: frame - 6, fps, config: { damping: 13, stiffness: 165 } });
   const btnIn = spring({ frame: frame - 24, fps, config: { damping: 11, stiffness: 190 } });
   const pulse = 1 + Math.sin(frame * 0.15) * 0.032;
@@ -644,13 +1145,13 @@ const SceneOutroCTA: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kara
       <HandheldCam intensity={6} baseScale={1.04} zoomPerFrame={0.0006}>
         <Img
           src={staticFile(sc.bgImage)}
-          style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.48) contrast(1.06)" }}
+          style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.46) contrast(1.06)" }}
         />
       </HandheldCam>
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(22,16,13,0.55) 0%, rgba(22,16,13,0.32) 45%, rgba(22,16,13,0.92) 100%)",
+            "linear-gradient(180deg, rgba(16,14,13,0.55) 0%, rgba(16,14,13,0.32) 45%, rgba(16,14,13,0.92) 100%)",
         }}
       />
 
@@ -659,10 +1160,10 @@ const SceneOutroCTA: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kara
           style={{
             width: "100%",
             padding: "52px 44px",
-            borderRadius: 36,
-            backgroundColor: "rgba(24, 18, 15, 0.82)",
+            borderRadius: STYLE.theme === "brutalist_pop" ? 20 : 36,
+            backgroundColor: P.surfaceGlass || "rgba(24, 18, 15, 0.82)",
             backdropFilter: "blur(20px)",
-            border: `2px solid ${P.accent}AA`,
+            border: `${STYLE.theme === "brutalist_pop" ? 3 : 2}px solid ${P.accent}`,
             boxShadow: "0 28px 80px rgba(0,0,0,0.58)",
             textAlign: "center",
             transform: `scale(${0.86 + cardIn * 0.14})`,
@@ -684,9 +1185,9 @@ const SceneOutroCTA: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kara
               alignItems: "center",
               gap: 14,
               padding: "26px 52px",
-              borderRadius: 999,
-              background: `linear-gradient(90deg, ${P.cta}, #E87846)`,
-              boxShadow: "0 18px 50px rgba(217, 83, 56, 0.45)",
+              borderRadius: STYLE.theme === "brutalist_pop" ? 16 : 999,
+              backgroundColor: P.cta,
+              boxShadow: `0 18px 50px ${P.cta}77`,
               color: "#FFFFFF",
               fontSize: 40,
               fontWeight: 900,
@@ -698,15 +1199,7 @@ const SceneOutroCTA: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kara
             <span>{sc.ctaText}</span>
           </div>
 
-          <div
-            style={{
-              marginTop: 40,
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: 14,
-            }}
-          >
+          <div style={{ marginTop: 40, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 14 }}>
             {sc.perks.map((pk: string) => (
               <div
                 key={pk}
@@ -731,10 +1224,31 @@ const SceneOutroCTA: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kara
       </AbsoluteFill>
 
       <ProductOverlay mode="dark" label={sc.label} />
-      <KaraokeCaption lines={karaoke} mode="dark" />
+      <KaraokeCaption lines={karaoke} mode="dark" variant={STYLE.captionStyle} accentColor={P.highlight} />
     </AbsoluteFill>
   );
 };
+
+function pickTransition(pack: string, idx: number): any {
+  if (pack === "flip_pop") {
+    return idx % 2 === 0 ? flip({ direction: "from-left" }) : clockWipe({ width: 1080, height: 1920 });
+  }
+  if (pack === "kinetic_slide") {
+    const dirs = ["from-right", "from-bottom", "from-left", "from-top"] as const;
+    return slide({ direction: dirs[idx % dirs.length] });
+  }
+  if (pack === "mixed_dynamic") {
+    const list: any[] = [
+      slide({ direction: "from-bottom" }),
+      flip({ direction: "from-right" }),
+      wipe({ direction: "from-left" }),
+      clockWipe({ width: 1080, height: 1920 }),
+      slide({ direction: "from-top" }),
+    ];
+    return list[idx % list.length];
+  }
+  return idx % 2 === 0 ? wipe({ direction: "from-left" }) : slide({ direction: "from-bottom" });
+}
 
 export const ProductAdReel: React.FC = () => {
   const scenesMeta = timeline.scenes as any[];
@@ -771,10 +1285,7 @@ export const ProductAdReel: React.FC = () => {
         {cfg.scenes.map((sc: any, idx: number) => {
           const meta = scenesMeta[idx];
           const isLast = idx === cfg.scenes.length - 1;
-          const presentation: any =
-            idx % 2 === 0
-              ? wipe({ direction: "from-left" })
-              : slide({ direction: "from-bottom" });
+          const presentation = pickTransition(STYLE.transitionPack, idx);
           return (
             <React.Fragment key={sc.id}>
               <TransitionSeries.Sequence durationInFrames={meta.durationInFrames}>

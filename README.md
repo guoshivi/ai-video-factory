@@ -53,7 +53,8 @@ cd remotion-studio && npm run studio
 
 | 版本 | Composition / 脚本 | 视觉与技术特点 |
 | --- | --- | --- |
-| **v0.4 通用商品 JSON 带货引擎（最新）** | `ProductAdReel` + `ProductCover3x4` (`./render_product.sh`) | **零改 React 代码**：编辑 `src/product_config.json` 即可换品、换色板、换女声/男声配音；支持嵌入实拍试穿视频 + 暖白杂志版型页 + 4 色图鉴 + 身高尺码指南 + 3:4 带货封面 |
+| **v0.5 多风格真随机引擎（最新）** | `./render_product.sh --randomize` (`scripts/randomize_style.py`) | **告别千篇一律**：4 套主题（暖白杂志 / 电光黄潮牌 / 极简画廊 / 暗夜胶片）× 每场 3 套构图（分屏/居中/顶栏、悬浮气泡/底部抽屉/毛玻璃、4 竖条 T 台色板/2×2/主推+3）× 4 种字幕风格 × 4 套转场（3D `flip` / `clockWipe` / `wipe` / `slide`）× 3 种封面构图 × 多 BGM/音色真随机组合 |
+| **v0.4 通用商品 JSON 带货引擎** | `ProductAdReel` + `ProductCover3x4` (`./render_product.sh`) | **零改 React 代码**：编辑 `src/product_config.json` 即可换品、换色板、换配音并输出 3:4 带货封面 |
 | **v0.3 电影杂志风** | `EditorialCinemaReel` + `Cover3x4` (`./render_cinema.sh`) | 实拍视频 B-roll + 暖白杂志纸反差 + 1 商品 3 种广告质感快切 + 真电子配乐闪避 + 逐词卡点字幕 + 自动出 3:4 封面 |
 | **v0.2 电商×AI 双飞轮版** | `CombineReel` (`npm run audio:reel && npm run render:reel`) | 6 场暗黑科技风动效（1→10 钩子、预算条、双飞轮、1 变 3 手机赛马卡、效率记分卡、CTA） |
 | **v0.1 架构展示 & 极速烟测** | `ShowcaseVideo` (`./render_showcase.sh`) & `scripts/render_demo.py` | 4 层架构动效演示；以及纯 Python + Pillow + FFmpeg 5 秒极速出片烟测 |

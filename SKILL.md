@@ -22,7 +22,7 @@ Run all commands from the repository root (`<repo-root>`).
 
 1. **Brief & Visual Contrast Plan (Gate 0–1)**
    - Confirm target platform (Douyin / Xiaohongshu / Bilibili / Shorts), hook angle (first 3 seconds), and whether real product photos or B-roll clips are supplied (place private assets in `local_projects/` or `remotion-studio/public/media/`).
-   - Never make 6 consecutive identical dark-mode UI slides. Alternate visual worlds: **real video B-roll → warm magazine paper (`#F4EFE6`) → full-bleed product photography → frosted glass over footage**.
+   - **Anti-Template Randomizer (v0.5)**: Before rendering a new variation or new product, run `python3 remotion-studio/scripts/randomize_style.py --avoid-current` (or `./render_product.sh --randomize`) to roll a fresh theme (`warm_editorial` / `brutalist_pop` / `minimal_gallery` / `midnight_cinema`), per-scene layouts (`split_screen`, `floating_tags`, `magazine_hero_top`, `vertical_strips`, etc.), caption style (`bold_stroke`, `highlight_tape`, `pill_dark`, `minimal_cinema`), transitions (`flip`, `clockWipe`, `wipe`, `slide`), cover layout (`full_bleed_inset`, `collage_triptych`, `brutalist_poster`), BGM, and voice.
    - Keep captions and key visuals inside vertical safe zones (`top >= 150px`, `bottom >= 240px`, right margin clear of platform action buttons).
 
 2. **Audio & Word-Level Timing First (Gate 2)**

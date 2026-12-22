@@ -7,26 +7,170 @@ import { FONT_FAMILY, MONO_FONT } from "./theme";
 const cfg = rawConfig as any;
 const cov = cfg.cover;
 const P = cfg.palette;
+const STYLE = cfg.styleProfile || { coverLayout: "full_bleed_inset" };
 
-/** Generic JSON-driven 3:4 High-CTR Fashion/Product Cover (1242x1660) */
+/** 3 distinct 3:4 High-CTR Cover layouts driven by styleProfile.coverLayout */
 export const ProductCover: React.FC = () => {
+  const layout = STYLE.coverLayout;
+
+  // Cover Variant 1: 3-Photo Magazine Collage + Bold Center Belly-Band
+  if (layout === "collage_triptych") {
+    const colorScene = cfg.scenes.find((s: any) => s.type === "color_grid");
+    const img2 = colorScene?.colors?.[1]?.image || cov.insetImage;
+    const img3 = cov.insetImage;
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: P.paperBg, fontFamily: FONT_FAMILY, overflow: "hidden", padding: 36 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1.25fr 1fr", gap: 22, height: "100%" }}>
+          {/* Tall left hero */}
+          <div style={{ borderRadius: 26, overflow: "hidden", border: `4px solid ${P.ink}`, position: "relative" }}>
+            <Img src={staticFile(cov.heroImage)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 35%" }} />
+          </div>
+          {/* Right 2 stacked lookbook & fleece detail */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+            <div style={{ flex: 1, borderRadius: 26, overflow: "hidden", border: `4px solid ${P.ink}` }}>
+              <Img src={staticFile(img2)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 78%" }} />
+            </div>
+            <div style={{ flex: 1, borderRadius: 26, overflow: "hidden", border: `4px solid ${P.ink}`, position: "relative" }}>
+              <Img src={staticFile(img3)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 45%" }} />
+              <div
+                style={{
+                  position: "absolute",
+                  bottom: 16,
+                  left: 16,
+                  right: 16,
+                  padding: "10px 0",
+                  backgroundColor: P.ink,
+                  color: P.highlight,
+                  fontSize: 26,
+                  fontWeight: 900,
+                  textAlign: "center",
+                }}
+              >
+                {cov.insetTag}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bold editorial belly-band title cutting across lower third (always high-contrast obsidian) */}
+        <div
+          style={{
+            position: "absolute",
+            left: 52,
+            right: 52,
+            bottom: 84,
+            padding: "36px 42px",
+            backgroundColor: "#111318",
+            border: `4px solid ${P.highlight}`,
+            boxShadow: `14px 14px 0px ${P.cta}`,
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
+            <span style={{ padding: "8px 20px", backgroundColor: P.highlight, color: "#111318", fontSize: 28, fontWeight: 900 }}>
+              {cov.topLabel}
+            </span>
+            <span style={{ padding: "8px 20px", backgroundColor: P.cta, color: "#FFFFFF", fontFamily: MONO_FONT, fontSize: 26, fontWeight: 900 }}>
+              {cov.badge}
+            </span>
+          </div>
+          <div style={{ fontSize: 82, fontWeight: 900, color: "#FFFFFF", lineHeight: 1.12, letterSpacing: -2 }}>
+            {cov.headlineLine1}
+            <br />
+            <span style={{ color: P.highlight }}>{cov.headlineLine2}</span>
+          </div>
+          <div style={{ marginTop: 18, fontSize: 30, fontWeight: 700, color: "#E2DDD6" }}>{cov.subline}</div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // Cover Variant 2: High-Impact Brutalist Pop Poster
+  if (layout === "brutalist_poster") {
+    return (
+      <AbsoluteFill style={{ backgroundColor: P.paperBg, fontFamily: FONT_FAMILY, overflow: "hidden", padding: 48 }}>
+        {/* Giant top yellow/paper masthead */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
+          <div style={{ fontFamily: MONO_FONT, fontSize: 28, fontWeight: 900, color: P.ink, letterSpacing: 2 }}>
+            ★ {cov.eyebrow}
+          </div>
+          <div style={{ padding: "10px 24px", backgroundColor: P.cta, color: "#FFFFFF", fontSize: 28, fontWeight: 900 }}>
+            {cov.badge}
+          </div>
+        </div>
+
+        <div style={{ fontSize: 102, fontWeight: 900, color: P.ink, lineHeight: 1.04, letterSpacing: -3, marginBottom: 30 }}>
+          {cov.headlineLine1}
+          <br />
+          <span style={{ backgroundColor: P.ink, color: P.highlight, padding: "2px 18px", display: "inline-block", marginTop: 8 }}>
+            {cov.headlineLine2}
+          </span>
+        </div>
+
+        {/* Framed photo + overlapping fleece circle */}
+        <div
+          style={{
+            position: "relative",
+            flex: 1,
+            height: 980,
+            border: `6px solid ${P.ink}`,
+            boxShadow: `16px 16px 0px ${P.ink}`,
+            overflow: "hidden",
+          }}
+        >
+          <Img src={staticFile(cov.heroImage)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 45%" }} />
+          <div
+            style={{
+              position: "absolute",
+              right: 28,
+              bottom: 28,
+              width: 310,
+              height: 310,
+              borderRadius: "50%",
+              overflow: "hidden",
+              border: `6px solid ${P.highlight}`,
+              boxShadow: "0 18px 40px rgba(0,0,0,0.55)",
+            }}
+          >
+            <Img src={staticFile(cov.insetImage)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 28,
+              bottom: 34,
+              padding: "14px 26px",
+              backgroundColor: P.cta,
+              color: "#FFFFFF",
+              fontSize: 32,
+              fontWeight: 900,
+              transform: "rotate(-2deg)",
+            }}
+          >
+            {cov.topLabel}
+          </div>
+        </div>
+
+        <div style={{ marginTop: 32, fontSize: 30, fontWeight: 900, color: P.ink, textAlign: "center" }}>
+          {cov.subline}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // Default: full_bleed_inset
   return (
     <AbsoluteFill style={{ backgroundColor: P.darkBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
-      {/* Full-bleed real try-on hero photo */}
       <Img
         src={staticFile(cov.heroImage)}
         style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 32%" }}
       />
-
-      {/* Editorial top & bottom contrast gradient */}
       <AbsoluteFill
         style={{
           background:
             "linear-gradient(180deg, rgba(22,16,13,0.72) 0%, transparent 28%, transparent 54%, rgba(22,16,13,0.94) 100%)",
         }}
       />
-
-      {/* Top magazine badges */}
       <div
         style={{
           position: "absolute",
@@ -66,7 +210,6 @@ export const ProductCover: React.FC = () => {
         </div>
       </div>
 
-      {/* Inset close-up photo card proving thick fleece inside! */}
       <div
         style={{
           position: "absolute",
@@ -99,14 +242,13 @@ export const ProductCover: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom punchy magazine title */}
       <div style={{ position: "absolute", bottom: 80, left: 60, right: 60 }}>
         <div
           style={{
             display: "inline-block",
             padding: "10px 26px",
             backgroundColor: P.highlight,
-            color: P.ink,
+            color: "#111318",
             fontSize: 36,
             fontWeight: 900,
             marginBottom: 22,
@@ -128,16 +270,7 @@ export const ProductCover: React.FC = () => {
           <br />
           <span style={{ color: P.highlight }}>{cov.headlineLine2}</span>
         </div>
-        <div
-          style={{
-            marginTop: 24,
-            fontSize: 33,
-            fontWeight: 700,
-            color: "#EFE8DF",
-          }}
-        >
-          {cov.subline}
-        </div>
+        <div style={{ marginTop: 24, fontSize: 33, fontWeight: 700, color: "#EFE8DF" }}>{cov.subline}</div>
       </div>
     </AbsoluteFill>
   );
