@@ -31,3 +31,5 @@ local_projects/
 # Private product test assets
 remotion-studio/public/local_assets/
 remotion-studio/public/audio_product/
+remotion-studio/public/audio_archetypes/
+*.gif

@@ -6,10 +6,14 @@ import { EditorialCinemaReel } from "./EditorialCinemaReel";
 import { CoverStill } from "./CoverStill";
 import { ProductAdReel } from "./ProductAdReel";
 import { ProductCover } from "./ProductCover";
+import { FastCutAd } from "./archetypes/FastCutAd";
+import { NativeUGCReel } from "./archetypes/NativeUGCReel";
+import { Showcase3DReel } from "./archetypes/Showcase3DReel";
 import showcaseData from "./generated_timeline.json";
 import reelData from "./reel_timeline.json";
 import cinemaData from "./cinema_timeline.json";
 import productData from "./product_timeline.json";
+import archTimelineRaw from "./archetypes_timeline.json";
 import { TimelineData } from "./theme";
 import { CinemaTimelineData } from "./CinemaKit";
 
@@ -17,10 +21,35 @@ const showcase = showcaseData as TimelineData;
 const reel = reelData as TimelineData;
 const cinema = cinemaData as CinemaTimelineData;
 const product = productData as CinemaTimelineData;
+const archTimeline = archTimelineRaw as any;
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="FastCutAd"
+        component={FastCutAd}
+        durationInFrames={archTimeline.fast_cut.totalFrames}
+        fps={archTimeline.fast_cut.fps}
+        width={archTimeline.fast_cut.width}
+        height={archTimeline.fast_cut.height}
+      />
+      <Composition
+        id="NativeUGCReel"
+        component={NativeUGCReel}
+        durationInFrames={archTimeline.native_ugc.totalFrames}
+        fps={archTimeline.native_ugc.fps}
+        width={archTimeline.native_ugc.width}
+        height={archTimeline.native_ugc.height}
+      />
+      <Composition
+        id="Showcase3DReel"
+        component={Showcase3DReel}
+        durationInFrames={archTimeline.showcase_3d.totalFrames}
+        fps={archTimeline.showcase_3d.fps}
+        width={archTimeline.showcase_3d.width}
+        height={archTimeline.showcase_3d.height}
+      />
       <Composition
         id="ProductAdReel"
         component={ProductAdReel}

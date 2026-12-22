@@ -1,0 +1,246 @@
+{
+  "projectId": "nuomi-pants",
+  "productName": "加绒垂感糯米阔腿裤",
+  "videoFile": "local_assets/nuomi-pants/source_video.mp4",
+  "colors": [
+    {
+      "name": "焦糖咖啡",
+      "en": "MOCHA",
+      "image": "local_assets/nuomi-pants/color_mocha.jpg",
+      "swatch": "#5C473D",
+      "objectPos": "center 62%"
+    },
+    {
+      "name": "奶呼米白",
+      "en": "CREAM",
+      "image": "local_assets/nuomi-pants/color_cream.jpg",
+      "swatch": "#EFE9DC",
+      "objectPos": "center 84%"
+    },
+    {
+      "name": "高级深灰",
+      "en": "CHARCOAL",
+      "image": "local_assets/nuomi-pants/color_charcoal.jpg",
+      "swatch": "#4B4E54",
+      "objectPos": "center 65%"
+    },
+    {
+      "name": "温柔浅灰",
+      "en": "MIST GREY",
+      "image": "local_assets/nuomi-pants/color_lightgrey.jpg",
+      "swatch": "#B4B7BD",
+      "objectPos": "center 86%"
+    }
+  ],
+  "fleeceImage": "local_assets/nuomi-pants/fleece_flip.jpg",
+  "waistImage": "local_assets/nuomi-pants/clean_waist.jpg",
+  "archetypes": {
+    "fast_cut": {
+      "voice": "zh-CN-XiaoyiNeural",
+      "voiceRate": "+22%",
+      "bgmFile": "media/bgm_a.mp3",
+      "bgmStartSec": 12.0,
+      "transitionFrames": 4,
+      "beats": [
+        {
+          "id": "FC01",
+          "videoStartSec": 10.2,
+          "playbackRate": 1.15,
+          "bigWordTop": "别再买",
+          "bigWordMain": "臃肿加绒裤!",
+          "accentColor": "#FFE033",
+          "voiceover": "冬天别再乱买臃肿显胖的加绒裤了！",
+          "chunks": [["冬天别再乱买", "臃肿加绒裤！"]],
+          "padAfter": 0.12
+        },
+        {
+          "id": "FC02",
+          "videoStartSec": 13.4,
+          "playbackRate": 0.72,
+          "bigWordTop": "实拍翻里",
+          "bigWordMain": "500g 重工暖绒",
+          "accentColor": "#FF3B30",
+          "voiceover": "直接翻开看内里，整整五百克厚实糯米绒，抗风还超软糯。",
+          "chunks": [["实拍翻开看内里", "500g 厚实暖绒"]],
+          "padAfter": 0.10
+        },
+        {
+          "id": "FC03",
+          "videoStartSec": 18.0,
+          "playbackRate": 1.12,
+          "bigWordTop": "一穿拉腿长",
+          "bigWordMain": "垂感绝了",
+          "accentColor": "#00F0FF",
+          "voiceover": "高腰直筒垂感直接拉长腿型，遮胯藏肉，小个子也能不拖地。",
+          "chunks": [["高腰直筒垂感", "小个子不拖地"]],
+          "padAfter": 0.10
+        },
+        {
+          "id": "FC04",
+          "videoStartSec": 2.0,
+          "playbackRate": 1.15,
+          "bigWordTop": "秋冬闭眼入",
+          "bigWordMain": "4 色 · 双裤长",
+          "accentColor": "#FFE033",
+          "voiceover": "咖啡米白深灰浅灰四个高定色，常规加长两个裤长随便挑。",
+          "chunks": [["4色高定色", "常规 / 加长任选"]],
+          "padAfter": 0.10
+        },
+        {
+          "id": "FC05",
+          "videoStartSec": 23.0,
+          "playbackRate": 1.0,
+          "bigWordTop": "5.0 满分好评",
+          "bigWordMain": "点左下角冲!",
+          "accentColor": "#FF3B30",
+          "voiceover": "源头厂直发，趁尺码齐全赶紧点左下角抢！",
+          "chunks": [["源头厂直发", "点左下角趁全码抢！"]],
+          "padAfter": 0.45
+        }
+      ]
+    },
+    "native_ugc": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "voiceRate": "+10%",
+      "bgmFile": "media/bgm_c.mp3",
+      "bgmStartSec": 5.0,
+      "transitionFrames": 8,
+      "beats": [
+        {
+          "id": "UG01",
+          "videoStartSec": 9.8,
+          "playbackRate": 0.96,
+          "annotation": {
+            "kind": "circle_arrow",
+            "cx": 540,
+            "cy": 1060,
+            "rx": 240,
+            "ry": 340,
+            "label": "真·垂感不显腿粗",
+            "sub": "松弛直筒版型",
+            "labelX": 90,
+            "labelY": 520,
+            "arrowToX": 350,
+            "arrowToY": 830
+          },
+          "voiceover": "姐妹们，今年冬天终于让我挖到一条既加厚保暖、又完全不显臃肿的糯米阔腿裤！",
+          "chunks": [["今年冬天终于挖到", "加厚还不显胖的糯米裤！"], ["你们直接看这个", "自然上身垂感"]],
+          "padAfter": 0.18
+        },
+        {
+          "id": "UG02",
+          "videoStartSec": 13.3,
+          "playbackRate": 0.52,
+          "annotation": {
+            "kind": "circle_arrow",
+            "cx": 520,
+            "cy": 960,
+            "rx": 250,
+            "ry": 210,
+            "label": "500g 密织暖绒",
+            "sub": "贴身穿超软糯 · 不扎皮肤",
+            "labelX": 520,
+            "labelY": 510,
+            "arrowToX": 545,
+            "arrowToY": 765
+          },
+          "voiceover": "给你们近距离翻开裤脚看，是这种很扎实的五百克细腻加绒，贴腿穿软乎乎的，一点都不漏风。",
+          "chunks": [["近距离翻开裤脚看", "500克扎实细腻暖绒"], ["贴腿穿软乎乎的", "寒冬完全不漏风"]],
+          "padAfter": 0.18
+        },
+        {
+          "id": "UG03",
+          "videoStartSec": 20.5,
+          "playbackRate": 0.92,
+          "annotation": {
+            "kind": "underline_note",
+            "x": 110,
+            "y": 540,
+            "label": "高腰宽松紧 · 不勒小肚腩",
+            "sub": "88.5% 聚酯 + 8.1% 粘胶 + 3.4% 氨纶微弹",
+            "pointX": 540,
+            "pointY": 820
+          },
+          "voiceover": "而且它腰头是松紧高腰，吃完饭也不勒肚子；加了微弹氨纶，坐一天膝盖也不怎么鼓包。",
+          "chunks": [["高腰宽松紧腰头", "吃饱也不勒肚子"], ["微弹糯米面料", "久坐不易鼓包"]],
+          "padAfter": 0.18
+        },
+        {
+          "id": "UG04",
+          "videoStartSec": 1.0,
+          "playbackRate": 0.95,
+          "annotation": {
+            "kind": "swatches_strip",
+            "label": "4 个秋冬神仙色 · 164上下分裤长",
+            "sub": "小个子常规不拖地 · 高个子加长刚好盖鞋面"
+          },
+          "voiceover": "一共有咖色、米白、深灰、浅灰四个颜色，贴心分了常规和加长裤长，小个子穿完全不用改裤脚。",
+          "chunks": [["咖色 / 米白 / 深灰 / 浅灰", "秋冬四色都巨百搭"], ["分常规和加长裤长", "小个子不用改裤脚"]],
+          "padAfter": 0.18
+        },
+        {
+          "id": "UG05",
+          "videoStartSec": 24.0,
+          "playbackRate": 0.92,
+          "annotation": {
+            "kind": "verified_cta",
+            "label": "100+ 实拍评价 5.0 满分",
+            "sub": "左下角直接挑色号和裤长 ↓"
+          },
+          "voiceover": "一百多条真实买家评价拿满五分，配羽绒服大衣都绝美，链接放左下角啦，趁全码快去挑！",
+          "chunks": [["100+ 真实评价 5.0 满分", "配大衣羽绒服都绝美"], ["链接放左下角啦", "趁全码赶紧挑！"]],
+          "padAfter": 0.45
+        }
+      ]
+    },
+    "showcase_3d": {
+      "voice": "zh-CN-XiaoyiNeural",
+      "voiceRate": "+12%",
+      "bgmFile": "media/bgm_b.mp3",
+      "bgmStartSec": 6.0,
+      "transitionFrames": 10,
+      "beats": [
+        {
+          "id": "D301",
+          "cameraPreset": "hero_orbit",
+          "eyebrow": "STUDIO 3D · 2026 WINTER",
+          "title": "垂感糯米阔腿裤",
+          "subtitle": "500g 重工加绒 · 高腰显瘦版型",
+          "voiceover": "重新定义秋冬显瘦神裤——五百克重工加绒糯米阔腿裤，轻盈垂顺，上身秒拉比例。",
+          "chunks": [["重新定义秋冬显瘦神裤", "500g 重工加绒糯米裤"], ["轻盈垂顺", "上身秒拉腿部比例"]],
+          "padAfter": 0.22
+        },
+        {
+          "id": "D302",
+          "cameraPreset": "carousel_spin",
+          "eyebrow": "4-COLOR 3D GALLERY",
+          "title": "四色高定质感",
+          "subtitle": "焦糖咖 · 奶米白 · 高级深灰 · 温柔浅灰",
+          "voiceover": "焦糖咖、奶呼米白、高级深灰、温柔浅灰四色立体实拍，常规与加长双裤长，适配全身高。",
+          "chunks": [["四色立体实拍", "焦糖咖 / 米白 / 深灰 / 浅灰"], ["常规与加长双裤长", "小个子高个子都适配"]],
+          "padAfter": 0.22
+        },
+        {
+          "id": "D303",
+          "cameraPreset": "detail_tilt",
+          "eyebrow": "FABRIC ARCHITECTURE",
+          "title": "软糯加绒 · 微弹抗皱",
+          "subtitle": "88.5% 聚酯 + 8.1% 粘胶 + 3.4% 氨纶",
+          "voiceover": "黄金比例糯米面料复合细密暖绒，久坐不起鼓包，松紧宽腰零束缚，通勤逛街一条搞定。",
+          "chunks": [["黄金配比糯米面料", "内里细密暖绒"], ["久坐不易鼓包", "通勤逛街一条搞定"]],
+          "padAfter": 0.22
+        },
+        {
+          "id": "D304",
+          "cameraPreset": "finale_rise",
+          "eyebrow": "100% 好评 · 源头厂直发",
+          "title": "立即解锁秋冬神裤",
+          "subtitle": "点击左下角选择你的专属色号",
+          "voiceover": "真实口碑拿满五分好评，点击左下角立即选择你的专属颜色和裤长。",
+          "chunks": [["真实口碑 5.0 满分好评", "点击左下角立即选色"]],
+          "padAfter": 0.55
+        }
+      ]
+    }
+  }
+}

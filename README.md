@@ -49,11 +49,12 @@ cd remotion-studio && npm run studio
 
 ---
 
-## 仓库内置的 3 代演进版本（全部保留，方便对比）
+## 仓库内置的 6 代演进版本（全部保留，按需直出）
 
 | 版本 | Composition / 脚本 | 视觉与技术特点 |
 | --- | --- | --- |
-| **v0.5 多风格真随机引擎（最新）** | `./render_product.sh --randomize` (`scripts/randomize_style.py`) | **告别千篇一律**：4 套主题（暖白杂志 / 电光黄潮牌 / 极简画廊 / 暗夜胶片）× 每场 3 套构图（分屏/居中/顶栏、悬浮气泡/底部抽屉/毛玻璃、4 竖条 T 台色板/2×2/主推+3）× 4 种字幕风格 × 4 套转场（3D `flip` / `clockWipe` / `wipe` / `slide`）× 3 种封面构图 × 多 BGM/音色真随机组合 |
+| **v0.6 多片种动效引擎（最新）** | `./render_archetypes.sh` (`FastCutAd` / `NativeUGCReel` / `Showcase3DReel`) | **彻底告别“换皮肤”！换骨架 + 真动效库**：① **`FastCutAd`（22s 零卡片极速卡点投流）** 踩鼓点快切 + 动态描边大字 + `@remotion/lottie` 冲击波；② **`NativeUGCReel`（40s 小红书原生博主种草）** 零硬边框 + `@remotion/paths` (`evolvePath`) 实时手绘圆圈箭头批注 + Lottie 认证徽章；③ **`Showcase3DReel`（31s `@remotion/three` 真 3D 空间展馆）** 金属立体展板 + 4 色 3D 旋转画廊 + 双层景深面料拆解；附带 `gifenc` 极速动图预览导出 & 官方 `remotion-dev/skills` 规范内嵌 |
+| **v0.5 多风格真随机引擎** | `./render_product.sh --randomize` (`scripts/randomize_style.py`, `batch_render_8.py`) | 4 套主题（暖白杂志 / 电光黄潮牌 / 极简画廊 / 暗夜胶片）× 每场 3 套构图 × 4 种字幕风格 × 4 套转场（3D `flip` / `clockWipe` / `wipe` / `slide`）× 3 种封面构图 × 单次打包批量 8 连发 |
 | **v0.4 通用商品 JSON 带货引擎** | `ProductAdReel` + `ProductCover3x4` (`./render_product.sh`) | **零改 React 代码**：编辑 `src/product_config.json` 即可换品、换色板、换配音并输出 3:4 带货封面 |
 | **v0.3 电影杂志风** | `EditorialCinemaReel` + `Cover3x4` (`./render_cinema.sh`) | 实拍视频 B-roll + 暖白杂志纸反差 + 1 商品 3 种广告质感快切 + 真电子配乐闪避 + 逐词卡点字幕 + 自动出 3:4 封面 |
 | **v0.2 电商×AI 双飞轮版** | `CombineReel` (`npm run audio:reel && npm run render:reel`) | 6 场暗黑科技风动效（1→10 钩子、预算条、双飞轮、1 变 3 手机赛马卡、效率记分卡、CTA） |

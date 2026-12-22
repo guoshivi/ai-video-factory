@@ -1,0 +1,549 @@
+{
+  "fast_cut": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "transitionFrames": 4,
+    "totalFrames": 681,
+    "totalSec": 22.7,
+    "bgmFile": "audio_archetypes/fast_cut/bgm.wav",
+    "beats": [
+      {
+        "id": "FC01",
+        "audioFile": "audio_archetypes/fast_cut/FC01.wav",
+        "effectiveStartFrame": 0,
+        "voiceDurSec": 2.9985,
+        "durationSec": 3.2667,
+        "durationInFrames": 98,
+        "karaoke": [
+          {
+            "text": "冬天别再乱买 臃肿加绒裤！",
+            "startFrame": 1,
+            "endFrame": 89,
+            "words": [
+              {
+                "word": "冬天别再乱买",
+                "startFrame": 1,
+                "endFrame": 45
+              },
+              {
+                "word": "臃肿加绒裤！",
+                "startFrame": 45,
+                "endFrame": 89
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FC02",
+        "audioFile": "audio_archetypes/fast_cut/FC02.wav",
+        "effectiveStartFrame": 94,
+        "voiceDurSec": 4.9127,
+        "durationSec": 5.1333,
+        "durationInFrames": 154,
+        "karaoke": [
+          {
+            "text": "实拍翻开看内里 500g 厚实暖绒",
+            "startFrame": 1,
+            "endFrame": 147,
+            "words": [
+              {
+                "word": "实拍翻开看内里",
+                "startFrame": 1,
+                "endFrame": 65
+              },
+              {
+                "word": "500g 厚实暖绒",
+                "startFrame": 65,
+                "endFrame": 147
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FC03",
+        "audioFile": "audio_archetypes/fast_cut/FC03.wav",
+        "effectiveStartFrame": 244,
+        "voiceDurSec": 4.922,
+        "durationSec": 5.1667,
+        "durationInFrames": 155,
+        "karaoke": [
+          {
+            "text": "高腰直筒垂感 小个子不拖地",
+            "startFrame": 1,
+            "endFrame": 147,
+            "words": [
+              {
+                "word": "高腰直筒垂感",
+                "startFrame": 1,
+                "endFrame": 74
+              },
+              {
+                "word": "小个子不拖地",
+                "startFrame": 74,
+                "endFrame": 147
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FC04",
+        "audioFile": "audio_archetypes/fast_cut/FC04.wav",
+        "effectiveStartFrame": 395,
+        "voiceDurSec": 5.0257,
+        "durationSec": 5.2667,
+        "durationInFrames": 158,
+        "karaoke": [
+          {
+            "text": "4色高定色 常规 / 加长任选",
+            "startFrame": 1,
+            "endFrame": 150,
+            "words": [
+              {
+                "word": "4色高定色",
+                "startFrame": 1,
+                "endFrame": 54
+              },
+              {
+                "word": "常规 / 加长任选",
+                "startFrame": 54,
+                "endFrame": 150
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FC05",
+        "audioFile": "audio_archetypes/fast_cut/FC05.wav",
+        "effectiveStartFrame": 549,
+        "voiceDurSec": 3.9415,
+        "durationSec": 4.4,
+        "durationInFrames": 132,
+        "karaoke": [
+          {
+            "text": "源头厂直发 点左下角趁全码抢！",
+            "startFrame": 1,
+            "endFrame": 118,
+            "words": [
+              {
+                "word": "源头厂直发",
+                "startFrame": 1,
+                "endFrame": 43
+              },
+              {
+                "word": "点左下角趁全码抢！",
+                "startFrame": 43,
+                "endFrame": 118
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "native_ugc": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "transitionFrames": 8,
+    "totalFrames": 1201,
+    "totalSec": 40.033,
+    "bgmFile": "audio_archetypes/native_ugc/bgm.wav",
+    "beats": [
+      {
+        "id": "UG01",
+        "audioFile": "audio_archetypes/native_ugc/UG01.wav",
+        "effectiveStartFrame": 0,
+        "voiceDurSec": 7.1139,
+        "durationSec": 7.5667,
+        "durationInFrames": 227,
+        "karaoke": [
+          {
+            "text": "今年冬天终于挖到 加厚还不显胖的糯米裤！",
+            "startFrame": 1,
+            "endFrame": 127,
+            "words": [
+              {
+                "word": "今年冬天终于挖到",
+                "startFrame": 1,
+                "endFrame": 54
+              },
+              {
+                "word": "加厚还不显胖的糯米裤！",
+                "startFrame": 54,
+                "endFrame": 127
+              }
+            ]
+          },
+          {
+            "text": "你们直接看这个 自然上身垂感",
+            "startFrame": 127,
+            "endFrame": 213,
+            "words": [
+              {
+                "word": "你们直接看这个",
+                "startFrame": 127,
+                "endFrame": 173
+              },
+              {
+                "word": "自然上身垂感",
+                "startFrame": 173,
+                "endFrame": 213
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UG02",
+        "audioFile": "audio_archetypes/native_ugc/UG02.wav",
+        "effectiveStartFrame": 219,
+        "voiceDurSec": 7.6184,
+        "durationSec": 8.0667,
+        "durationInFrames": 242,
+        "karaoke": [
+          {
+            "text": "近距离翻开裤脚看 500克扎实细腻暖绒",
+            "startFrame": 1,
+            "endFrame": 129,
+            "words": [
+              {
+                "word": "近距离翻开裤脚看",
+                "startFrame": 1,
+                "endFrame": 58
+              },
+              {
+                "word": "500克扎实细腻暖绒",
+                "startFrame": 58,
+                "endFrame": 129
+              }
+            ]
+          },
+          {
+            "text": "贴腿穿软乎乎的 寒冬完全不漏风",
+            "startFrame": 129,
+            "endFrame": 228,
+            "words": [
+              {
+                "word": "贴腿穿软乎乎的",
+                "startFrame": 129,
+                "endFrame": 178
+              },
+              {
+                "word": "寒冬完全不漏风",
+                "startFrame": 178,
+                "endFrame": 228
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UG03",
+        "audioFile": "audio_archetypes/native_ugc/UG03.wav",
+        "effectiveStartFrame": 453,
+        "voiceDurSec": 7.7977,
+        "durationSec": 8.2333,
+        "durationInFrames": 247,
+        "karaoke": [
+          {
+            "text": "高腰宽松紧腰头 吃饱也不勒肚子",
+            "startFrame": 1,
+            "endFrame": 126,
+            "words": [
+              {
+                "word": "高腰宽松紧腰头",
+                "startFrame": 1,
+                "endFrame": 63
+              },
+              {
+                "word": "吃饱也不勒肚子",
+                "startFrame": 63,
+                "endFrame": 126
+              }
+            ]
+          },
+          {
+            "text": "微弹糯米面料 久坐不易鼓包",
+            "startFrame": 126,
+            "endFrame": 233,
+            "words": [
+              {
+                "word": "微弹糯米面料",
+                "startFrame": 126,
+                "endFrame": 180
+              },
+              {
+                "word": "久坐不易鼓包",
+                "startFrame": 180,
+                "endFrame": 233
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UG04",
+        "audioFile": "audio_archetypes/native_ugc/UG04.wav",
+        "effectiveStartFrame": 692,
+        "voiceDurSec": 8.74,
+        "durationSec": 9.2,
+        "durationInFrames": 276,
+        "karaoke": [
+          {
+            "text": "咖色 / 米白 / 深灰 / 浅灰 秋冬四色都巨百搭",
+            "startFrame": 1,
+            "endFrame": 160,
+            "words": [
+              {
+                "word": "咖色 / 米白 / 深灰 / 浅灰",
+                "startFrame": 1,
+                "endFrame": 109
+              },
+              {
+                "word": "秋冬四色都巨百搭",
+                "startFrame": 109,
+                "endFrame": 160
+              }
+            ]
+          },
+          {
+            "text": "分常规和加长裤长 小个子不用改裤脚",
+            "startFrame": 160,
+            "endFrame": 262,
+            "words": [
+              {
+                "word": "分常规和加长裤长",
+                "startFrame": 160,
+                "endFrame": 211
+              },
+              {
+                "word": "小个子不用改裤脚",
+                "startFrame": 211,
+                "endFrame": 262
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UG05",
+        "audioFile": "audio_archetypes/native_ugc/UG05.wav",
+        "effectiveStartFrame": 960,
+        "voiceDurSec": 7.5681,
+        "durationSec": 8.0333,
+        "durationInFrames": 241,
+        "karaoke": [
+          {
+            "text": "100+ 真实评价 5.0 满分 配大衣羽绒服都绝美",
+            "startFrame": 1,
+            "endFrame": 145,
+            "words": [
+              {
+                "word": "100+ 真实评价 5.0 满分",
+                "startFrame": 1,
+                "endFrame": 93
+              },
+              {
+                "word": "配大衣羽绒服都绝美",
+                "startFrame": 93,
+                "endFrame": 145
+              }
+            ]
+          },
+          {
+            "text": "链接放左下角啦 趁全码赶紧挑！",
+            "startFrame": 145,
+            "endFrame": 226,
+            "words": [
+              {
+                "word": "链接放左下角啦",
+                "startFrame": 145,
+                "endFrame": 186
+              },
+              {
+                "word": "趁全码赶紧挑！",
+                "startFrame": 186,
+                "endFrame": 226
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "showcase_3d": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "transitionFrames": 10,
+    "totalFrames": 932,
+    "totalSec": 31.067,
+    "bgmFile": "audio_archetypes/showcase_3d/bgm.wav",
+    "beats": [
+      {
+        "id": "D301",
+        "audioFile": "audio_archetypes/showcase_3d/D301.wav",
+        "effectiveStartFrame": 0,
+        "voiceDurSec": 7.5462,
+        "durationSec": 8.1,
+        "durationInFrames": 243,
+        "karaoke": [
+          {
+            "text": "重新定义秋冬显瘦神裤 500g 重工加绒糯米裤",
+            "startFrame": 1,
+            "endFrame": 146,
+            "words": [
+              {
+                "word": "重新定义秋冬显瘦神裤",
+                "startFrame": 1,
+                "endFrame": 67
+              },
+              {
+                "word": "500g 重工加绒糯米裤",
+                "startFrame": 67,
+                "endFrame": 146
+              }
+            ]
+          },
+          {
+            "text": "轻盈垂顺 上身秒拉腿部比例",
+            "startFrame": 146,
+            "endFrame": 226,
+            "words": [
+              {
+                "word": "轻盈垂顺",
+                "startFrame": 146,
+                "endFrame": 173
+              },
+              {
+                "word": "上身秒拉腿部比例",
+                "startFrame": 173,
+                "endFrame": 226
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "D302",
+        "audioFile": "audio_archetypes/showcase_3d/D302.wav",
+        "effectiveStartFrame": 233,
+        "voiceDurSec": 8.3185,
+        "durationSec": 8.8667,
+        "durationInFrames": 266,
+        "karaoke": [
+          {
+            "text": "四色立体实拍 焦糖咖 / 米白 / 深灰 / 浅灰",
+            "startFrame": 1,
+            "endFrame": 146,
+            "words": [
+              {
+                "word": "四色立体实拍",
+                "startFrame": 1,
+                "endFrame": 37
+              },
+              {
+                "word": "焦糖咖 / 米白 / 深灰 / 浅灰",
+                "startFrame": 37,
+                "endFrame": 146
+              }
+            ]
+          },
+          {
+            "text": "常规与加长双裤长 小个子高个子都适配",
+            "startFrame": 146,
+            "endFrame": 249,
+            "words": [
+              {
+                "word": "常规与加长双裤长",
+                "startFrame": 146,
+                "endFrame": 195
+              },
+              {
+                "word": "小个子高个子都适配",
+                "startFrame": 195,
+                "endFrame": 249
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "D303",
+        "audioFile": "audio_archetypes/showcase_3d/D303.wav",
+        "effectiveStartFrame": 489,
+        "voiceDurSec": 7.9125,
+        "durationSec": 8.4667,
+        "durationInFrames": 254,
+        "karaoke": [
+          {
+            "text": "黄金配比糯米面料 内里细密暖绒",
+            "startFrame": 1,
+            "endFrame": 119,
+            "words": [
+              {
+                "word": "黄金配比糯米面料",
+                "startFrame": 1,
+                "endFrame": 68
+              },
+              {
+                "word": "内里细密暖绒",
+                "startFrame": 68,
+                "endFrame": 119
+              }
+            ]
+          },
+          {
+            "text": "久坐不易鼓包 通勤逛街一条搞定",
+            "startFrame": 119,
+            "endFrame": 237,
+            "words": [
+              {
+                "word": "久坐不易鼓包",
+                "startFrame": 119,
+                "endFrame": 169
+              },
+              {
+                "word": "通勤逛街一条搞定",
+                "startFrame": 169,
+                "endFrame": 237
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "D304",
+        "audioFile": "audio_archetypes/showcase_3d/D304.wav",
+        "effectiveStartFrame": 733,
+        "voiceDurSec": 6.072,
+        "durationSec": 6.6333,
+        "durationInFrames": 199,
+        "karaoke": [
+          {
+            "text": "真实口碑 5.0 满分好评 点击左下角立即选色",
+            "startFrame": 1,
+            "endFrame": 182,
+            "words": [
+              {
+                "word": "真实口碑 5.0 满分好评",
+                "startFrame": 1,
+                "endFrame": 108
+              },
+              {
+                "word": "点击左下角立即选色",
+                "startFrame": 108,
+                "endFrame": 182
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
