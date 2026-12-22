@@ -1,0 +1,29 @@
+# OS & Python
+.DS_Store
+__pycache__/
+*.py[cod]
+*.log
+
+# Node
+node_modules/
+
+# Generated video/audio/frame artifacts (regenerated locally)
+03_keyframes/*.png
+04_clips/
+05_audio/
+06_exports/*
+!06_exports/publish_copy.md
+remotion-studio/public/audio/
+remotion-studio/public/audio_reel/
+remotion-studio/public/audio_cinema/
+
+# Downloaded royalty-free demo media (re-fetched via scripts/fetch_demo_assets.sh)
+remotion-studio/public/media/
+
+# Private business assets (your own product photos, Qianchuan CSVs, etc.)
+local_projects/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.aiff

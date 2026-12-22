@@ -1,0 +1,45 @@
+{
+  "title": "开源一人视频工作室 · 零成本实测",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "voice": "Eddy (中文（中国大陆）)",
+  "rate": 195,
+  "bg_color": "#0F1115",
+  "card_color": "#181B22",
+  "accent_color": "#FF6B4A",
+  "text_color": "#F5F2EB",
+  "muted_color": "#9AA3B2",
+  "scenes": [
+    {
+      "id": "S01",
+      "badge": "STEP 01 · 成本验证",
+      "headline": "不买订阅，也能搭\n一人工作室",
+      "subtext": "FFmpeg + Python + 本地配音 · 全程 0 元",
+      "voiceover": "不花一分钱订阅费，也能用开源工具跑通一条短视频流水线。",
+      "subtitle": "不花一分钱订阅费，也能用开源工具\n跑通短视频流水线",
+      "min_duration": 3.5,
+      "accent": "#FF6B4A"
+    },
+    {
+      "id": "S02",
+      "badge": "STEP 02 · 防抽卡 SOP",
+      "headline": "问题留在便宜的\n步骤解决",
+      "subtext": "脚本 → 母版 → 关键帧\n静帧看节奏 → 再出片",
+      "voiceover": "先用不花钱的文字定脚本、出静帧样片看节奏，确认后再生成视频，少抽废卡。",
+      "subtitle": "先定脚本和静帧看节奏\n确认后再生成视频，少抽废卡",
+      "min_duration": 4.2,
+      "accent": "#38BDF8"
+    },
+    {
+      "id": "S03",
+      "badge": "STEP 03 · 实测完成",
+      "headline": "画面、配音、字幕\n已自动合成",
+      "subtext": "改 script.json 重跑，5 秒出新片\n可导回剪映 / DaVinci 精修",
+      "voiceover": "这条视频的画面、配音、字幕和配乐都是本地自动生成的，改完文案重跑就行。",
+      "subtitle": "画面、配音、字幕都是本地自动生成\n改完文案重跑就行",
+      "min_duration": 4.2,
+      "accent": "#34D399"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+# AI Video Factory
+
+> **\$0 订阅、纯本地开源的 AI 短视频生产工厂** — 用 **Agent + Remotion 4 + Edge-TTS 神经配音 + 实拍底片/商品图 + 真配乐闪避混音**，一条龙自动产出 **1080×1920 电影杂志风竖屏成片 + 3:4 高点击封面图 + 标准 `.srt` 字幕**。
+
+![AI Video Factory Preview](docs/preview-grid.jpg)
+
+## 为什么做这个项目？
+
+很多 AI 视频工作流要么按月收订阅费（\$25+/月）+ 生成抽卡烧积分，要么做出来全是千篇一律的「暗黑 PPT 卡片」。
+
+**AI Video Factory** 的核心思路是**「反 PPT 电影杂志感 + 工程化批量复用」**：
+- **明暗视觉反差**：实拍视频底片 + 暖白杂志网格纸（`#F4EFE6`）+ 全屏高饱和商业产品摄影 + 毛玻璃收尾，打破 AI 模板感
+- **真转场 & 手持微抖**：集成 `@remotion/transitions`（`wipe` / `slide`）、`@remotion/noise`（柏林噪声有机运镜）、`lucide-react` 矢量图标
+- **真录音棚配乐 + 神经配音**：`edge-tts` 自然中文配音（`zh-CN-YunxiNeural`）+ 真无版权电子配乐**按人声包络自动侧链闪避** + 快门/低频冲击/划屏微音效
+- **逐词高亮卡点字幕**：自动同步人声节奏弹出变色，并导出标准 `.srt`（可无缝拖进剪映 / DaVinci / Kdenlive 精修）
+- **一键出 3:4 封面**：同步渲染 `1242×1660`（小红书 / 抖音黄金比例）封面图，直接可发
+- **既能写代码改，也能当 Agent Skill 指挥**：自带 `SKILL.md`，适配 Antigravity / Claude Code / Codex
+
+---
+
+## 环境要求
+
+- **Node.js** 18+（推荐 20/22）
+- **Python 3.9+**，安装：`pip install edge-tts numpy pillow`（`edge-tts >= 7.4.2`）
+- **FFmpeg**（`brew install ffmpeg`）
+- **Google Chrome**（或由 Remotion 自动下载无头浏览器）
+
+---
+
+## 3 步快速跑通
+
+```bash
+# 1. 克隆仓库并安装 Remotion 依赖
+git clone https://github.com/guoshivi/ai-video-factory.git
+cd ai-video-factory
+cd remotion-studio && npm install && cd ..
+
+# 2. 一键拉取演示用免版税素材 + 生成神经配音/闪避配乐 + 渲染最新电影杂志风成片 & 3:4 封面
+./render_cinema.sh
+
+# 3. （可选）打开 Remotion 可视化时间线，像剪辑软件一样逐帧拖动预览
+cd remotion-studio && npm run studio
+```
+
+渲染完成后，成片与封面位于 `06_exports/`：
+- `06_exports/editorial_cinema_9x16.mp4` — 1080×1920 30fps 成片
+- `06_exports/cover_3x4.png` — 1242×1660 3:4 高点击封面
+- `01_script/editorial_cinema.srt` — 标准字幕轴
+
+---
+
+## 仓库内置的 3 代演进版本（全部保留，方便对比）
+
+| 版本 | Composition / 脚本 | 视觉与技术特点 |
+| --- | --- | --- |
+| **v0.3 电影杂志风（主线）** | `EditorialCinemaReel` + `Cover3x4` (`./render_cinema.sh`) | 实拍视频 B-roll + 暖白杂志纸反差 + 1 商品 3 种广告质感快切 + 真电子配乐闪避 + 逐词卡点字幕 + 自动出 3:4 封面 |
+| **v0.2 电商×AI 双飞轮版** | `CombineReel` (`npm run audio:reel && npm run render:reel`) | 6 场暗黑科技风动效（1→10 钩子、预算条、双飞轮、1 变 3 手机赛马卡、效率记分卡、CTA） |
+| **v0.1 架构展示 & 极速烟测** | `ShowcaseVideo` (`./render_showcase.sh`) & `scripts/render_demo.py` | 4 层架构动效演示；以及纯 Python + Pillow + FFmpeg 5 秒极速出片烟测 |
+
+---
+
+## 作为 Agent Skill 使用
+
+本仓库根目录自带 [`SKILL.md`](SKILL.md)，支持 **Antigravity / Claude Code / Codex / Cursor** 直接加载：
+
+```bash
+# 方式一：通过 skills CLI 一行安装
+npx skills add guoshivi/ai-video-factory
+
+# 方式二：本机软链到通用 skills 目录
+ln -s "$(pwd)" ~/.agents/skills/ai-video-factory
+```
+
+之后直接对你的 Agent 说：
+> 用 `ai-video-factory` 按电影杂志风模板，拿我这份单品卖点和图片做一条 45 秒竖屏短视频，顺便生成 3:4 封面图并抽帧验收。
+
+---
+
+## 目录结构
+
+```text
+ai-video-factory/
+├── SKILL.md                    # Agent Skill 规范与 5 步出片验收 SOP
+├── README.md
+├── render_cinema.sh            # 一键渲染电影杂志风成片 + 3:4 封面
+├── render_showcase.sh          # 一键渲染 v0.1 架构展示版
+├── docs/preview-grid.jpg       # 视觉预览拼图
+├── 00_brief/                   # Gate 0：创作简报模板
+├── 01_script/                  # Gate 1：脚本配置与导出 .srt 字幕
+├── 02_masters/                 # Gate 2：主体/产品/场景母版素材
+├── 06_exports/publish_copy.md  # 多平台（抖音/小红书/B站）发布文案模板
+├── scripts/
+│   ├── fetch_demo_assets.sh    # 一键拉取 Mixkit / Unsplash 免版税演示素材
+│   └── render_demo.py          # 轻量 Python + Pillow + FFmpeg 极速烟测
+└── remotion-studio/            # Remotion 4 + TypeScript 动效工程
+    ├── scripts/                # 配音、侧链闪避混音、音效合成与时间轴生成
+    └── src/                    # 全部 3 代版本场景组件 + CoverStill 封面组件
+```
+
+---
+
+## Roadmap
+
+- [ ] **全 JSON 驱动配置**：不改 React 代码，只改一份 `project.json` 即可换品、换皮肤、换多组前 3 秒钩子
+- [ ] **批量赛马模式（`--batch`）**：1 份商品卖点一次批量输出 3–10 条不同钩子/视觉风格的独立投流成片
+- [ ] **Whisper 真人口播接入**：实拍口播自动去静音/口癖 + 精准字级时间戳对齐 + 动效信息卡叠层
+- [ ] **剪映草稿导出**：渲染无字幕底片 + 自动生成可编辑的剪映专业版多轨草稿
+- [ ] **出海多语言一键裂变**：同一工程自动切换英/日/西语神经配音与字幕
+
+## License
+
+[MIT](LICENSE)

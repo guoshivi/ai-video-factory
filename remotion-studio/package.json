@@ -1,0 +1,29 @@
+{
+  "name": "ai-video-factory-remotion",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "audio:cinema": "python3 scripts/build_cinema_audio.py",
+    "audio:reel": "python3 scripts/build_reel_audio.py",
+    "audio:showcase": "python3 scripts/build_audio.py",
+    "render:cinema": "remotion render src/index.ts EditorialCinemaReel ../06_exports/editorial_cinema_9x16.mp4 --codec=h264 --crf=18 --concurrency=4",
+    "render:cover": "remotion still src/index.ts Cover3x4 ../06_exports/cover_3x4.png",
+    "render:reel": "remotion render src/index.ts CombineReel ../06_exports/ecom_ai_reel_9x16.mp4 --codec=h264 --crf=18 --concurrency=4",
+    "render:showcase": "remotion render src/index.ts ShowcaseVideo ../06_exports/showcase_9x16.mp4 --codec=h264 --crf=18 --concurrency=4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/noise": "^4.0.550",
+    "@remotion/shapes": "^4.0.550",
+    "@remotion/transitions": "^4.0.550",
+    "lucide-react": "^1.47.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "typescript": "^5.6.0"
+  }
+}
