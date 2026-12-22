@@ -9,11 +9,13 @@ import { ProductCover } from "./ProductCover";
 import { FastCutAd } from "./archetypes/FastCutAd";
 import { NativeUGCReel } from "./archetypes/NativeUGCReel";
 import { Showcase3DReel } from "./archetypes/Showcase3DReel";
+import { FusionMasterReel } from "./archetypes/FusionMasterReel";
 import showcaseData from "./generated_timeline.json";
 import reelData from "./reel_timeline.json";
 import cinemaData from "./cinema_timeline.json";
 import productData from "./product_timeline.json";
 import archTimelineRaw from "./archetypes_timeline.json";
+import fusionTimelineRaw from "./fusion_timeline.json";
 import { TimelineData } from "./theme";
 import { CinemaTimelineData } from "./CinemaKit";
 
@@ -22,10 +24,19 @@ const reel = reelData as TimelineData;
 const cinema = cinemaData as CinemaTimelineData;
 const product = productData as CinemaTimelineData;
 const archTimeline = archTimelineRaw as any;
+const fusionTimeline = fusionTimelineRaw as any;
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="FusionMasterReel"
+        component={FusionMasterReel}
+        durationInFrames={fusionTimeline.totalFrames}
+        fps={fusionTimeline.fps}
+        width={fusionTimeline.width}
+        height={fusionTimeline.height}
+      />
       <Composition
         id="FastCutAd"
         component={FastCutAd}

@@ -32,4 +32,5 @@ local_projects/
 remotion-studio/public/local_assets/
 remotion-studio/public/audio_product/
 remotion-studio/public/audio_archetypes/
+remotion-studio/public/audio_fusion/
 *.gif

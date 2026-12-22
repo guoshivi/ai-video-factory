@@ -4,6 +4,9 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
+    "audio:fusion": "python3 scripts/build_fusion_audio.py",
+    "render:fusion": "remotion render src/index.ts FusionMasterReel ../06_exports/v07_fusion/fusion_master_9x16.mp4 --codec=h264 --crf=18 --concurrency=4 --gl=angle",
+    "score": "python3 scripts/score_video.py --benchmark",
     "audio:archetypes": "python3 scripts/build_archetype_audio.py",
     "render:fastcut": "remotion render src/index.ts FastCutAd ../06_exports/v06_archetypes/01_fast_cut_22s.mp4 --codec=h264 --crf=18 --concurrency=4",
     "render:ugc": "remotion render src/index.ts NativeUGCReel ../06_exports/v06_archetypes/02_native_ugc_40s.mp4 --codec=h264 --crf=18 --concurrency=4",

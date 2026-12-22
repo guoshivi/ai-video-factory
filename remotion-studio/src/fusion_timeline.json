@@ -1,0 +1,231 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transitionFrames": 8,
+  "totalFrames": 1235,
+  "totalSec": 41.167,
+  "bgmFile": "audio_fusion/bgm_fusion.wav",
+  "beats": [
+    {
+      "id": "F01",
+      "audioFile": "audio_fusion/F01.wav",
+      "effectiveStartFrame": 0,
+      "voiceDurSec": 6.2796,
+      "durationSec": 6.6667,
+      "durationInFrames": 200,
+      "karaoke": [
+        {
+          "text": "冬天穿加绒裤 别再显胖拖地！",
+          "startFrame": 1,
+          "endFrame": 91,
+          "words": [
+            {
+              "word": "冬天穿加绒裤",
+              "startFrame": 1,
+              "endFrame": 42
+            },
+            {
+              "word": "别再显胖拖地！",
+              "startFrame": 42,
+              "endFrame": 91
+            }
+          ]
+        },
+        {
+          "text": "你看这条糯米裤 神仙上身垂感！",
+          "startFrame": 91,
+          "endFrame": 188,
+          "words": [
+            {
+              "word": "你看这条糯米裤",
+              "startFrame": 91,
+              "endFrame": 139
+            },
+            {
+              "word": "神仙上身垂感！",
+              "startFrame": 139,
+              "endFrame": 188
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "audioFile": "audio_fusion/F02.wav",
+      "effectiveStartFrame": 192,
+      "voiceDurSec": 7.3773,
+      "durationSec": 7.8,
+      "durationInFrames": 234,
+      "karaoke": [
+        {
+          "text": "实拍翻开裤脚看 500g 扎实细腻暖绒",
+          "startFrame": 1,
+          "endFrame": 129,
+          "words": [
+            {
+              "word": "实拍翻开裤脚看",
+              "startFrame": 1,
+              "endFrame": 51
+            },
+            {
+              "word": "500g 扎实细腻暖绒",
+              "startFrame": 51,
+              "endFrame": 129
+            }
+          ]
+        },
+        {
+          "text": "贴身穿超软糯 寒冬完全不透风",
+          "startFrame": 129,
+          "endFrame": 221,
+          "words": [
+            {
+              "word": "贴身穿超软糯",
+              "startFrame": 129,
+              "endFrame": 171
+            },
+            {
+              "word": "寒冬完全不透风",
+              "startFrame": 171,
+              "endFrame": 221
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "audioFile": "audio_fusion/F03.wav",
+      "effectiveStartFrame": 418,
+      "voiceDurSec": 8.6689,
+      "durationSec": 9.1,
+      "durationInFrames": 273,
+      "karaoke": [
+        {
+          "text": "88.5% 聚酯 + 粘胶氨纶 黄金垂感配比",
+          "startFrame": 1,
+          "endFrame": 161,
+          "words": [
+            {
+              "word": "88.5% 聚酯 + 粘胶氨纶",
+              "startFrame": 1,
+              "endFrame": 115
+            },
+            {
+              "word": "黄金垂感配比",
+              "startFrame": 115,
+              "endFrame": 161
+            }
+          ]
+        },
+        {
+          "text": "高腰松紧不勒肚 久坐不易鼓包",
+          "startFrame": 161,
+          "endFrame": 259,
+          "words": [
+            {
+              "word": "高腰松紧不勒肚",
+              "startFrame": 161,
+              "endFrame": 214
+            },
+            {
+              "word": "久坐不易鼓包",
+              "startFrame": 214,
+              "endFrame": 259
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "audioFile": "audio_fusion/F04.wav",
+      "effectiveStartFrame": 683,
+      "voiceDurSec": 10.0759,
+      "durationSec": 10.5333,
+      "durationInFrames": 316,
+      "karaoke": [
+        {
+          "text": "咖 / 米白 / 深灰 / 浅灰 秋冬四色立体实拍",
+          "startFrame": 1,
+          "endFrame": 158,
+          "words": [
+            {
+              "word": "咖 / 米白 / 深灰 / 浅灰",
+              "startFrame": 1,
+              "endFrame": 106
+            },
+            {
+              "word": "秋冬四色立体实拍",
+              "startFrame": 106,
+              "endFrame": 158
+            }
+          ]
+        },
+        {
+          "text": "164以下选常规不拖地 164以上选加长盖鞋面",
+          "startFrame": 158,
+          "endFrame": 302,
+          "words": [
+            {
+              "word": "164以下选常规不拖地",
+              "startFrame": 158,
+              "endFrame": 230
+            },
+            {
+              "word": "164以上选加长盖鞋面",
+              "startFrame": 230,
+              "endFrame": 302
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "audioFile": "audio_fusion/F05.wav",
+      "effectiveStartFrame": 991,
+      "voiceDurSec": 7.6863,
+      "durationSec": 8.1333,
+      "durationInFrames": 244,
+      "karaoke": [
+        {
+          "text": "源头工厂直发 5.0 满分好评",
+          "startFrame": 1,
+          "endFrame": 111,
+          "words": [
+            {
+              "word": "源头工厂直发",
+              "startFrame": 1,
+              "endFrame": 48
+            },
+            {
+              "word": "5.0 满分好评",
+              "startFrame": 48,
+              "endFrame": 111
+            }
+          ]
+        },
+        {
+          "text": "趁现在全码齐全 点左下角赶紧冲！",
+          "startFrame": 111,
+          "endFrame": 230,
+          "words": [
+            {
+              "word": "趁现在全码齐全",
+              "startFrame": 111,
+              "endFrame": 167
+            },
+            {
+              "word": "点左下角赶紧冲！",
+              "startFrame": 167,
+              "endFrame": 230
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

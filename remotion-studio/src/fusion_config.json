@@ -1,0 +1,124 @@
+{
+  "projectId": "nuomi-pants-fusion",
+  "productName": "加绒垂感糯米阔腿裤",
+  "voice": "zh-CN-XiaoyiNeural",
+  "voiceRate": "+16%",
+  "bgmFile": "media/bgm_b.mp3",
+  "bgmStartSec": 4.0,
+  "videoFile": "local_assets/nuomi-pants/source_video.mp4",
+  "colors": [
+    {
+      "name": "焦糖咖啡",
+      "image": "local_assets/nuomi-pants/color_mocha.jpg",
+      "swatch": "#5C473D"
+    },
+    {
+      "name": "奶呼米白",
+      "image": "local_assets/nuomi-pants/color_cream.jpg",
+      "swatch": "#EFE9DC"
+    },
+    {
+      "name": "高级深灰",
+      "image": "local_assets/nuomi-pants/color_charcoal.jpg",
+      "swatch": "#4B4E54"
+    },
+    {
+      "name": "温柔浅灰",
+      "image": "local_assets/nuomi-pants/color_lightgrey.jpg",
+      "swatch": "#B4B7BD"
+    }
+  ],
+  "fleeceImage": "local_assets/nuomi-pants/fleece_flip.jpg",
+  "waistImage": "local_assets/nuomi-pants/clean_waist.jpg",
+  "beats": [
+    {
+      "id": "F01",
+      "kind": "fastcut_hook",
+      "videoStartSec": 10.1,
+      "videoStartSec2": 18.2,
+      "playbackRate": 1.15,
+      "bigWordTop": "冬天穿加绒裤",
+      "bigWordMain": "别再显胖拖地!",
+      "accentColor": "#FFE033",
+      "voiceover": "冬天穿加绒裤，别再穿成显胖大象腿了！你看这条糯米阔腿裤的上身垂感！",
+      "chunks": [
+        ["冬天穿加绒裤", "别再显胖拖地！"],
+        ["你看这条糯米裤", "神仙上身垂感！"]
+      ],
+      "padAfter": 0.12
+    },
+    {
+      "id": "F02",
+      "kind": "ugc_fleece_proof",
+      "videoStartSec": 13.3,
+      "playbackRate": 0.52,
+      "circle": { "cx": 530, "cy": 970, "rx": 255, "ry": 215 },
+      "label": "500g 重工密织暖绒",
+      "sub": "贴腿穿软乎乎 · 寒冬不透风",
+      "labelX": 430,
+      "labelY": 470,
+      "arrowToX": 540,
+      "arrowToY": 760,
+      "voiceover": "实拍直接翻开裤脚看，整整五百克细腻加绒，贴身穿巨软糯，寒冬出门完全不透风。",
+      "chunks": [
+        ["实拍翻开裤脚看", "500g 扎实细腻暖绒"],
+        ["贴身穿超软糯", "寒冬完全不透风"]
+      ],
+      "padAfter": 0.16
+    },
+    {
+      "id": "F03",
+      "kind": "editorial_specs",
+      "issueTag": "LAB REPORT · 参数实测",
+      "badge": "500g 加绒",
+      "headlineLine1": "高腰直筒垂感",
+      "headlineLine2": "黄金面料不鼓包",
+      "photoMain": "local_assets/nuomi-pants/color_charcoal.jpg",
+      "photoInset": "local_assets/nuomi-pants/clean_waist.jpg",
+      "fabricBars": [
+        { "label": "88.5% 聚酯纤维", "pct": 88.5, "desc": "垂顺抗皱 · 懒人好打理", "color": "#262320" },
+        { "label": "8.1% 粘胶纤维", "pct": 42, "desc": "软糯亲肤 · 透气不闷汗", "color": "#A36B42" },
+        { "label": "3.4% 弹力氨纶", "pct": 28, "desc": "高腰微弹 · 久坐不鼓包", "color": "#C98D3C" }
+      ],
+      "fitPills": ["松紧宽腰不勒肚", "遮胯显腿直", "树脂固色耐穿"],
+      "voiceover": "看实测参数：88.5% 聚酯配粘胶和氨纶黄金比例，高腰松紧不勒肚，久坐膝盖也不容易鼓包。",
+      "chunks": [
+        ["88.5% 聚酯 + 粘胶氨纶", "黄金垂感配比"],
+        ["高腰松紧不勒肚", "久坐不易鼓包"]
+      ],
+      "padAfter": 0.18
+    },
+    {
+      "id": "F04",
+      "kind": "gallery_3d_size",
+      "eyebrow": "4-COLOR 3D GALLERY · 双裤长",
+      "title": "四色高定质感 · 不挑身高",
+      "sizeGuide": [
+        { "range": "164cm 以下", "pick": "选常规款 · 利落不拖地" },
+        { "range": "164cm 及以上", "pick": "选加长款 · 刚好盖鞋面" }
+      ],
+      "voiceover": "焦糖咖、米白、深灰、浅灰四个秋冬百搭色，还分常规和加长双裤长，一米六四以下利落不拖地，高个子刚好盖鞋面。",
+      "chunks": [
+        ["咖 / 米白 / 深灰 / 浅灰", "秋冬四色立体实拍"],
+        ["164以下选常规不拖地", "164以上选加长盖鞋面"]
+      ],
+      "padAfter": 0.18
+    },
+    {
+      "id": "F05",
+      "kind": "hybrid_trust_cta",
+      "videoStartSec": 23.2,
+      "playbackRate": 0.96,
+      "trustTitle": "100+ 实拍评价 · 5.0 满分",
+      "trustSub": "源头工厂直发 · 100% 买家好评率",
+      "perks": ["4 色齐备", "常规 / 加长 · S–XL", "春秋 / 加绒可选"],
+      "ctaText": "点左下角挑颜色尺码",
+      "voiceover": "源头工厂直发拿满五分好评，配大衣羽绒服都很绝，趁现在尺码齐全直接点左下角冲！",
+      "chunks": [
+        ["源头工厂直发", "5.0 满分好评"],
+        ["趁现在全码齐全", "点左下角赶紧冲！"]
+      ],
+      "padAfter": 0.45
+    }
+  ]
+}

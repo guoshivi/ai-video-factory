@@ -13,6 +13,7 @@ Run all commands from the repository root (`<repo-root>`).
 
 | Composition ID | Style | Output | Audio Generator |
 | --- | --- | --- | --- |
+| `FusionMasterReel` *(v0.7 flagship hybrid — S-Grade)* | **Best-of-all-worlds 5-act commercial**: Act1 FastCut zero-card kinetic hook + Lottie shockwave → Act2 slow-mo fleece proof + `@remotion/paths` hand-drawn chalk circle/arrow → Act3 bright warm editorial paper spec lab (`#F4EFE6`, animated fabric ratio bars, Polaroid macro inset, highlighter underline) → Act4 `@remotion/three` 3D 4-color carousel + classic structured 2-column size guide → Act5 live try-on + Lottie verified 5.0 check + hand-drawn cart arrow (`./render_fusion.sh`) | `06_exports/v07_fusion/fusion_master_9x16.mp4` + `.gif` + `scorecard.json` | `remotion-studio/scripts/build_fusion_audio.py` |
 | `FastCutAd` *(v0.6 zero-card fast cut)* | 22s Douyin/Qianchuan performance ad: zero cards/boxes, rapid mid-beat jump cuts, kinetic stroke typography, `@remotion/lottie` shockwaves & sparkles, kick SFX | `06_exports/v06_archetypes/01_fast_cut_22s.mp4` + `.gif` | `remotion-studio/scripts/build_archetype_audio.py` |
 | `NativeUGCReel` *(v0.6 creator hand-drawn)* | 40s Xiaohongshu native try-on review: zero hard boxes, live `@remotion/paths` (`evolvePath`) hand-drawn circles & curved arrows, `@remotion/lottie` checkmarks & sparkles, floating polaroids | `06_exports/v06_archetypes/02_native_ugc_40s.mp4` + `.gif` | `remotion-studio/scripts/build_archetype_audio.py` |
 | `Showcase3DReel` *(v0.6 true 3D gallery)* | 31s `@remotion/three` Three.js studio stage: deterministic frame-driven 3D camera, metallic-bezel 3D product slabs, 4-color 3D rotating carousel, dual-depth fabric showcase (`--gl=angle`) | `06_exports/v06_archetypes/03_showcase_3d_31s.mp4` + `.gif` | `remotion-studio/scripts/build_archetype_audio.py` |
@@ -57,7 +58,8 @@ Official rules from `remotion-dev/skills` are vendored under `references/remotio
      ```
    - Or run the all-in-one wrapper `./render_cinema.sh`.
 
-5. **Mandatory Visual Frame QA (Gate 5)**
+5. **Mandatory Visual Frame QA & Automated Scoring (Gate 5)**
    - Verify codec/duration/resolution with `ffprobe`.
    - Extract at least 1 peak frame per visual beat with `ffmpeg -ss <t> -i <mp4> -frames:v 1` and visually inspect EVERY frame for text clipping, overlap, contrast, or subtitle overflow before delivering to the user.
+   - Run the automated **6-Dimension Commercial Video Scorecard** (`python3 remotion-studio/scripts/score_video.py --benchmark` or `--video <mp4> --profile <key>`) and target **90+/100 (S-Grade)** across Hook, Luminance/Rhythm Contrast, Conversion Specs, Motion Craft, Audio/Captions, and Platform Safe-Zone.
    - Label any illustrative/demo metrics clearly before publishing.
