@@ -1,0 +1,359 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transitionFrames": 10,
+  "totalFrames": 1624,
+  "totalSec": 54.133,
+  "scenes": [
+    {
+      "id": "P01",
+      "audioFile": "audio_product/P01.wav",
+      "effectiveStartFrame": 0,
+      "voiceDurSec": 6.6486,
+      "durationSec": 7.2,
+      "durationInFrames": 216,
+      "karaoke": [
+        {
+          "text": "冬天想穿 加绒裤",
+          "startFrame": 1,
+          "endFrame": 51,
+          "words": [
+            {
+              "word": "冬天想穿",
+              "startFrame": 1,
+              "endFrame": 29
+            },
+            {
+              "word": "加绒裤",
+              "startFrame": 29,
+              "endFrame": 51
+            }
+          ]
+        },
+        {
+          "text": "最怕显胖 还拖地？",
+          "startFrame": 51,
+          "endFrame": 107,
+          "words": [
+            {
+              "word": "最怕显胖",
+              "startFrame": 51,
+              "endFrame": 79
+            },
+            {
+              "word": "还拖地？",
+              "startFrame": 79,
+              "endFrame": 107
+            }
+          ]
+        },
+        {
+          "text": "你看这条糯米裤的 上身垂感！",
+          "startFrame": 107,
+          "endFrame": 199,
+          "words": [
+            {
+              "word": "你看这条糯米裤的",
+              "startFrame": 107,
+              "endFrame": 164
+            },
+            {
+              "word": "上身垂感！",
+              "startFrame": 164,
+              "endFrame": 199
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "audioFile": "audio_product/P02.wav",
+      "effectiveStartFrame": 206,
+      "voiceDurSec": 8.4991,
+      "durationSec": 9.0667,
+      "durationInFrames": 272,
+      "karaoke": [
+        {
+          "text": "翻开裤脚看实拍 500克扎实分量",
+          "startFrame": 1,
+          "endFrame": 104,
+          "words": [
+            {
+              "word": "翻开裤脚看实拍",
+              "startFrame": 1,
+              "endFrame": 49
+            },
+            {
+              "word": "500克扎实分量",
+              "startFrame": 49,
+              "endFrame": 104
+            }
+          ]
+        },
+        {
+          "text": "内里细腻加绒 贴身穿超软糯",
+          "startFrame": 104,
+          "endFrame": 186,
+          "words": [
+            {
+              "word": "内里细腻加绒",
+              "startFrame": 104,
+              "endFrame": 145
+            },
+            {
+              "word": "贴身穿超软糯",
+              "startFrame": 145,
+              "endFrame": 186
+            }
+          ]
+        },
+        {
+          "text": "微弹面料 久坐不易鼓包",
+          "startFrame": 186,
+          "endFrame": 254,
+          "words": [
+            {
+              "word": "微弹面料",
+              "startFrame": 186,
+              "endFrame": 213
+            },
+            {
+              "word": "久坐不易鼓包",
+              "startFrame": 213,
+              "endFrame": 254
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "audioFile": "audio_product/P03.wav",
+      "effectiveStartFrame": 468,
+      "voiceDurSec": 8.9492,
+      "durationSec": 9.5333,
+      "durationInFrames": 286,
+      "karaoke": [
+        {
+          "text": "高腰直筒剪裁 遮胯不挑身材",
+          "startFrame": 1,
+          "endFrame": 101,
+          "words": [
+            {
+              "word": "高腰直筒剪裁",
+              "startFrame": 1,
+              "endFrame": 51
+            },
+            {
+              "word": "遮胯不挑身材",
+              "startFrame": 51,
+              "endFrame": 101
+            }
+          ]
+        },
+        {
+          "text": "垂坠感直接 把腿拉长",
+          "startFrame": 101,
+          "endFrame": 176,
+          "words": [
+            {
+              "word": "垂坠感直接",
+              "startFrame": 101,
+              "endFrame": 143
+            },
+            {
+              "word": "把腿拉长",
+              "startFrame": 143,
+              "endFrame": 176
+            }
+          ]
+        },
+        {
+          "text": "松紧腰设计 舒适不勒肚子",
+          "startFrame": 176,
+          "endFrame": 268,
+          "words": [
+            {
+              "word": "松紧腰设计",
+              "startFrame": 176,
+              "endFrame": 218
+            },
+            {
+              "word": "舒适不勒肚子",
+              "startFrame": 218,
+              "endFrame": 268
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "audioFile": "audio_product/P04.wav",
+      "effectiveStartFrame": 744,
+      "voiceDurSec": 10.7919,
+      "durationSec": 11.3667,
+      "durationInFrames": 341,
+      "karaoke": [
+        {
+          "text": "咖啡 · 米白 · 深灰 · 浅灰 秋冬四色齐备",
+          "startFrame": 1,
+          "endFrame": 136,
+          "words": [
+            {
+              "word": "咖啡 · 米白 · 深灰 · 浅灰",
+              "startFrame": 1,
+              "endFrame": 101
+            },
+            {
+              "word": "秋冬四色齐备",
+              "startFrame": 101,
+              "endFrame": 136
+            }
+          ]
+        },
+        {
+          "text": "164cm 以下选常规 利落不拖地",
+          "startFrame": 136,
+          "endFrame": 229,
+          "words": [
+            {
+              "word": "164cm 以下选常规",
+              "startFrame": 136,
+              "endFrame": 200
+            },
+            {
+              "word": "利落不拖地",
+              "startFrame": 200,
+              "endFrame": 229
+            }
+          ]
+        },
+        {
+          "text": "164cm 以上选加长 刚好盖鞋面",
+          "startFrame": 229,
+          "endFrame": 323,
+          "words": [
+            {
+              "word": "164cm 以上选加长",
+              "startFrame": 229,
+              "endFrame": 294
+            },
+            {
+              "word": "刚好盖鞋面",
+              "startFrame": 294,
+              "endFrame": 323
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "audioFile": "audio_product/P05.wav",
+      "effectiveStartFrame": 1075,
+      "voiceDurSec": 9.4992,
+      "durationSec": 10.0667,
+      "durationInFrames": 302,
+      "karaoke": [
+        {
+          "text": "源头工厂直发 5.0 满分好评",
+          "startFrame": 1,
+          "endFrame": 100,
+          "words": [
+            {
+              "word": "源头工厂直发",
+              "startFrame": 1,
+              "endFrame": 44
+            },
+            {
+              "word": "5.0 满分好评",
+              "startFrame": 44,
+              "endFrame": 100
+            }
+          ]
+        },
+        {
+          "text": "春秋常规 / 冬季加绒 随心选",
+          "startFrame": 100,
+          "endFrame": 199,
+          "words": [
+            {
+              "word": "春秋常规 / 冬季加绒",
+              "startFrame": 100,
+              "endFrame": 178
+            },
+            {
+              "word": "随心选",
+              "startFrame": 178,
+              "endFrame": 199
+            }
+          ]
+        },
+        {
+          "text": "配大衣羽绒服 怎么搭都高级",
+          "startFrame": 199,
+          "endFrame": 284,
+          "words": [
+            {
+              "word": "配大衣羽绒服",
+              "startFrame": 199,
+              "endFrame": 242
+            },
+            {
+              "word": "怎么搭都高级",
+              "startFrame": 242,
+              "endFrame": 284
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "audioFile": "audio_product/P06.wav",
+      "effectiveStartFrame": 1367,
+      "voiceDurSec": 7.9169,
+      "durationSec": 8.5667,
+      "durationInFrames": 257,
+      "karaoke": [
+        {
+          "text": "又暖和又显腿长的 秋冬百搭神裤",
+          "startFrame": 1,
+          "endFrame": 128,
+          "words": [
+            {
+              "word": "又暖和又显腿长的",
+              "startFrame": 1,
+              "endFrame": 74
+            },
+            {
+              "word": "秋冬百搭神裤",
+              "startFrame": 74,
+              "endFrame": 128
+            }
+          ]
+        },
+        {
+          "text": "直接点左下角 挑颜色尺码！",
+          "startFrame": 128,
+          "endFrame": 237,
+          "words": [
+            {
+              "word": "直接点左下角",
+              "startFrame": 128,
+              "endFrame": 183
+            },
+            {
+              "word": "挑颜色尺码！",
+              "startFrame": 183,
+              "endFrame": 237
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

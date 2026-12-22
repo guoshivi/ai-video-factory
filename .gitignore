@@ -27,3 +27,7 @@ local_projects/
 *.wav
 *.mp3
 *.aiff
+
+# Private product test assets
+remotion-studio/public/local_assets/
+remotion-studio/public/audio_product/

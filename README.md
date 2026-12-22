@@ -53,7 +53,8 @@ cd remotion-studio && npm run studio
 
 | 版本 | Composition / 脚本 | 视觉与技术特点 |
 | --- | --- | --- |
-| **v0.3 电影杂志风（主线）** | `EditorialCinemaReel` + `Cover3x4` (`./render_cinema.sh`) | 实拍视频 B-roll + 暖白杂志纸反差 + 1 商品 3 种广告质感快切 + 真电子配乐闪避 + 逐词卡点字幕 + 自动出 3:4 封面 |
+| **v0.4 通用商品 JSON 带货引擎（最新）** | `ProductAdReel` + `ProductCover3x4` (`./render_product.sh`) | **零改 React 代码**：编辑 `src/product_config.json` 即可换品、换色板、换女声/男声配音；支持嵌入实拍试穿视频 + 暖白杂志版型页 + 4 色图鉴 + 身高尺码指南 + 3:4 带货封面 |
+| **v0.3 电影杂志风** | `EditorialCinemaReel` + `Cover3x4` (`./render_cinema.sh`) | 实拍视频 B-roll + 暖白杂志纸反差 + 1 商品 3 种广告质感快切 + 真电子配乐闪避 + 逐词卡点字幕 + 自动出 3:4 封面 |
 | **v0.2 电商×AI 双飞轮版** | `CombineReel` (`npm run audio:reel && npm run render:reel`) | 6 场暗黑科技风动效（1→10 钩子、预算条、双飞轮、1 变 3 手机赛马卡、效率记分卡、CTA） |
 | **v0.1 架构展示 & 极速烟测** | `ShowcaseVideo` (`./render_showcase.sh`) & `scripts/render_demo.py` | 4 层架构动效演示；以及纯 Python + Pillow + FFmpeg 5 秒极速出片烟测 |
 
@@ -101,7 +102,7 @@ ai-video-factory/
 
 ## Roadmap
 
-- [ ] **全 JSON 驱动配置**：不改 React 代码，只改一份 `project.json` 即可换品、换皮肤、换多组前 3 秒钩子
+- [x] **全 JSON 驱动配置（v0.4 已上线）**：不改 React 代码，只改 `remotion-studio/src/product_config.json` + `./render_product.sh` 即可换品、换配色、换语音并输出 3:4 封面
 - [ ] **批量赛马模式（`--batch`）**：1 份商品卖点一次批量输出 3–10 条不同钩子/视觉风格的独立投流成片
 - [ ] **Whisper 真人口播接入**：实拍口播自动去静音/口癖 + 精准字级时间戳对齐 + 动效信息卡叠层
 - [ ] **剪映草稿导出**：渲染无字幕底片 + 自动生成可编辑的剪映专业版多轨草稿

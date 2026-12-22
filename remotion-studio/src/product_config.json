@@ -1,0 +1,157 @@
+{
+  "projectId": "nuomi-pants",
+  "brandTag": "WINTER LOOKBOOK · 实拍测评",
+  "productName": "加绒垂感糯米阔腿裤",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "voiceRate": "+13%",
+  "bgmFile": "media/bgm_c.mp3",
+  "bgmStartSec": 2.0,
+  "palette": {
+    "darkBg": "#161210",
+    "paperBg": "#F6F1E9",
+    "paperCard": "#FFFDF9",
+    "ink": "#1D1714",
+    "accent": "#E8A86B",
+    "highlight": "#F6C97E",
+    "cta": "#D95338"
+  },
+  "cover": {
+    "eyebrow": "1688 源头工厂实拍",
+    "badge": "500g 加绒",
+    "topLabel": "小个子冬天必冲！",
+    "headlineLine1": "显瘦不拖地",
+    "headlineLine2": "垂感糯米阔腿裤",
+    "subline": "4 色齐备 · 常规 / 加长双裤长 · 好评率 100%",
+    "heroImage": "local_assets/nuomi-pants/color_mocha.jpg",
+    "insetImage": "local_assets/nuomi-pants/fleece_flip.jpg",
+    "insetTag": "实拍加厚绒里"
+  },
+  "scenes": [
+    {
+      "id": "P01",
+      "type": "video_hook",
+      "label": "01 / HOOK",
+      "videoFile": "local_assets/nuomi-pants/source_video.mp4",
+      "videoStartSec": 10.0,
+      "eyebrow": "2026 WINTER · 源头工厂实拍",
+      "headlineLine1": "冬天穿加绒裤",
+      "headlineLine2": "最怕显胖显腿短？",
+      "subline": "试试这条高腰垂感糯米阔腿裤",
+      "voiceover": "冬天想穿加绒裤，又怕穿成大象腿还拖地？你看这条糯米阔腿裤的上身垂感！",
+      "chunks": [
+        ["冬天想穿", "加绒裤"],
+        ["最怕显胖", "还拖地？"],
+        ["你看这条糯米裤的", "上身垂感！"]
+      ],
+      "padAfter": 0.22
+    },
+    {
+      "id": "P02",
+      "type": "video_proof",
+      "label": "02 / FLEECE",
+      "videoFile": "local_assets/nuomi-pants/source_video.mp4",
+      "videoStartSec": 13.4,
+      "playbackRate": 0.52,
+      "eyebrow": "实拍翻里 · 拒绝虚标",
+      "headline": "500g 重工加厚绒里",
+      "specs": [
+        { "title": "500g 分量", "desc": "扎实加绒 · 寒冬不透风" },
+        { "title": "黄金配比", "desc": "88.5% 聚酯 + 8.1% 粘胶" },
+        { "title": "3.4% 氨纶", "desc": "软糯微弹 · 久坐不易鼓包" }
+      ],
+      "voiceover": "翻开裤脚看实拍，整整五百克分量，内里细腻加绒贴身穿超软糯，加了氨纶微弹，久坐也不容易鼓包。",
+      "chunks": [
+        ["翻开裤脚看实拍", "500克扎实分量"],
+        ["内里细腻加绒", "贴身穿超软糯"],
+        ["微弹面料", "久坐不易鼓包"]
+      ],
+      "padAfter": 0.24
+    },
+    {
+      "id": "P03",
+      "type": "editorial_paper",
+      "label": "03 / FIT GUIDE",
+      "issueText": "FIT REPORT · 版型实测",
+      "issueTag": "HIGH WAIST",
+      "headlineLine1": "高腰直筒垂感",
+      "headlineLine2": "遮胯秒拉腿长",
+      "photoMain": "local_assets/nuomi-pants/color_charcoal.jpg",
+      "photoCaption": "FIG.01 · CHARCOAL FIT",
+      "detailPhoto": "local_assets/nuomi-pants/clean_waist.jpg",
+      "points": [
+        { "tag": "高腰版型", "title": "松紧宽腰 · 舒适不勒肚" },
+        { "tag": "直筒阔腿", "title": "遮胯遮肉 · 视觉显腿直" },
+        { "tag": "树脂固色", "title": "垂顺耐穿 · 懒人好打理" }
+      ],
+      "voiceover": "高腰宽松直筒剪裁，对梨形身材和小肚腩特别友好，垂坠感直接把腿拉长，松紧腰设计完全不勒肚子。",
+      "chunks": [
+        ["高腰直筒剪裁", "遮胯不挑身材"],
+        ["垂坠感直接", "把腿拉长"],
+        ["松紧腰设计", "舒适不勒肚子"]
+      ],
+      "padAfter": 0.24
+    },
+    {
+      "id": "P04",
+      "type": "color_grid",
+      "label": "04 / 4 COLORS",
+      "eyebrow": "4 色实拍 · 双裤长任选",
+      "headline": "小个子和高个子都不踩雷",
+      "colors": [
+        { "name": "焦糖咖啡", "image": "local_assets/nuomi-pants/color_mocha.jpg", "swatch": "#5C473D", "objectPos": "center 62%" },
+        { "name": "奶呼米白", "image": "local_assets/nuomi-pants/color_cream.jpg", "swatch": "#EFE9DC", "objectPos": "center 84%" },
+        { "name": "高级深灰", "image": "local_assets/nuomi-pants/color_charcoal.jpg", "swatch": "#4B4E54", "objectPos": "center 65%" },
+        { "name": "温柔浅灰", "image": "local_assets/nuomi-pants/color_lightgrey.jpg", "swatch": "#B4B7BD", "objectPos": "center 86%" }
+      ],
+      "sizeGuide": [
+        { "range": "164cm 以下", "pick": "选常规款 · 利落不拖地" },
+        { "range": "164cm 及以上", "pick": "选加长款 · 刚好盖鞋面" }
+      ],
+      "voiceover": "咖啡、米白、深灰、浅灰四个秋冬百搭色，还贴心分了常规和加长两个裤长，一米六四以下不拖地，高个子也能刚好盖鞋面。",
+      "chunks": [
+        ["咖啡 · 米白 · 深灰 · 浅灰", "秋冬四色齐备"],
+        ["164cm 以下选常规", "利落不拖地"],
+        ["164cm 以上选加长", "刚好盖鞋面"]
+      ],
+      "padAfter": 0.25
+    },
+    {
+      "id": "P05",
+      "type": "video_proof_light",
+      "label": "05 / SOCIAL PROOF",
+      "videoFile": "local_assets/nuomi-pants/source_video.mp4",
+      "videoStartSec": 0.5,
+      "eyebrow": "真实买家口碑",
+      "headline": "源头工厂直发 · 5.0 满分好评",
+      "badges": [
+        { "value": "5.0 分", "label": "100+ 真实评价" },
+        { "value": "100%", "label": "买家好评率" },
+        { "value": "S–XL", "label": "春秋 / 加绒可选" }
+      ],
+      "voiceover": "源头工厂直发，一百多条真实评价拿满五分好评，还有春秋常规款和冬季加绒款可选，配大衣羽绒服都很绝。",
+      "chunks": [
+        ["源头工厂直发", "5.0 满分好评"],
+        ["春秋常规 / 冬季加绒", "随心选"],
+        ["配大衣羽绒服", "怎么搭都高级"]
+      ],
+      "padAfter": 0.24
+    },
+    {
+      "id": "P06",
+      "type": "outro_cta",
+      "label": "06 / SHOP NOW",
+      "bgImage": "local_assets/nuomi-pants/color_cream.jpg",
+      "eyebrow": "WINTER ESSENTIAL · 闭眼入",
+      "headlineLine1": "显瘦不冻腿",
+      "headlineLine2": "4 色双裤长闭眼冲",
+      "ctaText": "点击左下角看同款",
+      "perks": ["咖啡/米白/深灰/浅灰", "常规/加长 · S–XL", "500g 软糯加绒"],
+      "voiceover": "冬天想要一条又暖和又显腿长的百搭神裤，直接点左下角挑颜色尺码，趁尺码齐全赶紧冲！",
+      "chunks": [
+        ["又暖和又显腿长的", "秋冬百搭神裤"],
+        ["直接点左下角", "挑颜色尺码！"]
+      ],
+      "padAfter": 0.65
+    }
+  ]
+}

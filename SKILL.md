@@ -13,8 +13,8 @@ Run all commands from the repository root (`<repo-root>`).
 
 | Composition ID | Style | Output | Audio Generator |
 | --- | --- | --- | --- |
-| `EditorialCinemaReel` *(default)* | Anti-PPT editorial cinema: real video B-roll, warm magazine paper (`#F4EFE6`) contrast cuts, 3-style product showcase, `@remotion/transitions`, `@remotion/noise` handheld drift, word-by-word karaoke captions | `06_exports/editorial_cinema_9x16.mp4` | `remotion-studio/scripts/build_cinema_audio.py` |
-| `Cover3x4` *(Still)* | Diagonal split high-CTR cover (`1242×1660`) | `06_exports/cover_3x4.png` | N/A |
+| `ProductAdReel` + `ProductCover3x4` *(e-commerce JSON-driven)* | 100% driven by `remotion-studio/src/product_config.json` + `./render_product.sh`: real try-on video hooks, slow-mo fabric proof, warm editorial fit sheet, 4-color lookbook grid + size guide, 3:4 cover | `06_exports/product_ad_9x16.mp4` + `06_exports/product_cover_3x4.png` | `remotion-studio/scripts/build_product_audio.py` |
+| `EditorialCinemaReel` + `Cover3x4` | Anti-PPT editorial cinema: real video B-roll, warm magazine paper (`#F4EFE6`) contrast cuts, 3-style product showcase, `@remotion/transitions`, `@remotion/noise` handheld drift, word-by-word karaoke captions | `06_exports/editorial_cinema_9x16.mp4` + `06_exports/cover_3x4.png` | `remotion-studio/scripts/build_cinema_audio.py` |
 | `CombineReel` | Dual-engine E-commerce × AI dark motion-graphics reel | `06_exports/ecom_ai_reel_9x16.mp4` | `remotion-studio/scripts/build_reel_audio.py` |
 | `ShowcaseVideo` | 6-scene tech architecture showcase | `06_exports/showcase_9x16.mp4` | `remotion-studio/scripts/build_audio.py` |
 
