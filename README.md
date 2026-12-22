@@ -49,11 +49,12 @@ cd remotion-studio && npm run studio
 
 ---
 
-## 仓库内置的 7 代演进版本（全部保留，按需直出）
+## 仓库内置的 8 代演进版本（全部保留，按需直出）
 
 | 版本 | Composition / 脚本 | 视觉与技术特点 |
 | --- | --- | --- |
-| **v0.7 全能融合旗舰版 + 自动打分系统（最新 · S级）** | `./render_fusion.sh` (`FusionMasterReel` + `scripts/score_video.py`) | **博采众长 5 幕融合架构**：① FastCut 零卡片动态开场 + Lottie 冲击波 → ② 实拍慢镜验绒 + `@remotion/paths` 手绘粉笔圈/箭头 → ③ **暖白杂志参数实验室**（保留并升级经典参数页：动态成分条 + 拍立得微距 + 手绘高亮线）→ ④ **`@remotion/three` 真 3D 四色画廊 + 经典双裤长尺码指南** → ⑤ 实拍信任收尾 + Lottie 5.0 绿勾 + 手绘左下角导购箭头；内置 **6 维度 100 分制自动打分引擎**（Hook / 明暗反差 / 转化参数 / 动效工艺 / 音画字幕 / 安全区），客观量化打分驱动迭代 |
+| **v0.8 积木式全能融合随机引擎（最新 · 486+ 结构组合全 S 级）** | `./render_fusion.sh --random` / `--matrix` (`scripts/fusion_director.py`) | **彻底告别“只换颜色”**：每一幕内置 3 套**完全不同结构与动效引擎的积木**（开场：极速描边 / 闪电上下分屏 / 拍立得快闪；验货：手绘粉笔圈 / 2.0×光学放大镜 / 激光扫绒；参数：暖白进度条 / 蓝图动态圆环仪表盘 / 高定 500g Bento；3D 四色+尺码：3D 旋转画廊 / 3D 扇形展墙+身高标尺 / 错层 3D 立柱；转化收尾：玻璃信任+手绘箭头 / 买家好评气泡流 / 上下分屏海报）× **2 套叙事顺序**（经典顺序 / 参数前置，音画自动同步重排）× **约束兼容美学随机导演**（不撞色、不去重、每条保底 98.5/100 S 级） |
+| **v0.7 全能融合旗舰版 + 自动打分系统** | `./render_fusion.sh` (`FusionMasterReel` + `scripts/score_video.py`) | 博采众长 5 幕融合架构 + **6 维度 100 分制自动打分引擎**（Hook / 明暗反差 / 转化参数 / 动效工艺 / 音画字幕 / 安全区） |
 | **v0.6 多片种动效引擎** | `./render_archetypes.sh` (`FastCutAd` / `NativeUGCReel` / `Showcase3DReel`) | 3 套独立骨架单品流（22s 零卡片快切投流 / 40s 小红书手绘种草 / 31s 真 3D 空间展馆）+ `gifenc` 动图预览 + 内嵌官方 `remotion-dev/skills` 规范 |
 | **v0.5 多风格真随机引擎** | `./render_product.sh --randomize` (`scripts/randomize_style.py`, `batch_render_8.py`) | 4 套主题（暖白杂志 / 电光黄潮牌 / 极简画廊 / 暗夜胶片）× 每场 3 套构图 × 4 种字幕风格 × 4 套转场（3D `flip` / `clockWipe` / `wipe` / `slide`）× 3 种封面构图 × 单次打包批量 8 连发 |
 | **v0.4 通用商品 JSON 带货引擎** | `ProductAdReel` + `ProductCover3x4` (`./render_product.sh`) | **零改 React 代码**：编辑 `src/product_config.json` 即可换品、换色板、换配音并输出 3:4 带货封面 |
