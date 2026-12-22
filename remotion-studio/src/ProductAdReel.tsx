@@ -5,6 +5,7 @@ import {
   Img,
   OffthreadVideo,
   Sequence,
+  getInputProps,
   interpolate,
   spring,
   staticFile,
@@ -24,22 +25,51 @@ import { FONT_FAMILY, MONO_FONT } from "./theme";
 
 const cfg = rawConfig as any;
 const timeline = rawTimeline as any;
-const P = cfg.palette;
 const TF: number = timeline.transitionFrames;
-const STYLE = cfg.styleProfile || {
-  theme: "warm_editorial",
-  hookLayout: "top_banner",
-  proofLayout: "glass_bars",
-  editorialLayout: "polaroid_left",
-  colorLayout: "grid_2x2",
-  captionStyle: "pill_dark",
-  transitionPack: "editorial_wipe",
-  letterbox: false,
-};
 
-const isPaperDark = STYLE.theme === "midnight_cinema";
+interface StyleCtx {
+  P: any;
+  STYLE: any;
+  isPaperDark: boolean;
+  solidDark: string;
+  solidTextOnDark: string;
+}
 
-const ProductOverlay: React.FC<{ mode: "dark" | "paper"; label: string }> = ({ mode, label }) => {
+function resolveStyleCtx(): StyleCtx {
+  const input = (getInputProps() || {}) as any;
+  const STYLE = {
+    theme: "warm_editorial",
+    hookLayout: "top_banner",
+    proofLayout: "glass_bars",
+    editorialLayout: "polaroid_left",
+    colorLayout: "grid_2x2",
+    captionStyle: "pill_dark",
+    transitionPack: "editorial_wipe",
+    coverLayout: "full_bleed_inset",
+    letterbox: false,
+    ...(cfg.styleProfile || {}),
+    ...(input.styleProfile || {}),
+  };
+  const P = {
+    ...(cfg.palette || {}),
+    ...(input.palette || {}),
+  };
+  const isPaperDark = STYLE.theme === "midnight_cinema";
+  return {
+    P,
+    STYLE,
+    isPaperDark,
+    solidDark: "#0F1117",
+    solidTextOnDark: "#FFFFFF",
+  };
+}
+
+const ProductOverlay: React.FC<{ ctx: StyleCtx; mode: "dark" | "paper"; label: string }> = ({
+  ctx,
+  mode,
+  label,
+}) => {
+  const { P, STYLE, isPaperDark } = ctx;
   const isPaper = mode === "paper" && !isPaperDark;
   return (
     <AbsoluteFill style={{ pointerEvents: "none", zIndex: 50 }}>
@@ -69,10 +99,10 @@ const ProductOverlay: React.FC<{ mode: "dark" | "paper"; label: string }> = ({ m
           fontSize: 21,
           letterSpacing: 2,
           color: STYLE.letterbox
-            ? "rgba(255,255,255,0.75)"
+            ? "rgba(255,255,255,0.78)"
             : isPaper
             ? "rgba(20,20,24,0.68)"
-            : "rgba(255,248,240,0.80)",
+            : "rgba(255,248,240,0.82)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -93,7 +123,8 @@ const ProductOverlay: React.FC<{ mode: "dark" | "paper"; label: string }> = ({ m
 };
 
 /* ---------- SCENE 1: 3 Hook Layout Variants ---------- */
-const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, karaoke }) => {
+const SceneVideoHook: React.FC<{ ctx: StyleCtx; sc: any; karaoke: KaraokeLine[] }> = ({ ctx, sc, karaoke }) => {
+  const { P, STYLE, isPaperDark, solidDark } = ctx;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const hIn = spring({ frame: frame - 4, fps, config: { damping: 12, stiffness: 185 } });
@@ -101,18 +132,18 @@ const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
   const layout = STYLE.hookLayout;
 
   if (layout === "split_screen") {
+    const captionMode = isPaperDark ? "dark" : "paper";
     return (
       <AbsoluteFill style={{ backgroundColor: P.paperBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
-        {/* Top 58%: crisp live try-on video */}
         <div
           style={{
             position: "absolute",
             top: 0,
             left: 0,
             right: 0,
-            height: 1120,
+            height: 1100,
             overflow: "hidden",
-            borderBottom: `6px solid ${P.ink}`,
+            borderBottom: `6px solid ${isPaperDark ? P.accent : P.ink}`,
           }}
         >
           <HandheldCam intensity={6} baseScale={1.04} zoomPerFrame={0.0005}>
@@ -129,8 +160,9 @@ const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
               bottom: 24,
               left: 52,
               padding: "10px 24px",
-              backgroundColor: P.ink,
+              backgroundColor: solidDark,
               color: P.highlight,
+              border: `2px solid ${P.highlight}`,
               fontFamily: MONO_FONT,
               fontSize: 24,
               fontWeight: 900,
@@ -142,15 +174,14 @@ const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
           </div>
         </div>
 
-        {/* Bottom 42%: high-impact graphic poster block */}
         <div
           style={{
             position: "absolute",
-            top: 1126,
+            top: 1106,
             left: 0,
             right: 0,
             bottom: 0,
-            padding: "44px 56px",
+            padding: "42px 56px",
             backgroundColor: P.paperBg,
           }}
         >
@@ -167,18 +198,18 @@ const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
           >
             {sc.headlineLine1}
             <br />
-            <span style={{ color: P.cta }}>{sc.headlineLine2}</span>
+            <span style={{ color: isPaperDark ? P.highlight : P.cta }}>{sc.headlineLine2}</span>
           </div>
           <div
             style={{
               marginTop: 22,
               display: "inline-block",
               padding: "12px 26px",
-              backgroundColor: P.ink,
+              backgroundColor: isPaperDark ? P.cta : solidDark,
               color: "#FFFFFF",
               fontSize: 28,
               fontWeight: 800,
-              boxShadow: `6px 6px 0px ${P.cta}`,
+              boxShadow: `6px 6px 0px ${isPaperDark ? P.accent : P.cta}`,
               opacity: Math.min(1, subIn),
             }}
           >
@@ -186,8 +217,8 @@ const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
           </div>
         </div>
 
-        <ProductOverlay mode="dark" label={sc.label} />
-        <KaraokeCaption lines={karaoke} mode="paper" variant={STYLE.captionStyle} accentColor={P.cta} />
+        <ProductOverlay ctx={ctx} mode="dark" label={sc.label} />
+        <KaraokeCaption lines={karaoke} mode={captionMode} variant={STYLE.captionStyle} accentColor={isPaperDark ? P.highlight : P.cta} />
       </AbsoluteFill>
     );
   }
@@ -200,7 +231,7 @@ const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
             src={staticFile(sc.videoFile)}
             startFrom={Math.round((sc.videoStartSec || 0) * fps)}
             muted
-            style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.62) contrast(1.08)" }}
+            style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.58) contrast(1.08)" }}
           />
         </HandheldCam>
         <AbsoluteFill
@@ -228,7 +259,7 @@ const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
           </div>
           <div
             style={{
-              fontSize: 94,
+              fontSize: 92,
               fontWeight: 900,
               color: "#FFFFFF",
               lineHeight: 1.1,
@@ -247,7 +278,7 @@ const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
               marginTop: 34,
               padding: "14px 32px",
               borderRadius: 16,
-              backgroundColor: "rgba(10,12,16,0.72)",
+              backgroundColor: "rgba(10,12,16,0.76)",
               backdropFilter: "blur(12px)",
               border: `1.5px solid ${P.accent}`,
               fontSize: 32,
@@ -259,13 +290,12 @@ const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
             {sc.subline}
           </div>
         </AbsoluteFill>
-        <ProductOverlay mode="dark" label={sc.label} />
+        <ProductOverlay ctx={ctx} mode="dark" label={sc.label} />
         <KaraokeCaption lines={karaoke} mode="dark" variant={STYLE.captionStyle} accentColor={P.highlight} />
       </AbsoluteFill>
     );
   }
 
-  // Default: top_banner
   return (
     <AbsoluteFill style={{ backgroundColor: P.darkBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
       <HandheldCam intensity={7} baseScale={1.03} zoomPerFrame={0.0005}>
@@ -339,14 +369,15 @@ const SceneVideoHook: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
           {sc.subline}
         </div>
       </div>
-      <ProductOverlay mode="dark" label={sc.label} />
+      <ProductOverlay ctx={ctx} mode="dark" label={sc.label} />
       <KaraokeCaption lines={karaoke} mode="dark" variant={STYLE.captionStyle} accentColor={P.highlight} />
     </AbsoluteFill>
   );
 };
 
 /* ---------- SCENE 2: 3 Proof Layout Variants ---------- */
-const SceneVideoProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, karaoke }) => {
+const SceneVideoProof: React.FC<{ ctx: StyleCtx; sc: any; karaoke: KaraokeLine[] }> = ({ ctx, sc, karaoke }) => {
+  const { P, STYLE, isPaperDark } = ctx;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const headIn = spring({ frame: frame - 4, fps, config: { damping: 14, stiffness: 180 } });
@@ -405,7 +436,6 @@ const SceneVideoProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, ka
         </div>
       </div>
 
-      {/* Layout Variant A: Floating staggered comic/brutalist callout tags */}
       {layout === "floating_tags" && (
         <div style={{ position: "absolute", top: 470, left: 52, right: 64, display: "flex", flexDirection: "column", gap: 38 }}>
           {sc.specs.map((sp: any, idx: number) => {
@@ -418,7 +448,7 @@ const SceneVideoProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, ka
                 style={{
                   alignSelf: alignRight ? "flex-end" : "flex-start",
                   padding: "20px 30px",
-                  backgroundColor: idx === 0 ? P.highlight : "#FFFFFF",
+                  backgroundColor: idx === 0 ? "#FFE033" : "#FFFFFF",
                   color: "#111318",
                   border: "3px solid #111318",
                   boxShadow: "8px 8px 0px #111318",
@@ -436,7 +466,6 @@ const SceneVideoProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, ka
         </div>
       )}
 
-      {/* Layout Variant B: Crisp bottom card drawer with 3 columns */}
       {layout === "bottom_sheet" && (
         <div
           style={{
@@ -447,7 +476,7 @@ const SceneVideoProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, ka
             padding: "30px 26px",
             borderRadius: 28,
             backgroundColor: P.paperCard,
-            border: `3px solid ${P.ink}`,
+            border: `3px solid ${isPaperDark ? P.accent : P.ink}`,
             boxShadow: "0 24px 60px rgba(0,0,0,0.5)",
             display: "grid",
             gridTemplateColumns: "1fr 1fr 1fr",
@@ -462,12 +491,12 @@ const SceneVideoProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, ka
                 style={{
                   textAlign: "center",
                   padding: "10px 8px",
-                  borderRight: idx < 2 ? "1.5px solid rgba(20,20,24,0.12)" : "none",
+                  borderRight: idx < 2 ? (isPaperDark ? "1.5px solid rgba(255,255,255,0.14)" : "1.5px solid rgba(20,20,24,0.12)") : "none",
                   transform: `translateY(${(1 - p) * 24}px)`,
                   opacity: Math.min(1, p),
                 }}
               >
-                <div style={{ fontSize: 34, fontWeight: 900, color: P.cta }}>{sp.title}</div>
+                <div style={{ fontSize: 34, fontWeight: 900, color: isPaperDark ? P.highlight : P.cta }}>{sp.title}</div>
                 <div style={{ fontSize: 22, fontWeight: 700, color: isPaperDark ? "#E6EAF2" : P.ink, marginTop: 10, lineHeight: 1.35 }}>
                   {sp.desc}
                 </div>
@@ -477,7 +506,6 @@ const SceneVideoProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, ka
         </div>
       )}
 
-      {/* Layout Variant C: glass_bars */}
       {layout === "glass_bars" && (
         <div
           style={{
@@ -516,32 +544,34 @@ const SceneVideoProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, ka
         </div>
       )}
 
-      <ProductOverlay mode="dark" label={sc.label} />
+      <ProductOverlay ctx={ctx} mode="dark" label={sc.label} />
       <KaraokeCaption lines={karaoke} mode="dark" variant={STYLE.captionStyle} accentColor={P.highlight} />
     </AbsoluteFill>
   );
 };
 
 /* ---------- SCENE 3: 3 Editorial Layout Variants ---------- */
-const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, karaoke }) => {
+const SceneEditorialPaper: React.FC<{ ctx: StyleCtx; sc: any; karaoke: KaraokeLine[] }> = ({ ctx, sc, karaoke }) => {
+  const { P, STYLE, isPaperDark, solidDark } = ctx;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const photoIn = spring({ frame: frame - 5, fps, config: { damping: 14, stiffness: 165 } });
   const hiProg = interpolate(frame, [16, 44], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const layout = STYLE.editorialLayout;
+  const borderCol = isPaperDark ? P.accent : P.ink;
+  const captionMode = isPaperDark ? "dark" : "paper";
 
   if (layout === "magazine_hero_top") {
     return (
       <AbsoluteFill style={{ backgroundColor: P.paperBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
         <div style={{ padding: "168px 56px 0", position: "relative", zIndex: 10 }}>
-          {/* Dual side-by-side editorial photographs on top */}
           <div style={{ display: "grid", gridTemplateColumns: "1.25fr 1fr", gap: 20, marginBottom: 38 }}>
             <div
               style={{
                 borderRadius: 24,
                 overflow: "hidden",
-                border: `3px solid ${P.ink}`,
-                boxShadow: `8px 8px 0px ${P.ink}`,
+                border: `3px solid ${borderCol}`,
+                boxShadow: `8px 8px 0px ${isPaperDark ? "#05070B" : P.ink}`,
                 height: 540,
                 transform: `scale(${0.92 + photoIn * 0.08})`,
                 opacity: Math.min(1, photoIn),
@@ -554,7 +584,8 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
                 style={{
                   padding: "20px 22px",
                   borderRadius: 20,
-                  backgroundColor: P.ink,
+                  backgroundColor: solidDark,
+                  border: isPaperDark ? `2px solid ${P.accent}` : "none",
                   color: P.highlight,
                   fontFamily: MONO_FONT,
                   fontSize: 22,
@@ -569,7 +600,7 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
                   flex: 1,
                   borderRadius: 20,
                   overflow: "hidden",
-                  border: `3px solid ${P.ink}`,
+                  border: `3px solid ${borderCol}`,
                   backgroundColor: P.paperCard,
                 }}
               >
@@ -578,11 +609,10 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
             </div>
           </div>
 
-          <div style={{ fontSize: 70, fontWeight: 900, color: P.ink, lineHeight: 1.14, marginBottom: 32 }}>
-            {sc.headlineLine1} · <span style={{ color: P.cta }}>{sc.headlineLine2}</span>
+          <div style={{ fontSize: 68, fontWeight: 900, color: P.ink, lineHeight: 1.14, marginBottom: 32 }}>
+            {sc.headlineLine1} · <span style={{ color: isPaperDark ? P.highlight : P.cta }}>{sc.headlineLine2}</span>
           </div>
 
-          {/* 3-column crisp bottom cards */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 18 }}>
             {sc.points.map((pt: any, idx: number) => {
               const p = spring({ frame: frame - 22 - idx * 16, fps, config: { damping: 14, stiffness: 185 } });
@@ -593,14 +623,16 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
                     padding: "24px 20px",
                     borderRadius: 20,
                     backgroundColor: P.paperCard,
-                    border: `2.5px solid ${P.ink}`,
-                    boxShadow: `6px 6px 0px ${P.ink}`,
+                    border: `2.5px solid ${borderCol}`,
+                    boxShadow: `6px 6px 0px ${isPaperDark ? "#05070B" : P.ink}`,
                     transform: `translateY(${(1 - p) * 32}px)`,
                     opacity: Math.min(1, p),
                   }}
                 >
-                  <div style={{ fontSize: 22, fontWeight: 900, color: P.cta, marginBottom: 10 }}>{pt.tag}</div>
-                  <div style={{ fontSize: 26, fontWeight: 800, color: isPaperDark ? "#F2F4F8" : P.ink, lineHeight: 1.35 }}>
+                  <div style={{ fontSize: 22, fontWeight: 900, color: isPaperDark ? P.highlight : P.cta, marginBottom: 10 }}>
+                    {pt.tag}
+                  </div>
+                  <div style={{ fontSize: 26, fontWeight: 800, color: P.ink, lineHeight: 1.35 }}>
                     {pt.title}
                   </div>
                 </div>
@@ -608,8 +640,8 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
             })}
           </div>
         </div>
-        <ProductOverlay mode="paper" label={sc.label} />
-        <KaraokeCaption lines={karaoke} mode="paper" variant={STYLE.captionStyle} accentColor={P.cta} />
+        <ProductOverlay ctx={ctx} mode="paper" label={sc.label} />
+        <KaraokeCaption lines={karaoke} mode={captionMode} variant={STYLE.captionStyle} accentColor={isPaperDark ? P.highlight : P.cta} />
       </AbsoluteFill>
     );
   }
@@ -618,14 +650,14 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
     return (
       <AbsoluteFill style={{ backgroundColor: P.paperBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
         <div style={{ padding: "172px 56px 0", position: "relative", zIndex: 10 }}>
-          <div style={{ textAlign: "center", marginBottom: 34 }}>
-            <div style={{ fontFamily: MONO_FONT, fontSize: 24, fontWeight: 800, color: P.cta, letterSpacing: 4 }}>
+          <div style={{ textAlign: "center", marginBottom: 32 }}>
+            <div style={{ fontFamily: MONO_FONT, fontSize: 24, fontWeight: 800, color: isPaperDark ? P.accent : P.cta, letterSpacing: 4 }}>
               {sc.issueText}
             </div>
-            <div style={{ marginTop: 14, fontSize: 82, fontWeight: 900, color: P.ink, lineHeight: 1.08, letterSpacing: -2 }}>
+            <div style={{ marginTop: 14, fontSize: 80, fontWeight: 900, color: P.ink, lineHeight: 1.08, letterSpacing: -2 }}>
               {sc.headlineLine1}
               <br />
-              {sc.headlineLine2}
+              <span style={{ color: isPaperDark ? P.highlight : P.ink }}>{sc.headlineLine2}</span>
             </div>
           </div>
 
@@ -634,9 +666,9 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
               height: 460,
               borderRadius: 28,
               overflow: "hidden",
-              border: `4px solid ${P.ink}`,
-              boxShadow: `10px 10px 0px ${P.ink}`,
-              marginBottom: 32,
+              border: `4px solid ${borderCol}`,
+              boxShadow: `10px 10px 0px ${isPaperDark ? "#05070B" : P.ink}`,
+              marginBottom: 30,
               transform: `scale(${0.92 + photoIn * 0.08})`,
               opacity: Math.min(1, photoIn),
             }}
@@ -656,33 +688,34 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
                     justifyContent: "space-between",
                     padding: "20px 28px",
                     backgroundColor: P.paperCard,
-                    border: `2.5px solid ${P.ink}`,
+                    border: `2.5px solid ${borderCol}`,
                     transform: `translateX(${(1 - p) * -40}px)`,
                     opacity: Math.min(1, p),
                   }}
                 >
-                  <span style={{ fontFamily: MONO_FONT, fontSize: 28, fontWeight: 900, color: P.cta }}>
+                  <span style={{ fontFamily: MONO_FONT, fontSize: 27, fontWeight: 900, color: isPaperDark ? P.highlight : P.cta }}>
                     0{idx + 1} · {pt.tag}
                   </span>
-                  <span style={{ fontSize: 28, fontWeight: 800, color: isPaperDark ? "#F2F4F8" : P.ink }}>{pt.title}</span>
+                  <span style={{ fontSize: 27, fontWeight: 800, color: P.ink }}>{pt.title}</span>
                 </div>
               );
             })}
           </div>
         </div>
-        <ProductOverlay mode="paper" label={sc.label} />
-        <KaraokeCaption lines={karaoke} mode="paper" variant={STYLE.captionStyle} accentColor={P.cta} />
+        <ProductOverlay ctx={ctx} mode="paper" label={sc.label} />
+        <KaraokeCaption lines={karaoke} mode={captionMode} variant={STYLE.captionStyle} accentColor={isPaperDark ? P.highlight : P.cta} />
       </AbsoluteFill>
     );
   }
 
-  // Default: polaroid_left
+  // polaroid_left
   return (
     <AbsoluteFill style={{ backgroundColor: P.paperBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
       <AbsoluteFill
         style={{
-          backgroundImage:
-            "linear-gradient(rgba(29,23,20,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(29,23,20,0.08) 1px, transparent 1px)",
+          backgroundImage: isPaperDark
+            ? "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)"
+            : "linear-gradient(rgba(29,23,20,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(29,23,20,0.08) 1px, transparent 1px)",
           backgroundSize: "84px 84px",
         }}
       />
@@ -691,8 +724,8 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: `3px solid ${P.ink}`,
-            borderBottom: `1.5px solid ${P.ink}`,
+            borderTop: `3px solid ${borderCol}`,
+            borderBottom: `1.5px solid ${borderCol}`,
             padding: "12px 0",
             fontFamily: MONO_FONT,
             fontSize: 22,
@@ -716,7 +749,7 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
                 right: -6,
                 bottom: 6,
                 height: 26,
-                backgroundColor: P.highlight,
+                backgroundColor: isPaperDark ? `${P.cta}88` : P.highlight,
                 width: `${hiProg * 104}%`,
                 zIndex: -1,
               }}
@@ -731,7 +764,7 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
               style={{
                 padding: "14px 14px 40px",
                 backgroundColor: "#FFFFFF",
-                boxShadow: "0 20px 50px rgba(29,23,20,0.18)",
+                boxShadow: "0 20px 50px rgba(0,0,0,0.22)",
                 transform: `rotate(-2.5deg) scale(${0.88 + photoIn * 0.12})`,
                 opacity: Math.min(1, photoIn),
               }}
@@ -744,10 +777,10 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
             <div
               style={{
                 marginTop: 22,
-                border: `2px solid ${P.ink}`,
+                border: `2px solid ${borderCol}`,
                 backgroundColor: "#FFFFFF",
                 padding: 10,
-                boxShadow: `6px 6px 0px ${P.ink}`,
+                boxShadow: `6px 6px 0px ${isPaperDark ? "#05070B" : P.ink}`,
                 opacity: Math.min(1, photoIn),
               }}
             >
@@ -767,8 +800,8 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
                   style={{
                     padding: "26px 26px",
                     backgroundColor: P.paperCard,
-                    border: `2.5px solid ${P.ink}`,
-                    boxShadow: `7px 7px 0px ${P.ink}`,
+                    border: `2.5px solid ${borderCol}`,
+                    boxShadow: `7px 7px 0px ${isPaperDark ? "#05070B" : P.ink}`,
                     transform: `translateX(${(1 - p) * 45}px)`,
                     opacity: Math.min(1, p),
                   }}
@@ -777,7 +810,7 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
                     style={{
                       display: "inline-block",
                       padding: "5px 14px",
-                      backgroundColor: P.ink,
+                      backgroundColor: solidDark,
                       color: P.highlight,
                       fontSize: 22,
                       fontWeight: 800,
@@ -786,21 +819,22 @@ const SceneEditorialPaper: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc
                   >
                     {pt.tag}
                   </div>
-                  <div style={{ fontSize: 31, fontWeight: 900, color: isPaperDark ? "#F2F4F8" : P.ink, lineHeight: 1.32 }}>{pt.title}</div>
+                  <div style={{ fontSize: 31, fontWeight: 900, color: P.ink, lineHeight: 1.32 }}>{pt.title}</div>
                 </div>
               );
             })}
           </div>
         </div>
       </div>
-      <ProductOverlay mode="paper" label={sc.label} />
-      <KaraokeCaption lines={karaoke} mode="paper" variant={STYLE.captionStyle} accentColor={P.cta} />
+      <ProductOverlay ctx={ctx} mode="paper" label={sc.label} />
+      <KaraokeCaption lines={karaoke} mode={captionMode} variant={STYLE.captionStyle} accentColor={isPaperDark ? P.highlight : P.cta} />
     </AbsoluteFill>
   );
 };
 
 /* ---------- SCENE 4: 3 Color-Showcase Layout Variants ---------- */
-const SceneColorGrid: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, karaoke }) => {
+const SceneColorGrid: React.FC<{ ctx: StyleCtx; sc: any; karaoke: KaraokeLine[] }> = ({ ctx, sc, karaoke }) => {
+  const { P, STYLE } = ctx;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const headIn = spring({ frame: frame - 3, fps, config: { damping: 16, stiffness: 180 } });
@@ -829,7 +863,6 @@ const SceneColorGrid: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
           <div style={{ marginTop: 10, fontSize: 58, fontWeight: 900, color: "#FFFFFF" }}>{sc.headline}</div>
         </div>
 
-        {/* Layout Variant A: 4 Tall Vertical Fashion Runway Strips! */}
         {layout === "vertical_strips" && (
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 14 }}>
             {sc.colors.map((c: any, idx: number) => {
@@ -884,7 +917,6 @@ const SceneColorGrid: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
           </div>
         )}
 
-        {/* Layout Variant B: 1 Huge Hero Color + 3 Bottom Thumbs */}
         {layout === "featured_plus_3" && (
           <div>
             <div
@@ -946,7 +978,6 @@ const SceneColorGrid: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
           </div>
         )}
 
-        {/* Layout Variant C: grid_2x2 */}
         {layout === "grid_2x2" && (
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
             {sc.colors.map((c: any, idx: number) => {
@@ -993,7 +1024,6 @@ const SceneColorGrid: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
           </div>
         )}
 
-        {/* Height-based length picker bar */}
         <div
           style={{
             marginTop: 26,
@@ -1033,14 +1063,15 @@ const SceneColorGrid: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kar
         </div>
       </div>
 
-      <ProductOverlay mode="dark" label={sc.label} />
+      <ProductOverlay ctx={ctx} mode="dark" label={sc.label} />
       <KaraokeCaption lines={karaoke} mode="dark" variant={STYLE.captionStyle} accentColor={P.highlight} />
     </AbsoluteFill>
   );
 };
 
 /* ---------- SCENE 5: Full-Body Lookbook Video + 5.0 Social Proof ---------- */
-const SceneSocialProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, karaoke }) => {
+const SceneSocialProof: React.FC<{ ctx: StyleCtx; sc: any; karaoke: KaraokeLine[] }> = ({ ctx, sc, karaoke }) => {
+  const { P, STYLE } = ctx;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const headIn = spring({ frame: frame - 4, fps, config: { damping: 15, stiffness: 180 } });
@@ -1126,14 +1157,15 @@ const SceneSocialProof: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, k
         })}
       </div>
 
-      <ProductOverlay mode="dark" label={sc.label} />
+      <ProductOverlay ctx={ctx} mode="dark" label={sc.label} />
       <KaraokeCaption lines={karaoke} mode="dark" variant={STYLE.captionStyle} accentColor={P.highlight} />
     </AbsoluteFill>
   );
 };
 
 /* ---------- SCENE 6: Shopping CTA ---------- */
-const SceneOutroCTA: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, karaoke }) => {
+const SceneOutroCTA: React.FC<{ ctx: StyleCtx; sc: any; karaoke: KaraokeLine[] }> = ({ ctx, sc, karaoke }) => {
+  const { P, STYLE } = ctx;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const cardIn = spring({ frame: frame - 6, fps, config: { damping: 13, stiffness: 165 } });
@@ -1186,8 +1218,8 @@ const SceneOutroCTA: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kara
               gap: 14,
               padding: "26px 52px",
               borderRadius: STYLE.theme === "brutalist_pop" ? 16 : 999,
-              backgroundColor: P.cta,
-              boxShadow: `0 18px 50px ${P.cta}77`,
+              backgroundColor: P.cta === "#141517" ? "#C49A6C" : P.cta,
+              boxShadow: "0 18px 50px rgba(0,0,0,0.45)",
               color: "#FFFFFF",
               fontSize: 40,
               fontWeight: 900,
@@ -1223,7 +1255,7 @@ const SceneOutroCTA: React.FC<{ sc: any; karaoke: KaraokeLine[] }> = ({ sc, kara
         </div>
       </AbsoluteFill>
 
-      <ProductOverlay mode="dark" label={sc.label} />
+      <ProductOverlay ctx={ctx} mode="dark" label={sc.label} />
       <KaraokeCaption lines={karaoke} mode="dark" variant={STYLE.captionStyle} accentColor={P.highlight} />
     </AbsoluteFill>
   );
@@ -1251,28 +1283,31 @@ function pickTransition(pack: string, idx: number): any {
 }
 
 export const ProductAdReel: React.FC = () => {
+  const ctx = resolveStyleCtx();
+  const input = (getInputProps() || {}) as any;
+  const bgmAudio = input.bgmAudio || "audio_product/bgm_product.wav";
   const scenesMeta = timeline.scenes as any[];
 
   const renderScene = (sc: any, meta: any) => {
     switch (sc.type) {
       case "video_hook":
-        return <SceneVideoHook sc={sc} karaoke={meta.karaoke} />;
+        return <SceneVideoHook ctx={ctx} sc={sc} karaoke={meta.karaoke} />;
       case "video_proof":
-        return <SceneVideoProof sc={sc} karaoke={meta.karaoke} />;
+        return <SceneVideoProof ctx={ctx} sc={sc} karaoke={meta.karaoke} />;
       case "editorial_paper":
-        return <SceneEditorialPaper sc={sc} karaoke={meta.karaoke} />;
+        return <SceneEditorialPaper ctx={ctx} sc={sc} karaoke={meta.karaoke} />;
       case "color_grid":
-        return <SceneColorGrid sc={sc} karaoke={meta.karaoke} />;
+        return <SceneColorGrid ctx={ctx} sc={sc} karaoke={meta.karaoke} />;
       case "video_proof_light":
-        return <SceneSocialProof sc={sc} karaoke={meta.karaoke} />;
+        return <SceneSocialProof ctx={ctx} sc={sc} karaoke={meta.karaoke} />;
       default:
-        return <SceneOutroCTA sc={sc} karaoke={meta.karaoke} />;
+        return <SceneOutroCTA ctx={ctx} sc={sc} karaoke={meta.karaoke} />;
     }
   };
 
   return (
-    <AbsoluteFill style={{ backgroundColor: P.darkBg }}>
-      <Audio src={staticFile("audio_product/bgm_product.wav")} volume={0.9} />
+    <AbsoluteFill style={{ backgroundColor: ctx.P.darkBg }}>
+      <Audio src={staticFile(bgmAudio)} volume={0.9} />
 
       {scenesMeta.map((m, i) => (
         <Sequence key={m.id} from={m.effectiveStartFrame} durationInFrames={m.durationInFrames}>
@@ -1285,7 +1320,7 @@ export const ProductAdReel: React.FC = () => {
         {cfg.scenes.map((sc: any, idx: number) => {
           const meta = scenesMeta[idx];
           const isLast = idx === cfg.scenes.length - 1;
-          const presentation = pickTransition(STYLE.transitionPack, idx);
+          const presentation = pickTransition(ctx.STYLE.transitionPack, idx);
           return (
             <React.Fragment key={sc.id}>
               <TransitionSeries.Sequence durationInFrames={meta.durationInFrames}>

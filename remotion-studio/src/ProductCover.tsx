@@ -1,19 +1,29 @@
 import React from "react";
-import { AbsoluteFill, Img, staticFile } from "remotion";
+import { AbsoluteFill, Img, getInputProps, staticFile } from "remotion";
 import { Sparkles } from "lucide-react";
 import rawConfig from "./product_config.json";
 import { FONT_FAMILY, MONO_FONT } from "./theme";
 
 const cfg = rawConfig as any;
 const cov = cfg.cover;
-const P = cfg.palette;
-const STYLE = cfg.styleProfile || { coverLayout: "full_bleed_inset" };
 
-/** 3 distinct 3:4 High-CTR Cover layouts driven by styleProfile.coverLayout */
+/** 3 distinct 3:4 High-CTR Cover layouts supporting live inputProps overrides */
 export const ProductCover: React.FC = () => {
+  const input = (getInputProps() || {}) as any;
+  const STYLE = {
+    theme: "warm_editorial",
+    coverLayout: "full_bleed_inset",
+    ...(cfg.styleProfile || {}),
+    ...(input.styleProfile || {}),
+  };
+  const P = {
+    ...(cfg.palette || {}),
+    ...(input.palette || {}),
+  };
+  const isPaperDark = STYLE.theme === "midnight_cinema";
+  const borderCol = isPaperDark ? P.accent : P.ink;
   const layout = STYLE.coverLayout;
 
-  // Cover Variant 1: 3-Photo Magazine Collage + Bold Center Belly-Band
   if (layout === "collage_triptych") {
     const colorScene = cfg.scenes.find((s: any) => s.type === "color_grid");
     const img2 = colorScene?.colors?.[1]?.image || cov.insetImage;
@@ -22,16 +32,14 @@ export const ProductCover: React.FC = () => {
     return (
       <AbsoluteFill style={{ backgroundColor: P.paperBg, fontFamily: FONT_FAMILY, overflow: "hidden", padding: 36 }}>
         <div style={{ display: "grid", gridTemplateColumns: "1.25fr 1fr", gap: 22, height: "100%" }}>
-          {/* Tall left hero */}
-          <div style={{ borderRadius: 26, overflow: "hidden", border: `4px solid ${P.ink}`, position: "relative" }}>
+          <div style={{ borderRadius: 26, overflow: "hidden", border: `4px solid ${borderCol}`, position: "relative" }}>
             <Img src={staticFile(cov.heroImage)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 35%" }} />
           </div>
-          {/* Right 2 stacked lookbook & fleece detail */}
           <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-            <div style={{ flex: 1, borderRadius: 26, overflow: "hidden", border: `4px solid ${P.ink}` }}>
+            <div style={{ flex: 1, borderRadius: 26, overflow: "hidden", border: `4px solid ${borderCol}` }}>
               <Img src={staticFile(img2)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 78%" }} />
             </div>
-            <div style={{ flex: 1, borderRadius: 26, overflow: "hidden", border: `4px solid ${P.ink}`, position: "relative" }}>
+            <div style={{ flex: 1, borderRadius: 26, overflow: "hidden", border: `4px solid ${borderCol}`, position: "relative" }}>
               <Img src={staticFile(img3)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 45%" }} />
               <div
                 style={{
@@ -40,7 +48,7 @@ export const ProductCover: React.FC = () => {
                   left: 16,
                   right: 16,
                   padding: "10px 0",
-                  backgroundColor: P.ink,
+                  backgroundColor: "#111318",
                   color: P.highlight,
                   fontSize: 26,
                   fontWeight: 900,
@@ -53,7 +61,6 @@ export const ProductCover: React.FC = () => {
           </div>
         </div>
 
-        {/* Bold editorial belly-band title cutting across lower third (always high-contrast obsidian) */}
         <div
           style={{
             position: "absolute",
@@ -85,11 +92,9 @@ export const ProductCover: React.FC = () => {
     );
   }
 
-  // Cover Variant 2: High-Impact Brutalist Pop Poster
   if (layout === "brutalist_poster") {
     return (
       <AbsoluteFill style={{ backgroundColor: P.paperBg, fontFamily: FONT_FAMILY, overflow: "hidden", padding: 48 }}>
-        {/* Giant top yellow/paper masthead */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
           <div style={{ fontFamily: MONO_FONT, fontSize: 28, fontWeight: 900, color: P.ink, letterSpacing: 2 }}>
             ★ {cov.eyebrow}
@@ -102,19 +107,26 @@ export const ProductCover: React.FC = () => {
         <div style={{ fontSize: 102, fontWeight: 900, color: P.ink, lineHeight: 1.04, letterSpacing: -3, marginBottom: 30 }}>
           {cov.headlineLine1}
           <br />
-          <span style={{ backgroundColor: P.ink, color: P.highlight, padding: "2px 18px", display: "inline-block", marginTop: 8 }}>
+          <span
+            style={{
+              backgroundColor: isPaperDark ? P.cta : "#0F1117",
+              color: isPaperDark ? "#FFFFFF" : P.highlight,
+              padding: "2px 18px",
+              display: "inline-block",
+              marginTop: 8,
+            }}
+          >
             {cov.headlineLine2}
           </span>
         </div>
 
-        {/* Framed photo + overlapping fleece circle */}
         <div
           style={{
             position: "relative",
             flex: 1,
             height: 980,
-            border: `6px solid ${P.ink}`,
-            boxShadow: `16px 16px 0px ${P.ink}`,
+            border: `6px solid ${borderCol}`,
+            boxShadow: `16px 16px 0px ${isPaperDark ? "#05070B" : P.ink}`,
             overflow: "hidden",
           }}
         >
@@ -158,7 +170,6 @@ export const ProductCover: React.FC = () => {
     );
   }
 
-  // Default: full_bleed_inset
   return (
     <AbsoluteFill style={{ backgroundColor: P.darkBg, fontFamily: FONT_FAMILY, overflow: "hidden" }}>
       <Img
@@ -188,8 +199,8 @@ export const ProductCover: React.FC = () => {
             alignItems: "center",
             gap: 10,
             padding: "14px 28px",
-            backgroundColor: P.paperBg,
-            color: P.ink,
+            backgroundColor: isPaperDark ? "#111318" : P.paperBg,
+            color: isPaperDark ? "#FFFFFF" : P.ink,
             fontSize: 28,
             fontWeight: 900,
           }}
@@ -231,8 +242,8 @@ export const ProductCover: React.FC = () => {
         <div
           style={{
             padding: "12px 0",
-            backgroundColor: P.paperBg,
-            color: P.ink,
+            backgroundColor: isPaperDark ? "#111318" : P.paperBg,
+            color: isPaperDark ? "#FFFFFF" : P.ink,
             fontSize: 26,
             fontWeight: 900,
             textAlign: "center",
