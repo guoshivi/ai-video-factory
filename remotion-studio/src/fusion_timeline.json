@@ -3,8 +3,8 @@
   "width": 1080,
   "height": 1920,
   "transitionFrames": 8,
-  "totalFrames": 1438,
-  "totalSec": 47.933,
+  "totalFrames": 1454,
+  "totalSec": 48.467,
   "bgmFile": "audio_fusion/bgm_fusion.wav",
   "beats": [
     {
@@ -99,41 +99,41 @@
       "id": "F03",
       "audioFile": "audio_fusion/F03.wav",
       "effectiveStartFrame": 582,
-      "voiceDurSec": 9.2974,
-      "durationSec": 9.7333,
-      "durationInFrames": 292,
+      "voiceDurSec": 9.8242,
+      "durationSec": 10.2667,
+      "durationInFrames": 308,
       "karaoke": [
         {
           "text": "在家穿防掉毛 趴凉地板也不着凉",
           "startFrame": 1,
-          "endFrame": 130,
+          "endFrame": 133,
           "words": [
             {
               "word": "在家穿防掉毛",
               "startFrame": 1,
-              "endFrame": 56
+              "endFrame": 58
             },
             {
               "word": "趴凉地板也不着凉",
-              "startFrame": 56,
-              "endFrame": 130
+              "startFrame": 58,
+              "endFrame": 133
             }
           ]
         },
         {
-          "text": "出门穿防脏防虫 抗起球速干超好洗！",
-          "startFrame": 130,
-          "endFrame": 278,
+          "text": "出门穿减虫屑附着 抗起球速干超好洗！",
+          "startFrame": 133,
+          "endFrame": 294,
           "words": [
             {
-              "word": "出门穿防脏防虫",
-              "startFrame": 130,
-              "endFrame": 195
+              "word": "出门穿减虫屑附着",
+              "startFrame": 133,
+              "endFrame": 209
             },
             {
               "word": "抗起球速干超好洗！",
-              "startFrame": 195,
-              "endFrame": 278
+              "startFrame": 209,
+              "endFrame": 294
             }
           ]
         }
@@ -142,7 +142,7 @@
     {
       "id": "F04",
       "audioFile": "audio_fusion/F04.wav",
-      "effectiveStartFrame": 866,
+      "effectiveStartFrame": 882,
       "voiceDurSec": 10.4782,
       "durationSec": 10.9333,
       "durationInFrames": 328,
@@ -186,7 +186,7 @@
     {
       "id": "F05",
       "audioFile": "audio_fusion/F05.wav",
-      "effectiveStartFrame": 1186,
+      "effectiveStartFrame": 1202,
       "voiceDurSec": 7.9417,
       "durationSec": 8.4,
       "durationInFrames": 252,

@@ -407,7 +407,7 @@ export const Color3DActRenderer: React.FC<{
               {beat.rulerSub || "全尺码齐备"}
             </div>
           </div>
-          <div style={{ display: "flex", height: 54, borderRadius: 12, overflow: "hidden", border: "2px solid rgba(255,255,255,0.25)" }}>
+          <div style={{ display: "flex", height: 64, borderRadius: 14, overflow: "hidden", border: "2px solid rgba(255,255,255,0.25)" }}>
             <div
               style={{
                 flex: 1,
@@ -417,8 +417,10 @@ export const Color3DActRenderer: React.FC<{
                 alignItems: "center",
                 justifyContent: "center",
                 fontFamily: FONT_SANS,
-                fontSize: 26,
+                fontSize: 23,
                 fontWeight: 900,
+                padding: "0 12px",
+                whiteSpace: "nowrap",
               }}
             >
               {beat.rulerLeft || `${beat.sizeGuide[0].range} → ${beat.sizeGuide[0].pick}`}
@@ -432,8 +434,10 @@ export const Color3DActRenderer: React.FC<{
                 alignItems: "center",
                 justifyContent: "center",
                 fontFamily: FONT_SANS,
-                fontSize: 26,
+                fontSize: 23,
                 fontWeight: 900,
+                padding: "0 12px",
+                whiteSpace: "nowrap",
               }}
             >
               {beat.rulerRight || `${beat.sizeGuide[1].range} → ${beat.sizeGuide[1].pick}`}

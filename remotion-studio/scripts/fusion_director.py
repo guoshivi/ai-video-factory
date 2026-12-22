@@ -253,11 +253,12 @@ def render_recipes(recipes: List[Dict[str, Any]]):
     print("\n=== [3/3] Scoring every rendered Fusion variant with 6-Dimension Critic ===")
     from score_video import score_video
     scores = []
-    flagship = REPO / "06_exports/v07_fusion/fusion_master_9x16.mp4"
-    if flagship.exists():
-        s0 = score_video(flagship, "v07_fusion_master")
-        s0["label"] = "01_flagship_editorial (旗舰暖金融合版)"
-        scores.append(s0)
+    if len(recipes) > 1:
+        flagship = REPO / "06_exports/v07_fusion/fusion_master_9x16.mp4"
+        if flagship.exists():
+            s0 = score_video(flagship, "v07_fusion_master")
+            s0["label"] = "01_flagship_editorial (旗舰暖金融合版)"
+            scores.append(s0)
     for rec, mp4 in rendered:
         sc = score_video(mp4, "v07_fusion_master")
         sc["label"] = f"{rec['presetId']} ({rec['presetName']})"

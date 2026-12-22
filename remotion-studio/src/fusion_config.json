@@ -60,7 +60,7 @@
       "videoStartSec": 10.0,
       "playbackRate": 0.65,
       "proofBadge": "实拍翻里 · 正反双面摇粒绒",
-      "macroLabel": "MACRO 2.0× · 双面致密摇粒绒",
+      "macroLabel": "2.0× 双面摇粒绒",
       "circle": { "cx": 540, "cy": 960, "rx": 285, "ry": 215 },
       "label": "正反双面摇粒绒",
       "sub": "无硬质底布 · 高弹不勒肉",
@@ -91,13 +91,13 @@
       "issueTag": "PET LAB · 4大核心功效",
       "badge": "5-15℃ 恒温",
       "headlineLine1": "在家防掉毛不着凉",
-      "headlineLine2": "出门防脏更防虫",
+      "headlineLine2": "出门防脏减虫屑",
       "photoMain": "local_assets/pet-fleece/still_cat_fairisle.jpg",
       "photoInset": "local_assets/pet-fleece/still_stretch_hands.jpg",
       "insetCaption": "横向高弹不勒肉",
       "barsTitle": "秋冬全场景实测",
       "heroStat": "双面绒",
-      "heroTitle": "保暖 · 防掉毛 · 防虫",
+      "heroTitle": "保暖 · 防掉毛 · 减虫屑",
       "heroSub": "正反双面摇粒绒 · 适配 5–15℃ 室内外 · 猫狗不抗拒",
       "figALabel": "FIG.A · 双面致密摇粒绒",
       "figBLabel": "FIG.B · 横向弹力不勒肉实拍",
@@ -108,23 +108,23 @@
       "fabricBars": [
         { "label": "5-15℃ 恒温锁温", "pct": 95, "desc": "静止空气隔热 · 趴凉地板不着凉", "color": "#262320" },
         { "label": "致密纤维防掉毛", "pct": 92, "desc": "吸附截留浮毛 · 大幅减少扫地", "color": "#A36B42" },
-        { "label": "外出防脏又防虫", "pct": 88, "desc": "隔绝草屑灰尘 · 减少蜱虫跳蚤", "color": "#C98D3C" }
+        { "label": "外出防脏减虫屑", "pct": 88, "desc": "隔绝草屑灰尘 · 降低虫类附着", "color": "#C98D3C" }
       ],
       "gauges": [
         { "pct": 95, "num": "5-15℃", "title": "恒温保暖", "sub": "趴地板不着凉", "ringColor": "#C85A32" },
         { "pct": 92, "num": "防掉毛", "title": "浮毛阻隔", "sub": "居家少扫地", "ringColor": "#0284C7" },
-        { "pct": 88, "num": "防脏虫", "title": "体表防护", "sub": "隔草屑蜱虫", "ringColor": "#0F766E" }
+        { "pct": 88, "num": "减附着", "title": "体表防护", "sub": "隔草屑灰尘", "ringColor": "#0F766E" }
       ],
       "polaroidCards": [
         { "tag": "恒温保暖", "desc": "5-15℃ 锁温 · 趴凉地板不着凉" },
         { "tag": "浮毛阻隔", "desc": "纤维致密截留浮毛 · 居家少扫地" },
-        { "tag": "外出防护", "desc": "阻隔灰尘草屑 · 减少蜱虫跳蚤" }
+        { "tag": "外出防护", "desc": "阻隔灰尘草屑 · 降低虫类附着" }
       ],
       "fitPills": ["抗起球低掉毛", "速干耐拉扯", "猫狗通用不抗拒"],
-      "voiceover": "在家穿防掉毛的同时，还能防止趴凉地板着凉；出门穿还能阻隔草屑灰尘、防脏防虫，抗起球速干又好洗！",
+      "voiceover": "在家穿防掉毛的同时，还能防止趴凉地板着凉；出门穿还能阻隔草屑灰尘，降低虫类附着概率，抗起球速干又好洗！",
       "chunks": [
         ["在家穿防掉毛", "趴凉地板也不着凉"],
-        ["出门穿防脏防虫", "抗起球速干超好洗！"]
+        ["出门穿减虫屑附着", "抗起球速干超好洗！"]
       ],
       "padAfter": 0.18
     },
@@ -134,10 +134,10 @@
       "eyebrow": "XS–6XL · 2–130 斤全尺码",
       "title": "小猫到巨型犬 · 统统合身",
       "objectPositions": ["center 45%", "center 40%", "center 40%", "center 45%"],
-      "rulerTitle": "XS–6XL 体重选码标尺 · 2–130斤全覆盖",
-      "rulerSub": "幼猫/茶杯犬 → 阿拉斯加/巨型犬",
-      "rulerLeft": "XS–L (2–28斤) · 幼猫/泰迪/柯基 · 小码更便宜",
-      "rulerRight": "XL–6XL (28–130斤) · 金毛/阿拉斯加 · 宽胸不卡腋",
+      "rulerTitle": "XS–6XL 体重选码标尺",
+      "rulerSub": "幼猫 → 巨型犬全覆盖",
+      "rulerLeft": "XS–L · 2–28斤 小码更便宜",
+      "rulerRight": "XL–6XL · 28–130斤 宽胸宽松",
       "sizeGuide": [
         { "range": "XS–L · 2–28 斤", "pick": "猫/泰迪/柯基 · 小尺寸更便宜" },
         { "range": "XL–6XL · 28–130 斤", "pick": "金毛/阿拉斯加 · 大码不卡腋下" }
@@ -155,19 +155,21 @@
       "videoFile": "local_assets/pet-fleece/clip_golden_walk.mp4",
       "videoStartSec": 15.0,
       "playbackRate": 0.96,
-      "trustTitle": "真实宠主口碑 · 复购率爆棚",
-      "trustSub": "费尔岛复古高颜值 · 穿脱不抗拒",
-      "outroEyebrow": "PET WINTER ESSENTIAL · 高口碑复购",
+      "trustTitle": "真实宠主反馈 · 多维实测要点",
+      "trustSub": "费尔岛复古花纹 · 穿脱不抗拒 · 复购率高",
+      "outroEyebrow": "PET WINTER ESSENTIAL · 高性价比换洗",
       "outroLine1": "费尔岛复古双面绒",
       "outroLine2": "便宜好看整几件换穿",
       "posterEyebrow": "XS–6XL · 2–130 斤全码直发",
       "posterHeadline": "便宜又好看 · 整几件换着穿",
+      "reviewsHeaderLeft": "宠主反馈要点",
+      "reviewsHeaderHighlight": "穿脱不抗拒",
       "perks": ["XS–6XL 全码", "双面摇粒绒", "防掉毛更保暖"],
       "ctaText": "点左下角挑花色尺码",
       "reviews": [
-        { "user": "柯基/比熊宠主", "quote": "毛孩子完全不抗拒穿脱，家里浮毛明显变少！", "x": 56, "y": 210, "rot": -1.5 },
-        { "user": "80斤金毛宠主", "quote": "大码胸围余量超足，不卡腋下、完全不勒肚！", "x": 140, "y": 415, "rot": 1.4 },
-        { "user": "秋冬复购 3 件", "quote": "费尔岛花纹拍照巨出片，便宜好洗换着穿！", "x": 68, "y": 620, "rot": -1.2 }
+        { "user": "穿着接受度", "quote": "宠物不抗拒穿脱，无束缚应激反应", "x": 56, "y": 210, "rot": -1.5 },
+        { "user": "大码版型反馈", "quote": "胸围余量充足，不卡腋下、不勒肚子", "x": 140, "y": 415, "rot": 1.4 },
+        { "user": "居家实用反馈", "quote": "防掉毛显著、秋冬趴睡不着凉，少扫地", "x": 68, "y": 620, "rot": -1.2 }
       ],
       "voiceover": "费尔岛复古花纹便宜又好看，拍照巨出片，趁现在尺码齐全，赶紧点左下角多整几件换着穿！",
       "chunks": [

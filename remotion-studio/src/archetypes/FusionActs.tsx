@@ -575,11 +575,16 @@ export const HookActRenderer: React.FC<{
         >
           <div
             style={{
+              display: "inline-block",
+              backgroundColor: "rgba(10,10,12,0.68)",
+              padding: "6px 22px",
+              borderRadius: 99,
               fontFamily: FONT_SANS,
               fontSize: 28,
-              fontWeight: 700,
-              letterSpacing: 6,
+              fontWeight: 800,
+              letterSpacing: 5,
               color: accent.primary,
+              textShadow: "0 2px 12px rgba(0,0,0,0.85)",
             }}
           >
             {beat.bigWordTop}
@@ -916,16 +921,19 @@ export const ProofActRenderer: React.FC<{
           <div
             style={{
               position: "absolute",
-              bottom: 44,
-              left: 36,
-              right: 36,
+              bottom: 34,
+              left: 56,
+              right: 56,
               textAlign: "center",
               fontFamily: FONT_SANS,
-              fontSize: 21,
+              fontSize: 22,
               fontWeight: 900,
               color: "#FFFFFF",
-              textShadow: "0 2px 10px rgba(0,0,0,0.95)",
-              letterSpacing: 1.5,
+              backgroundColor: "rgba(10,12,18,0.72)",
+              padding: "6px 14px",
+              borderRadius: 99,
+              textShadow: "0 2px 8px rgba(0,0,0,0.95)",
+              letterSpacing: 1,
             }}
           >
             {macroLabel}
@@ -2171,15 +2179,17 @@ export const CtaActRenderer: React.FC<{
   const accent = recipe.accent;
   const enter = spring({ frame, fps, config: { damping: 15, stiffness: 140 } });
   const ctaVideo = beat.videoFile || cfg.videoFile;
-  const outroEyebrow = beat.outroEyebrow || "WINTER ESSENTIAL · 好评闭眼入";
+  const outroEyebrow = beat.outroEyebrow || "WINTER ESSENTIAL · 高性价比换洗";
   const outroLine1 = beat.outroLine1 || "秋冬保暖不臃肿";
   const outroLine2 = beat.outroLine2 || "多色全码闭眼冲";
   const posterEyebrow = beat.posterEyebrow || "SOURCE FACTORY · 源头厂直发";
   const posterHeadline = beat.posterHeadline || "全码齐备 · 闭眼冲";
+  const reviewsHeaderLeft = beat.reviewsHeaderLeft || "宠主反馈要点";
+  const reviewsHeaderHighlight = beat.reviewsHeaderHighlight || "穿脱不抗拒";
   const reviews = beat.reviews || [
-    { user: "真实买家实测 · ★★★★★", quote: "版型版正完全不紧绷，保暖效果太绝了！", x: 56, y: 210, rot: -1.5 },
-    { user: "秋冬复购 3 件 · ★★★★★", quote: "双面加绒特别软糯，洗了也不起球不变形", x: 140, y: 410, rot: 1.4 },
-    { user: "高颜值实拍 · ★★★★★", quote: "性价比拉满，拍照超级出片，闭眼冲！", x: 68, y: 615, rot: -1.2 },
+    { user: "穿着接受度", quote: "版型贴合不紧绷，日常穿脱无束缚感", x: 56, y: 210, rot: -1.5 },
+    { user: "面料实用反馈", quote: "双面加绒软糯厚实，速干易洗不易起球", x: 140, y: 410, rot: 1.4 },
+    { user: "颜值与性价比", quote: "性价比拉满，拍照超级出片，方便轮换", x: 68, y: 615, rot: -1.2 },
   ];
 
   /* --- Variant 5D: Classic Frosted Luxury Outro Card + Terracotta CTA (from product_ad_9x16) --- */
@@ -2341,7 +2351,7 @@ export const CtaActRenderer: React.FC<{
             <Lottie animationData={CHECK_GREEN} loop={false} />
           </div>
           <div style={{ fontFamily: FONT_SANS, fontSize: 38, fontWeight: 900, color: "#FFFFFF" }}>
-            真实买家口碑 · <span style={{ color: accent.primary }}>5.0 满分好评</span>
+            {reviewsHeaderLeft} · <span style={{ color: accent.primary }}>{reviewsHeaderHighlight}</span>
           </div>
         </div>
 
@@ -2381,7 +2391,7 @@ export const CtaActRenderer: React.FC<{
                 }}
               >
                 <MessageCircleHeart size={24} color={accent.paperAccent} />
-                {rv.user} · ★★★★★
+                {rv.badge ? `${rv.user} · ${rv.badge}` : rv.user}
               </div>
               <div
                 style={{
