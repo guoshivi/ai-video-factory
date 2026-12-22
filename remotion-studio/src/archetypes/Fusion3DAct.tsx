@@ -89,7 +89,7 @@ export const Color3DActRenderer: React.FC<{
   /* --- Layout D: Classic High-Res 2x2 4-Color Lookbook Grid + Size Guide (from product_ad_9x16) --- */
   if (recipe.color3dModule === "lookbook_2x2") {
     const enter = spring({ frame, fps, config: { damping: 16, stiffness: 130 } });
-    const objectPositions = ["center 62%", "center 82%", "center 65%", "center 84%"];
+    const objectPositions = beat.objectPositions || ["center 55%", "center 55%", "center 55%", "center 55%"];
     return (
       <AbsoluteFill style={{ backgroundColor: accent.studioBg, overflow: "hidden" }}>
         <Audio src={staticFile("audio_product/sfx_shutter.wav")} volume={0.62} />
@@ -97,10 +97,10 @@ export const Color3DActRenderer: React.FC<{
         {/* Header */}
         <div style={{ position: "absolute", top: 102, left: 56, right: 56, opacity: enter }}>
           <div style={{ fontFamily: FONT_SANS, fontSize: 25, fontWeight: 800, color: accent.primary, letterSpacing: 2 }}>
-            4 色实拍 · 双裤长任选
+            {beat.eyebrow}
           </div>
-          <div style={{ marginTop: 10, fontFamily: FONT_SANS, fontSize: 64, fontWeight: 900, color: "#FAF6F0" }}>
-            小个子和高个子都不踩雷
+          <div style={{ marginTop: 10, fontFamily: FONT_SANS, fontSize: 60, fontWeight: 900, color: "#FAF6F0" }}>
+            {beat.title}
           </div>
         </div>
 
@@ -401,10 +401,10 @@ export const Color3DActRenderer: React.FC<{
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: FONT_SANS, fontSize: 26, fontWeight: 900, color: accent.primary }}>
               <Ruler size={24} color={accent.primary} />
-              身高选码标尺 · 告别改裤脚
+              {beat.rulerTitle || "尺码对照标尺 · 精准选码"}
             </div>
             <div style={{ fontFamily: FONT_SANS, fontSize: 22, fontWeight: 700, color: "rgba(255,255,255,0.72)" }}>
-              S / M / L / XL 全码
+              {beat.rulerSub || "全尺码齐备"}
             </div>
           </div>
           <div style={{ display: "flex", height: 54, borderRadius: 12, overflow: "hidden", border: "2px solid rgba(255,255,255,0.25)" }}>
@@ -417,11 +417,11 @@ export const Color3DActRenderer: React.FC<{
                 alignItems: "center",
                 justifyContent: "center",
                 fontFamily: FONT_SANS,
-                fontSize: 27,
+                fontSize: 26,
                 fontWeight: 900,
               }}
             >
-              164cm 以下 → 常规款不拖地
+              {beat.rulerLeft || `${beat.sizeGuide[0].range} → ${beat.sizeGuide[0].pick}`}
             </div>
             <div
               style={{
@@ -432,11 +432,11 @@ export const Color3DActRenderer: React.FC<{
                 alignItems: "center",
                 justifyContent: "center",
                 fontFamily: FONT_SANS,
-                fontSize: 27,
+                fontSize: 26,
                 fontWeight: 900,
               }}
             >
-              164cm 以上 → 加长盖鞋面
+              {beat.rulerRight || `${beat.sizeGuide[1].range} → ${beat.sizeGuide[1].pick}`}
             </div>
           </div>
         </div>

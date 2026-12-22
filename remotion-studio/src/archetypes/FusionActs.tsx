@@ -153,6 +153,12 @@ export const HookActRenderer: React.FC<{
   const { fps } = useVideoConfig();
   const accent = recipe.accent;
   const shockwave = SHOCKWAVE_MAP[accent.primary] ?? SHOCKWAVE_MAP["#FFE033"];
+  const hookVideo1 = beat.videoFile || cfg.videoFile;
+  const hookVideo2 = beat.videoFile2 || beat.videoFile || cfg.videoFile;
+  const hookSubline = beat.subline || "高颜值秋冬爆款实拍";
+  const hookPainBadge = beat.painBadge || "解决秋冬核心痛点";
+  const hookEyebrow = beat.eyebrow || "2026 WINTER · 实拍测评";
+  const hookTopTag = beat.topTag || "WINTER LOOKBOOK · 实拍测评";
 
   /* --- Variant 1D: Classic Warm Lookbook Editorial Banner (from product_ad_9x16) --- */
   if (recipe.hookModule === "editorial_banner") {
@@ -162,7 +168,7 @@ export const HookActRenderer: React.FC<{
       <AbsoluteFill style={{ backgroundColor: accent.studioBg, overflow: "hidden" }}>
         <Audio src={staticFile("audio_product/sfx_whoosh.wav")} volume={0.65} />
         <OffthreadVideo
-          src={staticFile(cfg.videoFile)}
+          src={staticFile(hookVideo1)}
           startFrom={Math.round(beat.videoStartSec * fps)}
           playbackRate={1.04}
           muted
@@ -195,7 +201,7 @@ export const HookActRenderer: React.FC<{
             color: "rgba(255,248,240,0.82)",
           }}
         >
-          <span>● WINTER LOOKBOOK · 实拍测评</span>
+          <span>● {hookTopTag}</span>
           <span>01 / HOOK</span>
         </div>
         <div
@@ -224,7 +230,7 @@ export const HookActRenderer: React.FC<{
               letterSpacing: 1.5,
             }}
           >
-            ✦ 2026 WINTER · 源头工厂实拍
+            ✦ {hookEyebrow}
           </div>
           <div
             style={{
@@ -257,7 +263,7 @@ export const HookActRenderer: React.FC<{
               boxShadow: "0 10px 24px rgba(0,0,0,0.35)",
             }}
           >
-            试试这条高腰垂感糯米阔腿裤
+            {hookSubline}
           </div>
         </div>
         <FusionCaption timing={timing} frame={frame} mode="studio_gold" accentColor={accent.primary} />
@@ -283,7 +289,7 @@ export const HookActRenderer: React.FC<{
         {/* TOP HALF: Live try-on full drape */}
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 960, overflow: "hidden" }}>
           <OffthreadVideo
-            src={staticFile(cfg.videoFile)}
+            src={staticFile(hookVideo1)}
             startFrom={Math.round(beat.videoStartSec * fps)}
             playbackRate={1.12}
             muted
@@ -329,7 +335,7 @@ export const HookActRenderer: React.FC<{
               }}
             >
               <X size={28} color="#FF5A36" strokeWidth={3.5} />
-              告别臃肿显胖拖地
+              {hookPainBadge}
             </div>
             <div
               style={{
@@ -350,7 +356,7 @@ export const HookActRenderer: React.FC<{
         {/* BOTTOM HALF: Close-up fleece & walking angle */}
         <div style={{ position: "absolute", top: 960, left: 0, right: 0, bottom: 0, overflow: "hidden" }}>
           <OffthreadVideo
-            src={staticFile(cfg.videoFile)}
+            src={staticFile(hookVideo2)}
             startFrom={Math.round(beat.videoStartSec2 * fps)}
             playbackRate={1.08}
             muted
@@ -622,7 +628,7 @@ export const HookActRenderer: React.FC<{
         <Audio src={staticFile("audio_archetypes/sfx/sfx_kick.wav")} volume={0.48} />
       </Sequence>
       <OffthreadVideo
-        src={staticFile(cfg.videoFile)}
+        src={staticFile(secondHalf ? hookVideo2 : hookVideo1)}
         startFrom={Math.round((secondHalf ? beat.videoStartSec2 : beat.videoStartSec) * fps)}
         playbackRate={beat.playbackRate}
         muted
@@ -715,20 +721,28 @@ export const ProofActRenderer: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const accent = recipe.accent;
+  const proofVideo = beat.videoFile || cfg.videoFile;
+  const macroLabel = beat.macroLabel || "MACRO 2.0× · 实拍细节";
+  const proofBadge = beat.proofBadge || "实拍翻里 · 拒绝虚标";
+  const rows = beat.proofRows || [
+    { k: "500g 分量", v: "扎实加绒 · 寒冬不透风" },
+    { k: "黄金配比", v: "88.5% 聚酯 + 8.1% 粘胶" },
+    { k: "3.4% 氨纶", v: "软糯微弹 · 久坐不易鼓包" },
+  ];
+  const ticks = beat.scanTicks || [
+    { k: "克重实测", v: "500g 重工加厚" },
+    { k: "内里工艺", v: "密织暖绒 · 零掉毛" },
+    { k: "抗寒锁温", v: "寒冬零透风" },
+  ];
 
   /* --- Variant 2D: Classic Slow-Mo Video + 3 Sleek Frosted Glass Spec Rows (from product_ad_9x16) --- */
   if (recipe.proofModule === "glass_spec_rows") {
     const enter = spring({ frame, fps, config: { damping: 16, stiffness: 150 } });
-    const rows = [
-      { k: "500g 分量", v: "扎实加绒 · 寒冬不透风" },
-      { k: "黄金配比", v: "88.5% 聚酯 + 8.1% 粘胶" },
-      { k: "3.4% 氨纶", v: "软糯微弹 · 久坐不易鼓包" },
-    ];
     return (
       <AbsoluteFill style={{ backgroundColor: accent.studioBg, overflow: "hidden" }}>
         <Audio src={staticFile("audio_product/sfx_shutter.wav")} volume={0.6} />
         <OffthreadVideo
-          src={staticFile(cfg.videoFile)}
+          src={staticFile(proofVideo)}
           startFrom={Math.round(beat.videoStartSec * fps)}
           playbackRate={beat.playbackRate}
           muted
@@ -762,7 +776,7 @@ export const ProofActRenderer: React.FC<{
               letterSpacing: 1,
             }}
           >
-            实拍翻里 · 拒绝虚标
+            {proofBadge}
           </div>
           <div
             style={{
@@ -788,7 +802,7 @@ export const ProofActRenderer: React.FC<{
             gap: 14,
           }}
         >
-          {rows.map((r, ri) => {
+          {rows.map((r: any, ri: number) => {
             const rp = spring({
               frame: Math.max(0, frame - 8 - ri * 8),
               fps,
@@ -840,7 +854,7 @@ export const ProofActRenderer: React.FC<{
       <AbsoluteFill style={{ backgroundColor: "#0E1014", overflow: "hidden" }}>
         <Audio src={staticFile("audio_product/sfx_shutter.wav")} volume={0.6} />
         <OffthreadVideo
-          src={staticFile(cfg.videoFile)}
+          src={staticFile(proofVideo)}
           startFrom={Math.round(beat.videoStartSec * fps)}
           playbackRate={beat.playbackRate}
           muted
@@ -914,7 +928,7 @@ export const ProofActRenderer: React.FC<{
               letterSpacing: 1.5,
             }}
           >
-            MACRO 2.0× · 实拍暖绒
+            {macroLabel}
           </div>
         </div>
 
@@ -983,17 +997,12 @@ export const ProofActRenderer: React.FC<{
       { easing: Easing.inOut(Easing.sin) }
     );
     const enter = spring({ frame, fps, config: { damping: 16, stiffness: 140 } });
-    const ticks = [
-      { k: "克重实测", v: "500g 重工加厚" },
-      { k: "内里工艺", v: "密织糯米绒 · 零掉毛" },
-      { k: "抗寒锁温", v: "寒冬零透风" },
-    ];
 
     return (
       <AbsoluteFill style={{ backgroundColor: "#0B0D10", overflow: "hidden" }}>
         <Audio src={staticFile("audio_archetypes/sfx/sfx_shimmer.wav")} volume={0.62} />
         <OffthreadVideo
-          src={staticFile(cfg.videoFile)}
+          src={staticFile(proofVideo)}
           startFrom={Math.round(beat.videoStartSec * fps)}
           playbackRate={beat.playbackRate}
           muted
@@ -1078,7 +1087,7 @@ export const ProofActRenderer: React.FC<{
             gap: 16,
           }}
         >
-          {ticks.map((tk, ti) => {
+          {ticks.map((tk: any, ti: number) => {
             const p = spring({
               frame: Math.max(0, frame - 8 - ti * 10),
               fps,
@@ -1149,7 +1158,7 @@ export const ProofActRenderer: React.FC<{
         <Audio src={staticFile("audio_archetypes/sfx/sfx_marker.wav")} volume={0.72} />
       </Sequence>
       <OffthreadVideo
-        src={staticFile(cfg.videoFile)}
+        src={staticFile(proofVideo)}
         startFrom={Math.round(beat.videoStartSec * fps)}
         playbackRate={beat.playbackRate}
         muted
@@ -1232,7 +1241,9 @@ export const ProofActRenderer: React.FC<{
             fontSize: 56,
             fontWeight: 700,
             color: "#FFF6C4",
-            textShadow: "0 4px 18px rgba(0,0,0,0.9)",
+            WebkitTextStroke: "3.5px rgba(10,8,6,0.88)",
+            paintOrder: "stroke fill",
+            textShadow: "0 4px 18px rgba(0,0,0,0.92)",
           }}
         >
           {beat.label}
@@ -1242,9 +1253,11 @@ export const ProofActRenderer: React.FC<{
             marginTop: 6,
             fontFamily: FONT_SANS,
             fontSize: 30,
-            fontWeight: 600,
+            fontWeight: 800,
             color: "#FFFFFF",
-            textShadow: "0 3px 14px rgba(0,0,0,0.92)",
+            WebkitTextStroke: "2.5px rgba(10,8,6,0.85)",
+            paintOrder: "stroke fill",
+            textShadow: "0 3px 14px rgba(0,0,0,0.95)",
           }}
         >
           {beat.sub}
@@ -1271,14 +1284,30 @@ export const SpecActRenderer: React.FC<{
   const { fps } = useVideoConfig();
   const accent = recipe.accent;
   const enter = spring({ frame, fps, config: { damping: 16, stiffness: 120 } });
+  const insetCaption = beat.insetCaption || "实拍细节特写";
+  const barsTitle = beat.barsTitle || "核心实测参数";
+  const heroStat = beat.heroStat || "500g";
+  const heroTitle = beat.heroTitle || "重工密织暖绒";
+  const heroSub = beat.heroSub || "高密面料 · 软糯微弹耐穿";
+  const figALabel = beat.figALabel || "FIG.A · 实拍细节特写";
+  const figBLabel = beat.figBLabel || "FIG.B · 版型与弹力实拍";
+  const polaroidCaption = beat.polaroidCaption || "FIG.01 · STUDIO FIT";
+  const polaroidRightTag = beat.polaroidRightTag || "LAB REPORT";
+  const polaroidSummaryTitle = beat.polaroidSummaryTitle || "核心工艺亮点";
+  const polaroidSummaryText = beat.polaroidSummaryText || "双面细密加绒 · 弹力耐穿";
+  const cards = beat.polaroidCards || [
+    { tag: "高腰版型", desc: "松紧宽腰 · 舒适不勒肚" },
+    { tag: "直筒阔腿", desc: "遮胯遮肉 · 视觉显腿直" },
+    { tag: "树脂固色", desc: "垂顺耐穿 · 懒人好打理" },
+  ];
+  const gauges = beat.gauges || [
+    { pct: 88.5, num: "88.5%", title: "聚酯纤维", sub: "抗皱垂顺", ringColor: accent.paperAccent },
+    { pct: 8.1, num: "8.1%", title: "粘胶纤维", sub: "软糯亲肤", ringColor: "#0284C7" },
+    { pct: 3.4, num: "3.4%", title: "弹力氨纶", sub: "久坐不鼓包", ringColor: "#0F766E" },
+  ];
 
   /* --- Variant 3D: Classic Polaroid Paper Editorial Fit Guide (from product_ad_9x16) --- */
   if (recipe.specModule === "polaroid_paper") {
-    const cards = [
-      { tag: "高腰版型", desc: "松紧宽腰 · 舒适不勒肚" },
-      { tag: "直筒阔腿", desc: "遮胯遮肉 · 视觉显腿直" },
-      { tag: "树脂固色", desc: "垂顺耐穿 · 懒人好打理" },
-    ];
     return (
       <AbsoluteFill style={{ backgroundColor: accent.paperBg, overflow: "hidden" }}>
         <Audio src={staticFile("audio_product/sfx_shutter.wav")} volume={0.62} />
@@ -1298,8 +1327,8 @@ export const SpecActRenderer: React.FC<{
             letterSpacing: 2,
           }}
         >
-          <span style={{ color: accent.paperInk }}>FIT REPORT · 版型实测</span>
-          <span style={{ color: accent.paperAccent }}>HIGH WAIST</span>
+          <span style={{ color: accent.paperInk }}>{beat.issueTag}</span>
+          <span style={{ color: accent.paperAccent }}>{polaroidRightTag}</span>
         </div>
         <div
           style={{
@@ -1353,7 +1382,7 @@ export const SpecActRenderer: React.FC<{
                 />
               </div>
               <div style={{ marginTop: 14, fontFamily: FONT_SANS, fontSize: 22, fontWeight: 700, color: "#6E6860", letterSpacing: 1.5 }}>
-                FIG.01 · CHARCOAL FIT
+                {polaroidCaption}
               </div>
             </div>
             <div
@@ -1369,12 +1398,12 @@ export const SpecActRenderer: React.FC<{
                 <Img src={staticFile(beat.photoInset)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
               <div style={{ marginTop: 10, fontFamily: FONT_SANS, fontSize: 22, fontWeight: 800, color: accent.paperInk }}>
-                宽边高弹松紧腰实拍
+                {insetCaption}
               </div>
             </div>
           </div>
           <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 24, marginTop: 14 }}>
-            {cards.map((c, ci) => {
+            {cards.map((c: any, ci: number) => {
               const p = spring({
                 frame: Math.max(0, frame - 8 - ci * 9),
                 fps,
@@ -1435,10 +1464,10 @@ export const SpecActRenderer: React.FC<{
             >
               <div>
                 <div style={{ fontFamily: FONT_SANS, fontSize: 22, fontWeight: 700, color: accent.primary }}>
-                  黄金垂感配比
+                  {polaroidSummaryTitle}
                 </div>
                 <div style={{ marginTop: 6, fontFamily: FONT_SANS, fontSize: 24, fontWeight: 800 }}>
-                  88.5%聚酯 · 8.1%粘胶 · 3.4%氨纶
+                  {polaroidSummaryText}
                 </div>
               </div>
               <div style={{ width: 52, height: 52 }}>
@@ -1460,11 +1489,6 @@ export const SpecActRenderer: React.FC<{
 
   /* --- Variant 3B: Architectural Blueprint + Animated SVG Donut Gauges --- */
   if (recipe.specModule === "blueprint_tech") {
-    const gauges = [
-      { pct: 88.5, num: "88.5%", title: "聚酯纤维", sub: "抗皱垂顺", ringColor: accent.paperAccent },
-      { pct: 8.1, num: "8.1%", title: "粘胶纤维", sub: "软糯亲肤", ringColor: "#0284C7" },
-      { pct: 3.4, num: "3.4%", title: "弹力氨纶", sub: "久坐不鼓包", ringColor: "#0F766E" },
-    ];
     const r = 74;
     const circ = 2 * Math.PI * r;
 
@@ -1542,8 +1566,8 @@ export const SpecActRenderer: React.FC<{
           }}
         >
           {[
-            { src: cfg.fleeceImage, tag: "FIG.A · 500g 实拍密织绒里" },
-            { src: beat.photoInset, tag: "FIG.B · 高腰松紧不勒肚腰头" },
+            { src: cfg.fleeceImage, tag: figALabel },
+            { src: beat.photoInset, tag: figBLabel },
           ].map((ph, idx) => (
             <div
               key={ph.tag}
@@ -1598,7 +1622,7 @@ export const SpecActRenderer: React.FC<{
             gap: 22,
           }}
         >
-          {gauges.map((g, gi) => {
+          {gauges.map((g: any, gi: number) => {
             const p = spring({
               frame: Math.max(0, frame - 8 - gi * 8),
               fps,
@@ -1766,14 +1790,14 @@ export const SpecActRenderer: React.FC<{
                 </div>
               </div>
               <div>
-                <div style={{ fontFamily: FONT_SERIF, fontSize: 132, fontWeight: 900, lineHeight: 0.95, color: accent.primary }}>
-                  500g
+                <div style={{ fontFamily: FONT_SERIF, fontSize: 118, fontWeight: 900, lineHeight: 0.98, color: accent.primary }}>
+                  {heroStat}
                 </div>
                 <div style={{ marginTop: 14, fontFamily: FONT_SANS, fontSize: 38, fontWeight: 900 }}>
-                  重工密织暖绒
+                  {heroTitle}
                 </div>
                 <div style={{ marginTop: 10, fontFamily: FONT_SANS, fontSize: 25, color: "rgba(255,255,255,0.75)", lineHeight: 1.45 }}>
-                  88.5% 聚酯 + 8.1% 粘胶 + 3.4% 弹力氨纶 · 久坐不易鼓包
+                  {heroSub}
                 </div>
               </div>
             </div>
@@ -1827,7 +1851,7 @@ export const SpecActRenderer: React.FC<{
                   fontWeight: 800,
                 }}
               >
-                松紧宽腰 · 舒适不勒肚
+                {insetCaption}
               </div>
             </div>
 
@@ -2033,7 +2057,7 @@ export const SpecActRenderer: React.FC<{
               <Img src={staticFile(beat.photoInset)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             </div>
             <div style={{ marginTop: 8, textAlign: "center", fontFamily: FONT_SANS, fontSize: 20, fontWeight: 800, color: accent.paperInk }}>
-              实拍高腰松紧腰头
+              {insetCaption}
             </div>
           </div>
         </div>
@@ -2041,7 +2065,7 @@ export const SpecActRenderer: React.FC<{
         <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ fontFamily: FONT_SANS, fontSize: 28, fontWeight: 900, color: accent.paperInk, letterSpacing: 1 }}>
-              面料黄金配比
+              {barsTitle}
             </div>
             <div style={{ width: 58, height: 58 }}>
               <Lottie animationData={SPARKLE_GOLD} loop />
@@ -2146,6 +2170,17 @@ export const CtaActRenderer: React.FC<{
   const { fps } = useVideoConfig();
   const accent = recipe.accent;
   const enter = spring({ frame, fps, config: { damping: 15, stiffness: 140 } });
+  const ctaVideo = beat.videoFile || cfg.videoFile;
+  const outroEyebrow = beat.outroEyebrow || "WINTER ESSENTIAL · 好评闭眼入";
+  const outroLine1 = beat.outroLine1 || "秋冬保暖不臃肿";
+  const outroLine2 = beat.outroLine2 || "多色全码闭眼冲";
+  const posterEyebrow = beat.posterEyebrow || "SOURCE FACTORY · 源头厂直发";
+  const posterHeadline = beat.posterHeadline || "全码齐备 · 闭眼冲";
+  const reviews = beat.reviews || [
+    { user: "真实买家实测 · ★★★★★", quote: "版型版正完全不紧绷，保暖效果太绝了！", x: 56, y: 210, rot: -1.5 },
+    { user: "秋冬复购 3 件 · ★★★★★", quote: "双面加绒特别软糯，洗了也不起球不变形", x: 140, y: 410, rot: 1.4 },
+    { user: "高颜值实拍 · ★★★★★", quote: "性价比拉满，拍照超级出片，闭眼冲！", x: 68, y: 615, rot: -1.2 },
+  ];
 
   /* --- Variant 5D: Classic Frosted Luxury Outro Card + Terracotta CTA (from product_ad_9x16) --- */
   if (recipe.ctaModule === "glass_outro_card") {
@@ -2153,7 +2188,7 @@ export const CtaActRenderer: React.FC<{
       <AbsoluteFill style={{ backgroundColor: accent.studioBg, overflow: "hidden" }}>
         <Audio src={staticFile("audio_product/sfx_whoosh.wav")} volume={0.62} />
         <OffthreadVideo
-          src={staticFile(cfg.videoFile)}
+          src={staticFile(ctaVideo)}
           startFrom={Math.round(beat.videoStartSec * fps)}
           playbackRate={beat.playbackRate}
           muted
@@ -2192,7 +2227,7 @@ export const CtaActRenderer: React.FC<{
               <Lottie animationData={CHECK_GREEN} loop={false} />
             </div>
             <span style={{ fontFamily: FONT_SANS, fontSize: 26, fontWeight: 800, letterSpacing: 4, color: accent.primary }}>
-              WINTER ESSENTIAL · 5.0 满分闭眼入
+              {outroEyebrow}
             </span>
           </div>
           <div
@@ -2205,9 +2240,9 @@ export const CtaActRenderer: React.FC<{
               color: "#FAF6F0",
             }}
           >
-            显瘦不冻腿
+            {outroLine1}
             <br />
-            <span style={{ color: accent.primary }}>4 色双裤长闭眼冲</span>
+            <span style={{ color: accent.primary }}>{outroLine2}</span>
           </div>
           <div
             style={{
@@ -2268,16 +2303,11 @@ export const CtaActRenderer: React.FC<{
 
   /* --- Variant 5B: Staggered Authentic Buyer Review Speech Bubbles + CTA --- */
   if (recipe.ctaModule === "floating_review_cards") {
-    const reviews = [
-      { user: "小个子 158cm · 常规款", quote: "长度刚好完全不拖地，垂感显腿直！", x: 56, y: 210, rot: -1.5 },
-      { user: "北方实测 · 500g加绒", quote: "里面绒特别细软，大风天出门真暖和", x: 140, y: 410, rot: 1.4 },
-      { user: "回购深灰+咖色", quote: "5.0满分闭眼冲，洗了也不起球不鼓包", x: 68, y: 615, rot: -1.2 },
-    ];
     return (
       <AbsoluteFill style={{ backgroundColor: "#0D0B0A", overflow: "hidden" }}>
         <Audio src={staticFile("audio_archetypes/sfx/sfx_kick.wav")} volume={0.55} />
         <OffthreadVideo
-          src={staticFile(cfg.videoFile)}
+          src={staticFile(ctaVideo)}
           startFrom={Math.round(beat.videoStartSec * fps)}
           playbackRate={beat.playbackRate}
           muted
@@ -2316,7 +2346,7 @@ export const CtaActRenderer: React.FC<{
         </div>
 
         {/* 3 Staggered Floating Buyer Review Bubbles */}
-        {reviews.map((rv, ri) => {
+        {reviews.map((rv: any, ri: number) => {
           const rp = spring({
             frame: Math.max(0, frame - 6 - ri * 12),
             fps,
@@ -2407,7 +2437,7 @@ export const CtaActRenderer: React.FC<{
         {/* Top 54% live walking try-on video */}
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 1010, overflow: "hidden" }}>
           <OffthreadVideo
-            src={staticFile(cfg.videoFile)}
+            src={staticFile(ctaVideo)}
             startFrom={Math.round(beat.videoStartSec * fps)}
             playbackRate={beat.playbackRate}
             muted
@@ -2462,10 +2492,10 @@ export const CtaActRenderer: React.FC<{
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
               <div style={{ fontFamily: FONT_SANS, fontSize: 26, fontWeight: 800, color: accent.paperAccent, letterSpacing: 2 }}>
-                SOURCE FACTORY · 源头厂直发
+                {posterEyebrow}
               </div>
               <div style={{ marginTop: 8, fontFamily: FONT_SERIF, fontSize: 60, fontWeight: 900, color: accent.paperInk }}>
-                4 色双裤长 · 闭眼冲
+                {posterHeadline}
               </div>
             </div>
             <div style={{ width: 88, height: 88 }}>
@@ -2547,7 +2577,7 @@ export const CtaActRenderer: React.FC<{
     <AbsoluteFill style={{ backgroundColor: "#0D0B0A", overflow: "hidden" }}>
       <Audio src={staticFile("audio_archetypes/sfx/sfx_kick.wav")} volume={0.55} />
       <OffthreadVideo
-        src={staticFile(cfg.videoFile)}
+        src={staticFile(ctaVideo)}
         startFrom={Math.round(beat.videoStartSec * fps)}
         playbackRate={beat.playbackRate}
         muted

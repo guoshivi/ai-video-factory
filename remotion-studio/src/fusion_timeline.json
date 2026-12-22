@@ -3,49 +3,49 @@
   "width": 1080,
   "height": 1920,
   "transitionFrames": 8,
-  "totalFrames": 1235,
-  "totalSec": 41.167,
+  "totalFrames": 1438,
+  "totalSec": 47.933,
   "bgmFile": "audio_fusion/bgm_fusion.wav",
   "beats": [
     {
       "id": "F01",
       "audioFile": "audio_fusion/F01.wav",
       "effectiveStartFrame": 0,
-      "voiceDurSec": 6.2796,
-      "durationSec": 6.6667,
-      "durationInFrames": 200,
+      "voiceDurSec": 10.3857,
+      "durationSec": 10.7667,
+      "durationInFrames": 323,
       "karaoke": [
         {
-          "text": "冬天穿加绒裤 别再显胖拖地！",
+          "text": "给狗狗穿衣服 原来更为了防掉毛！",
           "startFrame": 1,
-          "endFrame": 91,
+          "endFrame": 151,
           "words": [
             {
-              "word": "冬天穿加绒裤",
+              "word": "给狗狗穿衣服",
               "startFrame": 1,
-              "endFrame": 42
+              "endFrame": 61
             },
             {
-              "word": "别再显胖拖地！",
-              "startFrame": 42,
-              "endFrame": 91
+              "word": "原来更为了防掉毛！",
+              "startFrame": 61,
+              "endFrame": 151
             }
           ]
         },
         {
-          "text": "你看这条糯米裤 神仙上身垂感！",
-          "startFrame": 91,
-          "endFrame": 188,
+          "text": "天越来越冷了 费尔岛绒绒衣安排上！",
+          "startFrame": 151,
+          "endFrame": 311,
           "words": [
             {
-              "word": "你看这条糯米裤",
-              "startFrame": 91,
-              "endFrame": 139
+              "word": "天越来越冷了",
+              "startFrame": 151,
+              "endFrame": 211
             },
             {
-              "word": "神仙上身垂感！",
-              "startFrame": 139,
-              "endFrame": 188
+              "word": "费尔岛绒绒衣安排上！",
+              "startFrame": 211,
+              "endFrame": 311
             }
           ]
         }
@@ -54,42 +54,42 @@
     {
       "id": "F02",
       "audioFile": "audio_fusion/F02.wav",
-      "effectiveStartFrame": 192,
-      "voiceDurSec": 7.3773,
-      "durationSec": 7.8,
-      "durationInFrames": 234,
+      "effectiveStartFrame": 315,
+      "voiceDurSec": 8.7315,
+      "durationSec": 9.1667,
+      "durationInFrames": 275,
       "karaoke": [
         {
-          "text": "实拍翻开裤脚看 500g 扎实细腻暖绒",
+          "text": "里外都是双面摇粒绒 软乎乎无硬质底布",
           "startFrame": 1,
-          "endFrame": 129,
+          "endFrame": 144,
           "words": [
             {
-              "word": "实拍翻开裤脚看",
+              "word": "里外都是双面摇粒绒",
               "startFrame": 1,
-              "endFrame": 51
+              "endFrame": 77
             },
             {
-              "word": "500g 扎实细腻暖绒",
-              "startFrame": 51,
-              "endFrame": 129
+              "word": "软乎乎无硬质底布",
+              "startFrame": 77,
+              "endFrame": 144
             }
           ]
         },
         {
-          "text": "贴身穿超软糯 寒冬完全不透风",
-          "startFrame": 129,
-          "endFrame": 221,
+          "text": "横向弹力超大 不卡腋下不勒肉！",
+          "startFrame": 144,
+          "endFrame": 261,
           "words": [
             {
-              "word": "贴身穿超软糯",
-              "startFrame": 129,
-              "endFrame": 171
+              "word": "横向弹力超大",
+              "startFrame": 144,
+              "endFrame": 194
             },
             {
-              "word": "寒冬完全不透风",
-              "startFrame": 171,
-              "endFrame": 221
+              "word": "不卡腋下不勒肉！",
+              "startFrame": 194,
+              "endFrame": 261
             }
           ]
         }
@@ -98,42 +98,42 @@
     {
       "id": "F03",
       "audioFile": "audio_fusion/F03.wav",
-      "effectiveStartFrame": 418,
-      "voiceDurSec": 8.6689,
-      "durationSec": 9.1,
-      "durationInFrames": 273,
+      "effectiveStartFrame": 582,
+      "voiceDurSec": 9.2974,
+      "durationSec": 9.7333,
+      "durationInFrames": 292,
       "karaoke": [
         {
-          "text": "88.5% 聚酯 + 粘胶氨纶 黄金垂感配比",
+          "text": "在家穿防掉毛 趴凉地板也不着凉",
           "startFrame": 1,
-          "endFrame": 161,
+          "endFrame": 130,
           "words": [
             {
-              "word": "88.5% 聚酯 + 粘胶氨纶",
+              "word": "在家穿防掉毛",
               "startFrame": 1,
-              "endFrame": 115
+              "endFrame": 56
             },
             {
-              "word": "黄金垂感配比",
-              "startFrame": 115,
-              "endFrame": 161
+              "word": "趴凉地板也不着凉",
+              "startFrame": 56,
+              "endFrame": 130
             }
           ]
         },
         {
-          "text": "高腰松紧不勒肚 久坐不易鼓包",
-          "startFrame": 161,
-          "endFrame": 259,
+          "text": "出门穿防脏防虫 抗起球速干超好洗！",
+          "startFrame": 130,
+          "endFrame": 278,
           "words": [
             {
-              "word": "高腰松紧不勒肚",
-              "startFrame": 161,
-              "endFrame": 214
+              "word": "出门穿防脏防虫",
+              "startFrame": 130,
+              "endFrame": 195
             },
             {
-              "word": "久坐不易鼓包",
-              "startFrame": 214,
-              "endFrame": 259
+              "word": "抗起球速干超好洗！",
+              "startFrame": 195,
+              "endFrame": 278
             }
           ]
         }
@@ -142,42 +142,42 @@
     {
       "id": "F04",
       "audioFile": "audio_fusion/F04.wav",
-      "effectiveStartFrame": 683,
-      "voiceDurSec": 10.0759,
-      "durationSec": 10.5333,
-      "durationInFrames": 316,
+      "effectiveStartFrame": 866,
+      "voiceDurSec": 10.4782,
+      "durationSec": 10.9333,
+      "durationInFrames": 328,
       "karaoke": [
         {
-          "text": "咖 / 米白 / 深灰 / 浅灰 秋冬四色立体实拍",
+          "text": "XS 到 6XL 十个全尺码 最大能穿到 130 斤！",
           "startFrame": 1,
-          "endFrame": 158,
+          "endFrame": 186,
           "words": [
             {
-              "word": "咖 / 米白 / 深灰 / 浅灰",
+              "word": "XS 到 6XL 十个全尺码",
               "startFrame": 1,
-              "endFrame": 106
+              "endFrame": 100
             },
             {
-              "word": "秋冬四色立体实拍",
-              "startFrame": 106,
-              "endFrame": 158
+              "word": "最大能穿到 130 斤！",
+              "startFrame": 100,
+              "endFrame": 186
             }
           ]
         },
         {
-          "text": "164以下选常规不拖地 164以上选加长盖鞋面",
-          "startFrame": 158,
-          "endFrame": 302,
+          "text": "小狗狗小尺寸更便宜 猫猫到大狗统统合身",
+          "startFrame": 186,
+          "endFrame": 314,
           "words": [
             {
-              "word": "164以下选常规不拖地",
-              "startFrame": 158,
-              "endFrame": 230
+              "word": "小狗狗小尺寸更便宜",
+              "startFrame": 186,
+              "endFrame": 250
             },
             {
-              "word": "164以上选加长盖鞋面",
-              "startFrame": 230,
-              "endFrame": 302
+              "word": "猫猫到大狗统统合身",
+              "startFrame": 250,
+              "endFrame": 314
             }
           ]
         }
@@ -186,42 +186,42 @@
     {
       "id": "F05",
       "audioFile": "audio_fusion/F05.wav",
-      "effectiveStartFrame": 991,
-      "voiceDurSec": 7.6863,
-      "durationSec": 8.1333,
-      "durationInFrames": 244,
+      "effectiveStartFrame": 1186,
+      "voiceDurSec": 7.9417,
+      "durationSec": 8.4,
+      "durationInFrames": 252,
       "karaoke": [
         {
-          "text": "源头工厂直发 5.0 满分好评",
+          "text": "费尔岛花纹便宜又好看 秋冬拍照巨出片",
           "startFrame": 1,
-          "endFrame": 111,
+          "endFrame": 131,
           "words": [
             {
-              "word": "源头工厂直发",
+              "word": "费尔岛花纹便宜又好看",
               "startFrame": 1,
-              "endFrame": 48
+              "endFrame": 77
             },
             {
-              "word": "5.0 满分好评",
-              "startFrame": 48,
-              "endFrame": 111
+              "word": "秋冬拍照巨出片",
+              "startFrame": 77,
+              "endFrame": 131
             }
           ]
         },
         {
-          "text": "趁现在全码齐全 点左下角赶紧冲！",
-          "startFrame": 111,
-          "endFrame": 230,
+          "text": "赶紧点左下角 多整几件换着穿！",
+          "startFrame": 131,
+          "endFrame": 238,
           "words": [
             {
-              "word": "趁现在全码齐全",
-              "startFrame": 111,
-              "endFrame": 167
+              "word": "赶紧点左下角",
+              "startFrame": 131,
+              "endFrame": 177
             },
             {
-              "word": "点左下角赶紧冲！",
-              "startFrame": 167,
-              "endFrame": 230
+              "word": "多整几件换着穿！",
+              "startFrame": 177,
+              "endFrame": 238
             }
           ]
         }

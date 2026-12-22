@@ -1,122 +1,178 @@
 {
-  "projectId": "nuomi-pants-fusion",
-  "productName": "加绒垂感糯米阔腿裤",
+  "projectId": "pet-fairisle-fleece",
+  "productName": "费尔岛双面摇粒绒猫狗保暖衣",
   "voice": "zh-CN-XiaoyiNeural",
   "voiceRate": "+16%",
-  "bgmFile": "media/bgm_b.mp3",
+  "bgmFile": "media/bgm_c.mp3",
   "bgmStartSec": 4.0,
-  "videoFile": "local_assets/nuomi-pants/source_video.mp4",
+  "videoFile": "local_assets/pet-fleece/clip_corgi.mp4",
   "colors": [
     {
-      "name": "焦糖咖啡",
-      "image": "local_assets/nuomi-pants/color_mocha.jpg",
-      "swatch": "#5C473D"
+      "name": "XS–S 小型",
+      "image": "local_assets/pet-fleece/still_bichon_tribal.jpg",
+      "swatch": "#C85A32"
     },
     {
-      "name": "奶呼米白",
-      "image": "local_assets/nuomi-pants/color_cream.jpg",
-      "swatch": "#EFE9DC"
+      "name": "M–L 中型",
+      "image": "local_assets/pet-fleece/still_corgi_smile.jpg",
+      "swatch": "#F3EDE2"
     },
     {
-      "name": "高级深灰",
-      "image": "local_assets/nuomi-pants/color_charcoal.jpg",
-      "swatch": "#4B4E54"
+      "name": "XL–3XL 大型",
+      "image": "local_assets/pet-fleece/still_golden_white.jpg",
+      "swatch": "#5B7C99"
     },
     {
-      "name": "温柔浅灰",
-      "image": "local_assets/nuomi-pants/color_lightgrey.jpg",
-      "swatch": "#B4B7BD"
+      "name": "4XL–6XL 巨型",
+      "image": "local_assets/pet-fleece/still_golden_tribal.jpg",
+      "swatch": "#8B5E3C"
     }
   ],
-  "fleeceImage": "local_assets/nuomi-pants/fleece_flip.jpg",
-  "waistImage": "local_assets/nuomi-pants/clean_waist.jpg",
+  "fleeceImage": "local_assets/pet-fleece/still_fleece_macro.jpg",
+  "waistImage": "local_assets/pet-fleece/still_stretch_hands.jpg",
   "beats": [
     {
       "id": "F01",
       "kind": "fastcut_hook",
-      "videoStartSec": 10.1,
-      "videoStartSec2": 18.2,
-      "playbackRate": 1.15,
-      "bigWordTop": "冬天穿加绒裤",
-      "bigWordMain": "别再显胖拖地!",
+      "videoFile": "local_assets/pet-fleece/clip_corgi.mp4",
+      "videoStartSec": 0.4,
+      "videoFile2": "local_assets/pet-fleece/clip_big_small.mp4",
+      "videoStartSec2": 6.8,
+      "playbackRate": 1.08,
+      "eyebrow": "秋冬萌宠必入 · 费尔岛双面绒",
+      "topTag": "PET WINTER LOOKBOOK · 实拍测评",
+      "painBadge": "满屋飞毛 · 趴凉地板受凉",
+      "bigWordTop": "给毛孩子穿衣服",
+      "bigWordMain": "保暖更防掉毛!",
+      "subline": "超便宜费尔岛绒绒衣 · 猫狗通用",
       "accentColor": "#FFE033",
-      "voiceover": "冬天穿加绒裤，别再穿成显胖大象腿了！你看这条糯米阔腿裤的上身垂感！",
+      "voiceover": "原来你们给狗狗穿衣服，不是为了保暖，而是为了防掉毛啊！特别是现在越来越冷了，这个超便宜的费尔岛绒绒衣，赶紧给毛孩子安排上！",
       "chunks": [
-        ["冬天穿加绒裤", "别再显胖拖地！"],
-        ["你看这条糯米裤", "神仙上身垂感！"]
+        ["给狗狗穿衣服", "原来更为了防掉毛！"],
+        ["天越来越冷了", "费尔岛绒绒衣安排上！"]
       ],
       "padAfter": 0.12
     },
     {
       "id": "F02",
       "kind": "ugc_fleece_proof",
-      "videoStartSec": 13.3,
-      "playbackRate": 0.52,
-      "circle": { "cx": 530, "cy": 970, "rx": 255, "ry": 215 },
-      "label": "500g 重工密织暖绒",
-      "sub": "贴腿穿软乎乎 · 寒冬不透风",
-      "labelX": 430,
-      "labelY": 470,
+      "videoFile": "local_assets/pet-fleece/clip_golden_bichon.mp4",
+      "videoStartSec": 10.0,
+      "playbackRate": 0.65,
+      "proofBadge": "实拍翻里 · 正反双面摇粒绒",
+      "macroLabel": "MACRO 2.0× · 双面致密摇粒绒",
+      "circle": { "cx": 540, "cy": 960, "rx": 285, "ry": 215 },
+      "label": "正反双面摇粒绒",
+      "sub": "无硬质底布 · 高弹不勒肉",
+      "labelX": 350,
+      "labelY": 310,
       "arrowToX": 540,
-      "arrowToY": 760,
-      "voiceover": "实拍直接翻开裤脚看，整整五百克细腻加绒，贴身穿巨软糯，寒冬出门完全不透风。",
+      "arrowToY": 745,
+      "proofRows": [
+        { "k": "双面拉毛", "v": "正反均匀致密 · 无硬质底布" },
+        { "k": "横向高弹", "v": "不卡腋下不勒肚 · 跑跳无束缚" },
+        { "k": "抗球低掉毛", "v": "速干易洗 · 耐拉扯不易变形" }
+      ],
+      "scanTicks": [
+        { "k": "面料工艺", "v": "双面独立拉毛剪毛" },
+        { "k": "弹力实测", "v": "横向高弹不勒肉" },
+        { "k": "打理体验", "v": "速干抗起球低掉毛" }
+      ],
+      "voiceover": "它里外都是这种双面摇粒绒，正反拉毛超致密，没有硬质底布，摸着软乎乎的，弹力大不卡腋下，完全不勒肉！",
       "chunks": [
-        ["实拍翻开裤脚看", "500g 扎实细腻暖绒"],
-        ["贴身穿超软糯", "寒冬完全不透风"]
+        ["里外都是双面摇粒绒", "软乎乎无硬质底布"],
+        ["横向弹力超大", "不卡腋下不勒肉！"]
       ],
       "padAfter": 0.16
     },
     {
       "id": "F03",
       "kind": "editorial_specs",
-      "issueTag": "LAB REPORT · 参数实测",
-      "badge": "500g 加绒",
-      "headlineLine1": "高腰直筒垂感",
-      "headlineLine2": "黄金面料不鼓包",
-      "photoMain": "local_assets/nuomi-pants/color_charcoal.jpg",
-      "photoInset": "local_assets/nuomi-pants/clean_waist.jpg",
+      "issueTag": "PET LAB · 4大核心功效",
+      "badge": "5-15℃ 恒温",
+      "headlineLine1": "在家防掉毛不着凉",
+      "headlineLine2": "出门防脏更防虫",
+      "photoMain": "local_assets/pet-fleece/still_cat_fairisle.jpg",
+      "photoInset": "local_assets/pet-fleece/still_stretch_hands.jpg",
+      "insetCaption": "横向高弹不勒肉",
+      "barsTitle": "秋冬全场景实测",
+      "heroStat": "双面绒",
+      "heroTitle": "保暖 · 防掉毛 · 防虫",
+      "heroSub": "正反双面摇粒绒 · 适配 5–15℃ 室内外 · 猫狗不抗拒",
+      "figALabel": "FIG.A · 双面致密摇粒绒",
+      "figBLabel": "FIG.B · 横向弹力不勒肉实拍",
+      "polaroidCaption": "FIG.01 · CAT & DOG FIT",
+      "polaroidRightTag": "4-IN-1 CARE",
+      "polaroidSummaryTitle": "双面摇粒绒优势",
+      "polaroidSummaryText": "锁温速干 · 抗起球 · 居家少扫毛",
       "fabricBars": [
-        { "label": "88.5% 聚酯纤维", "pct": 88.5, "desc": "垂顺抗皱 · 懒人好打理", "color": "#262320" },
-        { "label": "8.1% 粘胶纤维", "pct": 42, "desc": "软糯亲肤 · 透气不闷汗", "color": "#A36B42" },
-        { "label": "3.4% 弹力氨纶", "pct": 28, "desc": "高腰微弹 · 久坐不鼓包", "color": "#C98D3C" }
+        { "label": "5-15℃ 恒温锁温", "pct": 95, "desc": "静止空气隔热 · 趴凉地板不着凉", "color": "#262320" },
+        { "label": "致密纤维防掉毛", "pct": 92, "desc": "吸附截留浮毛 · 大幅减少扫地", "color": "#A36B42" },
+        { "label": "外出防脏又防虫", "pct": 88, "desc": "隔绝草屑灰尘 · 减少蜱虫跳蚤", "color": "#C98D3C" }
       ],
-      "fitPills": ["松紧宽腰不勒肚", "遮胯显腿直", "树脂固色耐穿"],
-      "voiceover": "看实测参数：88.5% 聚酯配粘胶和氨纶黄金比例，高腰松紧不勒肚，久坐膝盖也不容易鼓包。",
+      "gauges": [
+        { "pct": 95, "num": "5-15℃", "title": "恒温保暖", "sub": "趴地板不着凉", "ringColor": "#C85A32" },
+        { "pct": 92, "num": "防掉毛", "title": "浮毛阻隔", "sub": "居家少扫地", "ringColor": "#0284C7" },
+        { "pct": 88, "num": "防脏虫", "title": "体表防护", "sub": "隔草屑蜱虫", "ringColor": "#0F766E" }
+      ],
+      "polaroidCards": [
+        { "tag": "恒温保暖", "desc": "5-15℃ 锁温 · 趴凉地板不着凉" },
+        { "tag": "浮毛阻隔", "desc": "纤维致密截留浮毛 · 居家少扫地" },
+        { "tag": "外出防护", "desc": "阻隔灰尘草屑 · 减少蜱虫跳蚤" }
+      ],
+      "fitPills": ["抗起球低掉毛", "速干耐拉扯", "猫狗通用不抗拒"],
+      "voiceover": "在家穿防掉毛的同时，还能防止趴凉地板着凉；出门穿还能阻隔草屑灰尘、防脏防虫，抗起球速干又好洗！",
       "chunks": [
-        ["88.5% 聚酯 + 粘胶氨纶", "黄金垂感配比"],
-        ["高腰松紧不勒肚", "久坐不易鼓包"]
+        ["在家穿防掉毛", "趴凉地板也不着凉"],
+        ["出门穿防脏防虫", "抗起球速干超好洗！"]
       ],
       "padAfter": 0.18
     },
     {
       "id": "F04",
       "kind": "gallery_3d_size",
-      "eyebrow": "4-COLOR 3D GALLERY · 双裤长",
-      "title": "四色高定质感 · 不挑身高",
+      "eyebrow": "XS–6XL · 2–130 斤全尺码",
+      "title": "小猫到巨型犬 · 统统合身",
+      "objectPositions": ["center 45%", "center 40%", "center 40%", "center 45%"],
+      "rulerTitle": "XS–6XL 体重选码标尺 · 2–130斤全覆盖",
+      "rulerSub": "幼猫/茶杯犬 → 阿拉斯加/巨型犬",
+      "rulerLeft": "XS–L (2–28斤) · 幼猫/泰迪/柯基 · 小码更便宜",
+      "rulerRight": "XL–6XL (28–130斤) · 金毛/阿拉斯加 · 宽胸不卡腋",
       "sizeGuide": [
-        { "range": "164cm 以下", "pick": "选常规款 · 利落不拖地" },
-        { "range": "164cm 及以上", "pick": "选加长款 · 刚好盖鞋面" }
+        { "range": "XS–L · 2–28 斤", "pick": "猫/泰迪/柯基 · 小尺寸更便宜" },
+        { "range": "XL–6XL · 28–130 斤", "pick": "金毛/阿拉斯加 · 大码不卡腋下" }
       ],
-      "voiceover": "焦糖咖、米白、深灰、浅灰四个秋冬百搭色，还分常规和加长双裤长，一米六四以下利落不拖地，高个子刚好盖鞋面。",
+      "voiceover": "XS 到 6XL 十个全尺码，最大号能穿到一百三十斤，小狗狗小尺寸更便宜，不管小奶猫、柯基还是金毛阿拉斯加都合身！",
       "chunks": [
-        ["咖 / 米白 / 深灰 / 浅灰", "秋冬四色立体实拍"],
-        ["164以下选常规不拖地", "164以上选加长盖鞋面"]
+        ["XS 到 6XL 十个全尺码", "最大能穿到 130 斤！"],
+        ["小狗狗小尺寸更便宜", "猫猫到大狗统统合身"]
       ],
       "padAfter": 0.18
     },
     {
       "id": "F05",
       "kind": "hybrid_trust_cta",
-      "videoStartSec": 23.2,
+      "videoFile": "local_assets/pet-fleece/clip_golden_walk.mp4",
+      "videoStartSec": 15.0,
       "playbackRate": 0.96,
-      "trustTitle": "100+ 实拍评价 · 5.0 满分",
-      "trustSub": "源头工厂直发 · 100% 买家好评率",
-      "perks": ["4 色齐备", "常规 / 加长 · S–XL", "春秋 / 加绒可选"],
-      "ctaText": "点左下角挑颜色尺码",
-      "voiceover": "源头工厂直发拿满五分好评，配大衣羽绒服都很绝，趁现在尺码齐全直接点左下角冲！",
+      "trustTitle": "真实宠主口碑 · 复购率爆棚",
+      "trustSub": "费尔岛复古高颜值 · 穿脱不抗拒",
+      "outroEyebrow": "PET WINTER ESSENTIAL · 高口碑复购",
+      "outroLine1": "费尔岛复古双面绒",
+      "outroLine2": "便宜好看整几件换穿",
+      "posterEyebrow": "XS–6XL · 2–130 斤全码直发",
+      "posterHeadline": "便宜又好看 · 整几件换着穿",
+      "perks": ["XS–6XL 全码", "双面摇粒绒", "防掉毛更保暖"],
+      "ctaText": "点左下角挑花色尺码",
+      "reviews": [
+        { "user": "柯基/比熊宠主", "quote": "毛孩子完全不抗拒穿脱，家里浮毛明显变少！", "x": 56, "y": 210, "rot": -1.5 },
+        { "user": "80斤金毛宠主", "quote": "大码胸围余量超足，不卡腋下、完全不勒肚！", "x": 140, "y": 415, "rot": 1.4 },
+        { "user": "秋冬复购 3 件", "quote": "费尔岛花纹拍照巨出片，便宜好洗换着穿！", "x": 68, "y": 620, "rot": -1.2 }
+      ],
+      "voiceover": "费尔岛复古花纹便宜又好看，拍照巨出片，趁现在尺码齐全，赶紧点左下角多整几件换着穿！",
       "chunks": [
-        ["源头工厂直发", "5.0 满分好评"],
-        ["趁现在全码齐全", "点左下角赶紧冲！"]
+        ["费尔岛花纹便宜又好看", "秋冬拍照巨出片"],
+        ["赶紧点左下角", "多整几件换着穿！"]
       ],
       "padAfter": 0.45
     }
