@@ -35,6 +35,15 @@ ACCENTS = {
         "metalHex": "#D2B07E",
         "studioBg": "#0E0C0A",
     },
+    "warm_terracotta": {
+        "name": "暖棕杂志",
+        "primary": "#E8C39E",
+        "paperBg": "#F4EFE6",
+        "paperAccent": "#C85A32",
+        "paperInk": "#1A1816",
+        "metalHex": "#D4A882",
+        "studioBg": "#120E0C",
+    },
     "nordic_cobalt": {
         "name": "硬核蓝图",
         "primary": "#38BDF8",
@@ -64,19 +73,20 @@ ACCENTS = {
     },
 }
 
-HOOK_MODULES = ["kinetic_slam", "split_compare", "magazine_flash"]
-PROOF_MODULES = ["chalk_circle", "loupe_magnifier", "radar_scan"]
-SPEC_MODULES = ["warm_lab_bars", "blueprint_tech", "editorial_bento"]
-COLOR3D_MODULES = ["carousel_3d", "fan_wall_3d", "runway_strips_3d"]
-CTA_MODULES = ["glass_arrow_cta", "floating_review_cards", "countdown_poster_cta"]
+HOOK_MODULES = ["kinetic_slam", "split_compare", "magazine_flash", "editorial_banner"]
+PROOF_MODULES = ["chalk_circle", "loupe_magnifier", "radar_scan", "glass_spec_rows"]
+SPEC_MODULES = ["warm_lab_bars", "blueprint_tech", "editorial_bento", "polaroid_paper"]
+COLOR3D_MODULES = ["carousel_3d", "fan_wall_3d", "runway_strips_3d", "lookbook_2x2"]
+CTA_MODULES = ["glass_arrow_cta", "floating_review_cards", "countdown_poster_cta", "glass_outro_card"]
 ARCS = ["classic", "spec_first"]
 TRANSITIONS = ["editorial_wipe", "dynamic_flip", "clock_cinema"]
 
 # Cohesive aesthetic pairing rules ("符合的随机性" — never clashes!)
 COMPATIBLE_ACCENTS = {
     "blueprint_tech": ["nordic_cobalt", "mint_studio"],
-    "editorial_bento": ["crimson_vogue", "champagne_gold"],
-    "warm_lab_bars": ["champagne_gold", "mint_studio", "crimson_vogue"],
+    "editorial_bento": ["crimson_vogue", "champagne_gold", "warm_terracotta"],
+    "warm_lab_bars": ["champagne_gold", "warm_terracotta", "mint_studio", "crimson_vogue"],
+    "polaroid_paper": ["warm_terracotta", "champagne_gold", "crimson_vogue"],
 }
 
 CURATED_MATRIX: List[Dict[str, Any]] = [
@@ -107,6 +117,20 @@ CURATED_MATRIX: List[Dict[str, Any]] = [
         "accentKey": "crimson_vogue",
         "accent": ACCENTS["crimson_vogue"],
         "transitionPack": "clock_cinema",
+    },
+    {
+        "presetId": "05_classic_lookbook_editorial",
+        "presetName": "经典暖棕杂志画册版 (源自 product_ad_9x16)",
+        "seed": 20260805,
+        "arc": "classic",
+        "hookModule": "editorial_banner",
+        "proofModule": "glass_spec_rows",
+        "specModule": "polaroid_paper",
+        "color3dModule": "lookbook_2x2",
+        "ctaModule": "glass_outro_card",
+        "accentKey": "warm_terracotta",
+        "accent": ACCENTS["warm_terracotta"],
+        "transitionPack": "editorial_wipe",
     },
 ]
 
@@ -261,13 +285,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--roll", action="store_true", help="Print a fresh constrained random recipe JSON")
     ap.add_argument("--render-random", action="store_true", help="Roll and render 1 fresh random Fusion video")
-    ap.add_argument("--render-matrix", action="store_true", help="Render 2 curated + 1 live random Fusion variants")
+    ap.add_argument("--render-matrix", action="store_true", help="Render curated presets + 1 live random Fusion variant")
+    ap.add_argument("--preset", type=str, default=None, help="Render a specific curated presetId (e.g. 05_classic_lookbook_editorial)")
     ap.add_argument("--seed", type=int, default=None)
     args = ap.parse_args()
 
     if args.roll:
         rec = roll_constrained_recipe(args.seed)
         print(json.dumps(rec, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.preset:
+        found = next((r for r in CURATED_MATRIX if r["presetId"] == args.preset), None)
+        if not found:
+            print("Available presets:", [r["presetId"] for r in CURATED_MATRIX])
+            return 1
+        render_recipes([found])
         return 0
 
     if args.render_random:

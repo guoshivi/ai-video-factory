@@ -6,6 +6,7 @@ import {
   AbsoluteFill,
   Audio,
   Easing,
+  Img,
   cancelRender,
   continueRender,
   delayRender,
@@ -84,6 +85,122 @@ export const Color3DActRenderer: React.FC<{
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const accent = recipe.accent;
+
+  /* --- Layout D: Classic High-Res 2x2 4-Color Lookbook Grid + Size Guide (from product_ad_9x16) --- */
+  if (recipe.color3dModule === "lookbook_2x2") {
+    const enter = spring({ frame, fps, config: { damping: 16, stiffness: 130 } });
+    const objectPositions = ["center 62%", "center 82%", "center 65%", "center 84%"];
+    return (
+      <AbsoluteFill style={{ backgroundColor: accent.studioBg, overflow: "hidden" }}>
+        <Audio src={staticFile("audio_product/sfx_shutter.wav")} volume={0.62} />
+
+        {/* Header */}
+        <div style={{ position: "absolute", top: 102, left: 56, right: 56, opacity: enter }}>
+          <div style={{ fontFamily: FONT_SANS, fontSize: 25, fontWeight: 800, color: accent.primary, letterSpacing: 2 }}>
+            4 色实拍 · 双裤长任选
+          </div>
+          <div style={{ marginTop: 10, fontFamily: FONT_SANS, fontSize: 64, fontWeight: 900, color: "#FAF6F0" }}>
+            小个子和高个子都不踩雷
+          </div>
+        </div>
+
+        {/* Crisp 2x2 High-Res 4-Color Lookbook Grid */}
+        <div
+          style={{
+            position: "absolute",
+            top: 290,
+            left: 56,
+            right: 56,
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: 24,
+          }}
+        >
+          {cfg.colors.map((c: any, ci: number) => {
+            const p = spring({
+              frame: Math.max(0, frame - 4 - ci * 6),
+              fps,
+              config: { damping: 15, stiffness: 150 },
+            });
+            return (
+              <div
+                key={c.name}
+                style={{
+                  backgroundColor: "rgba(255,255,255,0.06)",
+                  border: `2px solid rgba(255,244,225,0.18)`,
+                  borderRadius: 22,
+                  overflow: "hidden",
+                  opacity: p,
+                  transform: `scale(${interpolate(p, [0, 1], [0.92, 1])})`,
+                }}
+              >
+                <div style={{ width: "100%", height: 390, overflow: "hidden" }}>
+                  <Img
+                    src={staticFile(c.image)}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      objectPosition: objectPositions[ci] ?? "center 68%",
+                      transform: `scale(${interpolate(frame, [0, timing.durationInFrames], [1.0, 1.08])})`,
+                    }}
+                  />
+                </div>
+                <div
+                  style={{
+                    padding: "16px 22px",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    backgroundColor: "rgba(18,14,12,0.92)",
+                  }}
+                >
+                  <span style={{ fontFamily: FONT_SANS, fontSize: 30, fontWeight: 900, color: "#FAF6F0" }}>
+                    {c.name}
+                  </span>
+                  <span
+                    style={{
+                      width: 24,
+                      height: 24,
+                      borderRadius: "50%",
+                      backgroundColor: c.swatch,
+                      border: "2.5px solid #FFFFFF",
+                    }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Classic 2-Column Size Guide right below 2x2 Grid */}
+        <div style={{ position: "absolute", top: 1275, left: 56, right: 56, display: "flex", gap: 22, opacity: enter }}>
+          {beat.sizeGuide.map((sg: any) => (
+            <div
+              key={sg.range}
+              style={{
+                flex: 1,
+                backgroundColor: "rgba(255,244,225,0.08)",
+                border: `2px solid ${accent.metalHex}`,
+                borderRadius: 20,
+                padding: "24px 26px",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: FONT_SANS, fontSize: 28, fontWeight: 900, color: accent.primary }}>
+                <Ruler size={24} color={accent.primary} />
+                {sg.range}
+              </div>
+              <div style={{ marginTop: 10, fontFamily: FONT_SANS, fontSize: 30, fontWeight: 800, color: "#FFFFFF" }}>
+                {sg.pick}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <FusionCaption timing={timing} frame={frame} mode="studio_gold" accentColor={accent.primary} />
+      </AbsoluteFill>
+    );
+  }
 
   const urls = useMemo(() => cfg.colors.map((c: any) => staticFile(c.image)), [cfg]);
   const textures = useFourColorTextures(urls);

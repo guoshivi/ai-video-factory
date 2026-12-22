@@ -154,6 +154,117 @@ export const HookActRenderer: React.FC<{
   const accent = recipe.accent;
   const shockwave = SHOCKWAVE_MAP[accent.primary] ?? SHOCKWAVE_MAP["#FFE033"];
 
+  /* --- Variant 1D: Classic Warm Lookbook Editorial Banner (from product_ad_9x16) --- */
+  if (recipe.hookModule === "editorial_banner") {
+    const enter = spring({ frame: Math.max(0, frame - 3), fps, config: { damping: 14, stiffness: 180 } });
+    const subIn = spring({ frame: Math.max(0, frame - 16), fps, config: { damping: 15, stiffness: 185 } });
+    return (
+      <AbsoluteFill style={{ backgroundColor: accent.studioBg, overflow: "hidden" }}>
+        <Audio src={staticFile("audio_product/sfx_whoosh.wav")} volume={0.65} />
+        <OffthreadVideo
+          src={staticFile(cfg.videoFile)}
+          startFrom={Math.round(beat.videoStartSec * fps)}
+          playbackRate={1.04}
+          muted
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center 35%",
+            transform: `scale(${interpolate(frame, [0, timing.durationInFrames], [1.02, 1.09])})`,
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(16,12,10,0.68) 0%, rgba(16,12,10,0.12) 34%, rgba(16,12,10,0.08) 64%, rgba(16,12,10,0.78) 100%)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            top: 86,
+            left: 56,
+            right: 56,
+            display: "flex",
+            justifyContent: "space-between",
+            fontFamily: FONT_SANS,
+            fontSize: 22,
+            fontWeight: 700,
+            letterSpacing: 2.5,
+            color: "rgba(255,248,240,0.82)",
+          }}
+        >
+          <span>● WINTER LOOKBOOK · 实拍测评</span>
+          <span>01 / HOOK</span>
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            top: 196,
+            left: 56,
+            right: 56,
+            opacity: enter,
+            transform: `translateY(${interpolate(enter, [0, 1], [28, 0])}px)`,
+          }}
+        >
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              backgroundColor: "rgba(18,14,12,0.76)",
+              border: `1.5px solid ${accent.primary}`,
+              color: accent.primary,
+              padding: "10px 22px",
+              borderRadius: 99,
+              fontFamily: FONT_SANS,
+              fontSize: 24,
+              fontWeight: 800,
+              letterSpacing: 1.5,
+            }}
+          >
+            ✦ 2026 WINTER · 源头工厂实拍
+          </div>
+          <div
+            style={{
+              marginTop: 22,
+              fontFamily: FONT_SANS,
+              fontSize: 82,
+              fontWeight: 900,
+              lineHeight: 1.14,
+              color: "#FFFFFF",
+              textShadow: "0 8px 28px rgba(0,0,0,0.65)",
+            }}
+          >
+            {beat.bigWordTop}
+            <br />
+            <span style={{ color: accent.primary }}>{beat.bigWordMain}</span>
+          </div>
+          <div
+            style={{
+              marginTop: 22,
+              display: "inline-block",
+              backgroundColor: "rgba(255,255,255,0.92)",
+              color: accent.paperInk,
+              padding: "12px 24px",
+              borderRadius: 10,
+              fontFamily: FONT_SANS,
+              fontSize: 30,
+              fontWeight: 800,
+              opacity: subIn,
+              transform: `translateX(${interpolate(subIn, [0, 1], [-24, 0])}px)`,
+              boxShadow: "0 10px 24px rgba(0,0,0,0.35)",
+            }}
+          >
+            试试这条高腰垂感糯米阔腿裤
+          </div>
+        </div>
+        <FusionCaption timing={timing} frame={frame} mode="studio_gold" accentColor={accent.primary} />
+      </AbsoluteFill>
+    );
+  }
+
   /* --- Variant 1B: Split-Screen Pain vs Solution Compare --- */
   if (recipe.hookModule === "split_compare") {
     const enter = spring({ frame, fps, config: { damping: 14, stiffness: 200 } });
@@ -605,6 +716,115 @@ export const ProofActRenderer: React.FC<{
   const { fps } = useVideoConfig();
   const accent = recipe.accent;
 
+  /* --- Variant 2D: Classic Slow-Mo Video + 3 Sleek Frosted Glass Spec Rows (from product_ad_9x16) --- */
+  if (recipe.proofModule === "glass_spec_rows") {
+    const enter = spring({ frame, fps, config: { damping: 16, stiffness: 150 } });
+    const rows = [
+      { k: "500g 分量", v: "扎实加绒 · 寒冬不透风" },
+      { k: "黄金配比", v: "88.5% 聚酯 + 8.1% 粘胶" },
+      { k: "3.4% 氨纶", v: "软糯微弹 · 久坐不易鼓包" },
+    ];
+    return (
+      <AbsoluteFill style={{ backgroundColor: accent.studioBg, overflow: "hidden" }}>
+        <Audio src={staticFile("audio_product/sfx_shutter.wav")} volume={0.6} />
+        <OffthreadVideo
+          src={staticFile(cfg.videoFile)}
+          startFrom={Math.round(beat.videoStartSec * fps)}
+          playbackRate={beat.playbackRate}
+          muted
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center 38%",
+            transform: `scale(${interpolate(frame, [0, timing.durationInFrames], [1.02, 1.07])})`,
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(16,12,10,0.68) 0%, rgba(16,12,10,0.08) 32%, rgba(16,12,10,0.12) 56%, rgba(16,12,10,0.86) 100%)",
+          }}
+        />
+        <div style={{ position: "absolute", top: 150, left: 56, right: 56, opacity: enter }}>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              backgroundColor: accent.paperAccent,
+              color: "#FFFFFF",
+              padding: "10px 24px",
+              borderRadius: 99,
+              fontFamily: FONT_SANS,
+              fontSize: 25,
+              fontWeight: 800,
+              letterSpacing: 1,
+            }}
+          >
+            实拍翻里 · 拒绝虚标
+          </div>
+          <div
+            style={{
+              marginTop: 18,
+              fontFamily: FONT_SANS,
+              fontSize: 74,
+              fontWeight: 900,
+              color: "#FFFFFF",
+              textShadow: "0 8px 26px rgba(0,0,0,0.7)",
+            }}
+          >
+            {beat.label}
+          </div>
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: 56,
+            right: 56,
+            bottom: 300,
+            display: "flex",
+            flexDirection: "column",
+            gap: 14,
+          }}
+        >
+          {rows.map((r, ri) => {
+            const rp = spring({
+              frame: Math.max(0, frame - 8 - ri * 8),
+              fps,
+              config: { damping: 15, stiffness: 160 },
+            });
+            return (
+              <div
+                key={r.k}
+                style={{
+                  backgroundColor: "rgba(18,15,13,0.84)",
+                  border: `1.5px solid rgba(255,244,225,0.22)`,
+                  borderLeft: `6px solid ${accent.primary}`,
+                  borderRadius: 16,
+                  padding: "20px 28px",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  opacity: rp,
+                  transform: `translateY(${interpolate(rp, [0, 1], [24, 0])}px)`,
+                }}
+              >
+                <span style={{ fontFamily: FONT_SANS, fontSize: 32, fontWeight: 900, color: accent.primary }}>
+                  {r.k}
+                </span>
+                <span style={{ fontFamily: FONT_SANS, fontSize: 29, fontWeight: 700, color: "#FAF6F0" }}>
+                  {r.v}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        <FusionCaption timing={timing} frame={frame} mode="studio_gold" accentColor={accent.primary} />
+      </AbsoluteFill>
+    );
+  }
+
   /* --- Variant 2B: Circular Optical Magnifying Loupe + Technical Caliper --- */
   if (recipe.proofModule === "loupe_magnifier") {
     const enter = spring({ frame, fps, config: { damping: 14, stiffness: 150 } });
@@ -1051,6 +1271,192 @@ export const SpecActRenderer: React.FC<{
   const { fps } = useVideoConfig();
   const accent = recipe.accent;
   const enter = spring({ frame, fps, config: { damping: 16, stiffness: 120 } });
+
+  /* --- Variant 3D: Classic Polaroid Paper Editorial Fit Guide (from product_ad_9x16) --- */
+  if (recipe.specModule === "polaroid_paper") {
+    const cards = [
+      { tag: "高腰版型", desc: "松紧宽腰 · 舒适不勒肚" },
+      { tag: "直筒阔腿", desc: "遮胯遮肉 · 视觉显腿直" },
+      { tag: "树脂固色", desc: "垂顺耐穿 · 懒人好打理" },
+    ];
+    return (
+      <AbsoluteFill style={{ backgroundColor: accent.paperBg, overflow: "hidden" }}>
+        <Audio src={staticFile("audio_product/sfx_shutter.wav")} volume={0.62} />
+        <div
+          style={{
+            position: "absolute",
+            top: 96,
+            left: 56,
+            right: 56,
+            display: "flex",
+            justifyContent: "space-between",
+            borderBottom: `2px solid ${accent.paperInk}`,
+            paddingBottom: 14,
+            fontFamily: FONT_SANS,
+            fontSize: 24,
+            fontWeight: 800,
+            letterSpacing: 2,
+          }}
+        >
+          <span style={{ color: accent.paperInk }}>FIT REPORT · 版型实测</span>
+          <span style={{ color: accent.paperAccent }}>HIGH WAIST</span>
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            top: 186,
+            left: 56,
+            right: 56,
+            fontFamily: FONT_SANS,
+            fontSize: 78,
+            fontWeight: 900,
+            lineHeight: 1.15,
+            color: accent.paperInk,
+            opacity: enter,
+          }}
+        >
+          {beat.headlineLine1}
+          <br />
+          <span style={{ color: accent.paperAccent }}>{beat.headlineLine2}</span>
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            top: 425,
+            left: 56,
+            right: 56,
+            display: "flex",
+            gap: 28,
+            alignItems: "flex-start",
+          }}
+        >
+          <div style={{ width: 425, display: "flex", flexDirection: "column", gap: 22 }}>
+            <div
+              style={{
+                backgroundColor: "#FFFFFF",
+                padding: "16px 16px 26px 16px",
+                border: `2.5px solid ${accent.paperInk}`,
+                borderRadius: 14,
+                boxShadow: "8px 8px 0px rgba(26,24,22,0.12)",
+              }}
+            >
+              <div style={{ width: "100%", height: 550, overflow: "hidden", borderRadius: 8 }}>
+                <Img
+                  src={staticFile(beat.photoMain)}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: "center 65%",
+                    transform: `scale(${interpolate(frame, [0, timing.durationInFrames], [1.0, 1.07])})`,
+                  }}
+                />
+              </div>
+              <div style={{ marginTop: 14, fontFamily: FONT_SANS, fontSize: 22, fontWeight: 700, color: "#6E6860", letterSpacing: 1.5 }}>
+                FIG.01 · CHARCOAL FIT
+              </div>
+            </div>
+            <div
+              style={{
+                backgroundColor: "#FFFFFF",
+                padding: "12px 12px 18px 12px",
+                border: `2.5px solid ${accent.paperInk}`,
+                borderRadius: 14,
+                boxShadow: "6px 6px 0px rgba(26,24,22,0.1)",
+              }}
+            >
+              <div style={{ width: "100%", height: 175, overflow: "hidden", borderRadius: 8 }}>
+                <Img src={staticFile(beat.photoInset)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              </div>
+              <div style={{ marginTop: 10, fontFamily: FONT_SANS, fontSize: 22, fontWeight: 800, color: accent.paperInk }}>
+                宽边高弹松紧腰实拍
+              </div>
+            </div>
+          </div>
+          <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 24, marginTop: 14 }}>
+            {cards.map((c, ci) => {
+              const p = spring({
+                frame: Math.max(0, frame - 8 - ci * 9),
+                fps,
+                config: { damping: 15, stiffness: 150 },
+              });
+              return (
+                <div
+                  key={c.tag}
+                  style={{
+                    backgroundColor: "#FFFFFF",
+                    border: `2.5px solid ${accent.paperInk}`,
+                    borderRadius: 16,
+                    padding: "26px 26px",
+                    boxShadow: "6px 6px 0px rgba(26,24,22,0.1)",
+                    opacity: p,
+                    transform: `translateX(${interpolate(p, [0, 1], [34, 0])}px)`,
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "inline-block",
+                      backgroundColor: accent.paperInk,
+                      color: "#FFFFFF",
+                      padding: "6px 16px",
+                      borderRadius: 6,
+                      fontFamily: FONT_SANS,
+                      fontSize: 24,
+                      fontWeight: 800,
+                    }}
+                  >
+                    {c.tag}
+                  </div>
+                  <div
+                    style={{
+                      marginTop: 14,
+                      fontFamily: FONT_SANS,
+                      fontSize: 33,
+                      fontWeight: 900,
+                      color: accent.paperInk,
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    {c.desc}
+                  </div>
+                </div>
+              );
+            })}
+            <div
+              style={{
+                backgroundColor: accent.paperInk,
+                color: accent.paperBg,
+                borderRadius: 16,
+                padding: "22px 24px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <div style={{ fontFamily: FONT_SANS, fontSize: 22, fontWeight: 700, color: accent.primary }}>
+                  黄金垂感配比
+                </div>
+                <div style={{ marginTop: 6, fontFamily: FONT_SANS, fontSize: 24, fontWeight: 800 }}>
+                  88.5%聚酯 · 8.1%粘胶 · 3.4%氨纶
+                </div>
+              </div>
+              <div style={{ width: 52, height: 52 }}>
+                <Lottie animationData={SPARKLE_GOLD} loop />
+              </div>
+            </div>
+          </div>
+        </div>
+        <FusionCaption
+          timing={timing}
+          frame={frame}
+          mode="paper_ink"
+          accentColor={accent.primary}
+          paperInk={accent.paperInk}
+        />
+      </AbsoluteFill>
+    );
+  }
 
   /* --- Variant 3B: Architectural Blueprint + Animated SVG Donut Gauges --- */
   if (recipe.specModule === "blueprint_tech") {
@@ -1740,6 +2146,125 @@ export const CtaActRenderer: React.FC<{
   const { fps } = useVideoConfig();
   const accent = recipe.accent;
   const enter = spring({ frame, fps, config: { damping: 15, stiffness: 140 } });
+
+  /* --- Variant 5D: Classic Frosted Luxury Outro Card + Terracotta CTA (from product_ad_9x16) --- */
+  if (recipe.ctaModule === "glass_outro_card") {
+    return (
+      <AbsoluteFill style={{ backgroundColor: accent.studioBg, overflow: "hidden" }}>
+        <Audio src={staticFile("audio_product/sfx_whoosh.wav")} volume={0.62} />
+        <OffthreadVideo
+          src={staticFile(cfg.videoFile)}
+          startFrom={Math.round(beat.videoStartSec * fps)}
+          playbackRate={beat.playbackRate}
+          muted
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center 35%",
+            transform: `scale(${interpolate(frame, [0, timing.durationInFrames], [1.04, 1.12])})`,
+            filter: "brightness(0.55) contrast(1.06)",
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            background: "radial-gradient(circle at 50% 45%, rgba(18,14,12,0.28) 0%, rgba(12,10,9,0.78) 100%)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 56,
+            right: 56,
+            top: 520,
+            backgroundColor: "rgba(22,18,16,0.88)",
+            border: `2px solid rgba(232,195,158,0.45)`,
+            borderRadius: 34,
+            padding: "54px 44px",
+            textAlign: "center",
+            boxShadow: "0 28px 64px rgba(0,0,0,0.62)",
+            opacity: enter,
+            transform: `scale(${interpolate(enter, [0, 1], [0.92, 1])})`,
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 14 }}>
+            <div style={{ width: 64, height: 64 }}>
+              <Lottie animationData={CHECK_GREEN} loop={false} />
+            </div>
+            <span style={{ fontFamily: FONT_SANS, fontSize: 26, fontWeight: 800, letterSpacing: 4, color: accent.primary }}>
+              WINTER ESSENTIAL · 5.0 满分闭眼入
+            </span>
+          </div>
+          <div
+            style={{
+              marginTop: 26,
+              fontFamily: FONT_SERIF,
+              fontSize: 78,
+              fontWeight: 900,
+              lineHeight: 1.2,
+              color: "#FAF6F0",
+            }}
+          >
+            显瘦不冻腿
+            <br />
+            <span style={{ color: accent.primary }}>4 色双裤长闭眼冲</span>
+          </div>
+          <div
+            style={{
+              marginTop: 40,
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 14,
+              backgroundColor: accent.paperAccent,
+              color: "#FFFFFF",
+              padding: "26px 56px",
+              borderRadius: 99,
+              fontFamily: FONT_SANS,
+              fontSize: 40,
+              fontWeight: 900,
+              boxShadow: "0 14px 36px rgba(0,0,0,0.45)",
+              transform: `scale(${1 + Math.sin(frame * 0.22) * 0.025})`,
+            }}
+          >
+            <Sparkles size={32} color="#FFFFFF" />
+            {beat.ctaText}
+          </div>
+          <div
+            style={{
+              marginTop: 40,
+              paddingTop: 26,
+              borderTop: "1px solid rgba(255,255,255,0.16)",
+              display: "flex",
+              justifyContent: "space-between",
+              gap: 12,
+            }}
+          >
+            {beat.perks.map((pk: string) => (
+              <div
+                key={pk}
+                style={{
+                  flex: 1,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 8,
+                  fontFamily: FONT_SANS,
+                  fontSize: 24,
+                  fontWeight: 700,
+                  color: "rgba(255,248,240,0.88)",
+                }}
+              >
+                <Check size={20} color={accent.primary} strokeWidth={3} />
+                {pk}
+              </div>
+            ))}
+          </div>
+        </div>
+        <FusionCaption timing={timing} frame={frame} mode="studio_gold" accentColor={accent.primary} />
+      </AbsoluteFill>
+    );
+  }
 
   /* --- Variant 5B: Staggered Authentic Buyer Review Speech Bubbles + CTA --- */
   if (recipe.ctaModule === "floating_review_cards") {

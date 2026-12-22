@@ -1,24 +1,49 @@
 /**
- * Modular Act variants & visual theme tokens for v0.8 FusionMasterReel.
- * Every Act swaps REAL visual/motion architecture (not just colors), while
- * preserving full commercial conversion structure (Hook -> Proof -> Specs -> 3D Colors+Size -> Trust CTA).
+ * Modular Act variants & visual theme tokens for v0.8.1 FusionMasterReel.
+ * 4 structurally distinct modules per Act (20 modules total) x 2 narrative arcs
+ * x 5 cohesive accents x 3 transition packs = 2,048+ compatible S-Grade combinations.
  */
 
-export type HookModule = "kinetic_slam" | "split_compare" | "magazine_flash";
-export type ProofModule = "chalk_circle" | "loupe_magnifier" | "radar_scan";
-export type SpecModule = "warm_lab_bars" | "blueprint_tech" | "editorial_bento";
-export type Color3DModule = "carousel_3d" | "fan_wall_3d" | "runway_strips_3d";
-export type CtaModule = "glass_arrow_cta" | "floating_review_cards" | "countdown_poster_cta";
+export type HookModule =
+  | "kinetic_slam"
+  | "split_compare"
+  | "magazine_flash"
+  | "editorial_banner";
+
+export type ProofModule =
+  | "chalk_circle"
+  | "loupe_magnifier"
+  | "radar_scan"
+  | "glass_spec_rows";
+
+export type SpecModule =
+  | "warm_lab_bars"
+  | "blueprint_tech"
+  | "editorial_bento"
+  | "polaroid_paper";
+
+export type Color3DModule =
+  | "carousel_3d"
+  | "fan_wall_3d"
+  | "runway_strips_3d"
+  | "lookbook_2x2";
+
+export type CtaModule =
+  | "glass_arrow_cta"
+  | "floating_review_cards"
+  | "countdown_poster_cta"
+  | "glass_outro_card";
+
 export type NarrativeArc = "classic" | "spec_first";
 
 export interface FusionAccent {
   name: string;
-  primary: string;      // bright highlight on dark (e.g. #FFE033, #38BDF8, #FF5A36, #E5C088)
+  primary: string;      // bright highlight on dark
   paperBg: string;      // bright editorial contrast background
   paperAccent: string;  // secondary accent on light paper
   paperInk: string;     // dark ink on light paper
   metalHex: string;     // 3D frame metallic tint
-  studioBg: string;     // 3D studio dark cyclorama
+  studioBg: string;     // 3D studio / dark scene backdrop
 }
 
 export interface FusionDirectorRecipe {
@@ -45,6 +70,15 @@ export const FUSION_ACCENTS: Record<string, FusionAccent> = {
     paperInk: "#1C1917",
     metalHex: "#D2B07E",
     studioBg: "#0E0C0A",
+  },
+  warm_terracotta: {
+    name: "暖棕杂志",
+    primary: "#E8C39E",
+    paperBg: "#F4EFE6",
+    paperAccent: "#C85A32",
+    paperInk: "#1A1816",
+    metalHex: "#D4A882",
+    studioBg: "#120E0C",
   },
   nordic_cobalt: {
     name: "硬核蓝图",
