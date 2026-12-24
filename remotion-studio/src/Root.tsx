@@ -10,6 +10,7 @@ import { FastCutAd } from "./archetypes/FastCutAd";
 import { NativeUGCReel } from "./archetypes/NativeUGCReel";
 import { Showcase3DReel } from "./archetypes/Showcase3DReel";
 import { FusionMasterReel } from "./archetypes/FusionMasterReel";
+import { AgentFlowReel } from "./agent-ui/AgentFlowReel";
 import showcaseData from "./generated_timeline.json";
 import reelData from "./reel_timeline.json";
 import cinemaData from "./cinema_timeline.json";
@@ -29,6 +30,14 @@ const fusionTimeline = fusionTimelineRaw as any;
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="AgentFlowReel"
+        component={AgentFlowReel}
+        durationInFrames={360}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="FusionMasterReel"
         component={FusionMasterReel}

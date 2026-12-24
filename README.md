@@ -49,11 +49,12 @@ cd remotion-studio && npm run studio
 
 ---
 
-## 仓库内置的 8 代演进版本（全部保留，按需直出）
+## 仓库内置的 9 代演进版本（全部保留，按需直出）
 
 | 版本 | Composition / 脚本 | 视觉与技术特点 |
 | --- | --- | --- |
-| **v0.8.1 积木式全能融合随机引擎（最新 · 2,048+ 结构组合全 S 级）** | `./render_fusion.sh --random` / `--matrix` (`scripts/fusion_director.py`) | **彻底告别“只换颜色”**：每一幕内置 **4 套完全不同结构与动效引擎的积木（共 20 个模块）**——开场（极速描边 / 闪电分屏 / 拍立得快闪 / 克制暖棕画册）、验货（手绘粉笔圈 / 2.0×光学放大镜 / 激光扫绒 / 毛玻璃参数条）、参数（暖白进度条 / 蓝图动态圆环仪表盘 / 高定 500g Bento / 经典拍立得版型报告）、四色+尺码（3D 旋转画廊 / 3D 扇形展墙+身高标尺 / 错层 3D 立柱 / 2×2 高清四色画册）、收尾（玻璃+手绘箭头 / 买家好评气泡流 / 上下分屏海报 / 居中毛玻璃砖红转化卡）× **2 套叙事顺序** × **5 套兼容美学配色** × 智能去重随机导演 |
+| **v0.9 Agent UI 动效组件库（最新）** | `npm run render:agentflow` (`AgentFlowReel` + `src/agent-ui/AgentUiKit.tsx`) | **吸收 [`flohoeller/affectui`](https://github.com/flohoeller/affectui)（MIT）设计模式，用 Remotion 4 `useCurrentFrame()` 逐帧原生重构（React 18 零冲突）**：滚轮里程表数字 `OdometerTicker`（价格/克重/评分通用）、AI 工具调用状态卡 `AgentToolCallCard`（运行中→完成计时器+可展开 JSON）、多步执行瀑布流 `TraceWaterfall`、微光网格背景 `SpotlightGridBg` 与 `ShimmerBar`；支持 `midnight_dev` / `clean_light` 双主题与 `inputProps` 自定义，专攻 **AI / 自动化 / 电商工具科普赛道** |
+| **v0.8.1 积木式全能融合随机引擎（2,048+ 结构组合全 S 级）** | `./render_fusion.sh --random` / `--matrix` (`scripts/fusion_director.py`) | **彻底告别“只换颜色”**：每一幕内置 **4 套完全不同结构与动效引擎的积木（共 20 个模块）**——开场（极速描边 / 闪电分屏 / 拍立得快闪 / 克制暖棕画册）、验货（手绘粉笔圈 / 2.0×光学放大镜 / 激光扫绒 / 毛玻璃参数条）、参数（暖白进度条 / 蓝图动态圆环仪表盘 / 高定 500g Bento / 经典拍立得版型报告）、四色+尺码（3D 旋转画廊 / 3D 扇形展墙+身高标尺 / 错层 3D 立柱 / 2×2 高清四色画册）、收尾（玻璃+手绘箭头 / 买家好评气泡流 / 上下分屏海报 / 居中毛玻璃砖红转化卡）× **2 套叙事顺序** × **5 套兼容美学配色** × 智能去重随机导演 |
 | **v0.7 全能融合旗舰版 + 自动打分系统** | `./render_fusion.sh` (`FusionMasterReel` + `scripts/score_video.py`) | 博采众长 5 幕融合架构 + **6 维度 100 分制自动打分引擎**（Hook / 明暗反差 / 转化参数 / 动效工艺 / 音画字幕 / 安全区） |
 | **v0.6 多片种动效引擎** | `./render_archetypes.sh` (`FastCutAd` / `NativeUGCReel` / `Showcase3DReel`) | 3 套独立骨架单品流（22s 零卡片快切投流 / 40s 小红书手绘种草 / 31s 真 3D 空间展馆）+ `gifenc` 动图预览 + 内嵌官方 `remotion-dev/skills` 规范 |
 | **v0.5 多风格真随机引擎** | `./render_product.sh --randomize` (`scripts/randomize_style.py`, `batch_render_8.py`) | 4 套主题（暖白杂志 / 电光黄潮牌 / 极简画廊 / 暗夜胶片）× 每场 3 套构图 × 4 种字幕风格 × 4 套转场（3D `flip` / `clockWipe` / `wipe` / `slide`）× 3 种封面构图 × 单次打包批量 8 连发 |
