@@ -21,7 +21,7 @@
 ## 环境要求
 
 - **Node.js** 18+（推荐 20/22）
-- **Python 3.9+**，安装：`pip install edge-tts numpy pillow`（`edge-tts >= 7.4.2`）
+- **Python 3.9+**，一键安装：`pip install -r requirements.txt`（含 `edge-tts >= 7.4.2`、`scenedetect`、`opencv-python`、`librosa`、`auto-editor`）
 - **FFmpeg**（`brew install ffmpeg`）
 - **Google Chrome**（或由 Remotion 自动下载无头浏览器）
 
@@ -46,6 +46,19 @@ cd remotion-studio && npm run studio
 - `06_exports/editorial_cinema_9x16.mp4` — 1080×1920 30fps 成片
 - `06_exports/cover_3x4.png` — 1242×1660 3:4 高点击封面
 - `01_script/editorial_cinema.srt` — 标准字幕轴
+
+---
+
+## v1.0 新增：智能选镜 / 音乐踩点 / 去静音预处理管线
+
+在 `remotion-studio/scripts/` 下已内置 3 个实用预处理脚本 + 1 套动画设计规范库，让实拍素材入库到成片渲染更省人工：
+
+| 工具 / 资产 | 依赖 / 来源 | 用法与作用 |
+| --- | --- | --- |
+| **`smart_shot_picker.py`** | [`Breakthrough/PySceneDetect`](https://github.com/Breakthrough/PySceneDetect) + OpenCV | `python3 scripts/smart_shot_picker.py --input <素材目录> --top 8 --out-dir <输出>`：自动拆镜头、避开转场糊帧，按清晰度/曝光/动态打分挑出最佳镜头 + 生成编号拼图 |
+| **`beat_detect.py`** | [`librosa/librosa`](https://github.com/librosa/librosa) | `python3 scripts/beat_detect.py --audio <bgm.mp3> --fps 30 --out beats.json`：提取真实 BPM、鼓点帧号与强重拍位置，方便 Remotion 精准踩点 |
+| **`trim_silence.py`** | [`WyattBlue/auto-editor`](https://github.com/WyattBlue/auto-editor) | `python3 scripts/trim_silence.py --input raw.mp4 --output clean.mp4`：真人口播视频自动剪掉静音和冗长气口，再无缝接 Whisper + 动效层 |
+| **`references/motion-design/`** | [`LottieFiles/motion-design-skill`](https://github.com/LottieFiles/motion-design-skill)（MIT） | 19 份动画节奏、曲线缓动、编排与迪士尼原则指南，供 AI Agent 开发新模板时直接遵循 |
 
 ---
 

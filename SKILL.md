@@ -23,12 +23,28 @@ Run all commands from the repository root (`<repo-root>`).
 | `CombineReel` | Dual-engine E-commerce × AI dark motion-graphics reel | `06_exports/ecom_ai_reel_9x16.mp4` | `remotion-studio/scripts/build_reel_audio.py` |
 | `ShowcaseVideo` | 6-scene tech architecture showcase | `06_exports/showcase_9x16.mp4` | `remotion-studio/scripts/build_audio.py` |
 
-## Absorbed Official Remotion References
+## Absorbed Official Remotion & Motion Design References
 
-Official rules from `remotion-dev/skills` are vendored under `references/remotion-official/` (`3d.md`, `lottie.md`, `light-leaks.md`, `text-highlights.md`, `transitions.md`):
-- Inside `<ThreeCanvas>`, **never** use `useFrame()` — drive all 3D motion strictly from `useCurrentFrame()` and wrap `THREE.TextureLoader` with `delayRender()`/`continueRender()`.
-- Pass `--gl=angle` when rendering 3D compositions on macOS headless Chrome.
-- Use `node remotion-studio/scripts/make_gif_preview.mjs <in.mp4> <out.gif>` (`gifenc`) to auto-export lightweight animated GIF previews.
+- **Official Remotion rules (`remotion-dev/skills`)** under `references/remotion-official/` (`3d.md`, `lottie.md`, `light-leaks.md`, `text-highlights.md`, `transitions.md`):
+  - Inside `<ThreeCanvas>`, **never** use `useFrame()` — drive all 3D motion strictly from `useCurrentFrame()` and wrap `THREE.TextureLoader` with `delayRender()`/`continueRender()`.
+  - Pass `--gl=angle` when rendering 3D compositions on macOS headless Chrome.
+- **Universal Motion Design principles (`LottieFiles/motion-design-skill`, MIT)** under `references/motion-design/` (`director/`, `patterns/`, `reference/`):
+  - Consult `timing-easing-tables.md`, `choreography.md`, and `disney-principles.md` when designing new Remotion templates or Act transitions.
+
+## v1.0 Preprocessing & QA Toolkit
+
+Run from `remotion-studio/` (Python deps listed in root `requirements.txt`):
+- **Smart shot picker (`PySceneDetect` + OpenCV)**:
+  `python3 scripts/smart_shot_picker.py --input <video_or_dir> --top 8 --out-dir <out_dir>`
+  Splits clean shot boundaries, penalizes blur/bad exposure, and outputs `top_shots.json` + `top_shots_grid.jpg`.
+- **BGM beat detector (`Librosa`)**:
+  `python3 scripts/beat_detect.py --audio <bgm.mp3> --fps 30 --out <beats.json>`
+  Extracts BPM, beat timestamps, frame numbers, and strong accent drops for beat-synced cutting.
+- **Talking-head silence trimmer (`auto-editor`)**:
+  `python3 scripts/trim_silence.py --input <raw.mp4> --output <trimmed.mp4>`
+  Removes dead air safely before passing real talking-head clips into Whisper + Remotion overlays.
+- **GIF preview exporter (`gifenc`)**:
+  `node scripts/make_gif_preview.mjs <in.mp4> <out.gif>`
 
 ## 5-Step Production Gate (Do Not Skip QA)
 
