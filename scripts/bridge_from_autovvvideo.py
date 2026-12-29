@@ -719,7 +719,7 @@ def main() -> int:
                 target_mp4 = remotion_mp4 if (remotion_mp4 and remotion_mp4.is_file()) else final_mp4
                 if not target_mp4 or not target_mp4.is_file():
                     raise FileNotFoundError("No video file available to score")
-                profile = "v06_fast_cut" if chosen_style == "fast_cut" else "v05_product_card"
+                profile = "real_auto"
                 score_json = out_dir / "score.json"
                 _run(
                     [

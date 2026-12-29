@@ -103,6 +103,8 @@ def analyze_visual_dynamics(mp4: Path, duration: float) -> Dict[str, Any]:
         "scene_cuts_detected": cuts,
         "frozen_frame_ratio": round(frozen, 3),
         "caption_band_contrast": round(cap_contrast, 2),
+        "sharpness_score": round(float(np.mean(np.abs(np.diff(luma, axis=2)))), 2),
+        "color_saturation": round(float(np.mean(frames.max(axis=3) - frames.min(axis=3))), 2),
     }
 
 
@@ -222,7 +224,90 @@ ENGINE_PROFILES: Dict[str, Dict[str, Any]] = {
         "archetype_fusion_count": 4,  # FastCut + NativeUGC SVG + Editorial Specs + 3D Gallery!
         "ideal_duration_range": (28, 45),
     },
+    "real_auto": {
+        "label": "实测综合评分 (纯画面+音频客观分析)",
+        "real_only": True,
+    },
 }
+
+
+def _score_real_only(mp4: Path, meta: Dict[str, Any], vis: Dict[str, Any], aud: Dict[str, Any]) -> Dict[str, Any]:
+    """Pure objective signal scoring (no static engine-profile bonus) for A/B horse-racing."""
+    dur = max(0.5, meta["duration"])
+    d1 = round(min(20.0, (vis["hook_motion_0_3s"] / 15.0) * 14.0 + (vis["overall_motion"] / 12.0) * 6.0), 1)
+    cut_density = vis["scene_cuts_detected"] / max(1.0, dur / 10.0)
+    luma_pts = min(8.0, (vis["luminance_range"] / 90.0) * 8.0)
+    sat_pts = min(5.0, (vis.get("color_saturation", 0.0) / 70.0) * 5.0)
+    pace_pts = min(7.0, (cut_density / 2.0) * 7.0)
+    d2 = round(min(20.0, luma_pts + sat_pts + pace_pts), 1)
+    if 15 <= dur <= 55:
+        dur_pts = 14.0
+    elif 8 <= dur < 15 or 55 < dur <= 75:
+        dur_pts = 10.0
+    else:
+        dur_pts = 6.0
+    dyn_pts = min(6.0, (1.0 - min(1.0, vis["frozen_frame_ratio"])) * 6.0)
+    d3 = round(min(20.0, dur_pts + dyn_pts), 1)
+    sharp = vis.get("sharpness_score", 0.0)
+    d4 = round(min(15.0, (sharp / 14.0) * 15.0), 1)
+    if not meta.get("has_audio"):
+        d5 = 2.0
+    else:
+        rms = aud["rms_db"]
+        if -20.0 <= rms <= -11.0:
+            loud_pts = 9.0
+        elif -28.0 <= rms < -20.0 or -11.0 < rms <= -6.0:
+            loud_pts = 6.0
+        else:
+            loud_pts = 3.0
+        flow_pts = max(0.0, (1.0 - min(1.0, aud["silence_ratio"] * 1.5)) * 6.0)
+        d5 = round(min(15.0, loud_pts + flow_pts), 1)
+    spec_pts = 5.0 if ((meta["width"], meta["height"]) in ((1080, 1920), (1920, 1080)) and meta["fps"] >= 29.5) else 2.5
+    cap_pts = min(5.0, (vis["caption_band_contrast"] / 45.0) * 5.0)
+    d6 = round(min(10.0, spec_pts + cap_pts), 1)
+    total = round(d1 + d2 + d3 + d4 + d5 + d6, 1)
+    strengths = []
+    weaknesses = []
+    if d1 >= 14:
+        strengths.append(f"前3秒动态抓人（Hook 运动={vis['hook_motion_0_3s']:.1f}）")
+    else:
+        weaknesses.append(f"前3秒动态偏弱（Hook 运动={vis['hook_motion_0_3s']:.1f}）")
+    if d4 >= 10:
+        strengths.append(f"画面清晰度高（锐度指标={sharp:.1f}）")
+    else:
+        weaknesses.append(f"画面偏柔或细节不足（锐度指标={sharp:.1f}）")
+    if d2 >= 13:
+        strengths.append(f"明暗与节奏感良好（亮度跨度={vis['luminance_range']:.0f}，切镜={vis['scene_cuts_detected']}）")
+    else:
+        weaknesses.append(f"视觉反差或切镜密度偏低（跨度={vis['luminance_range']:.0f}，切镜={vis['scene_cuts_detected']}）")
+    if not meta.get("has_audio"):
+        weaknesses.append("无音轨（建议开启配音或 BGM 混音）")
+    elif d5 >= 11:
+        strengths.append(f"音轨响度与紧凑度佳（RMS={aud['rms_db']}dB，静音占比={aud['silence_ratio']*100:.0f}%）")
+    else:
+        weaknesses.append(f"音轨偏轻或静音偏多（RMS={aud['rms_db']}dB，静音占比={aud['silence_ratio']*100:.0f}%）")
+    if d6 >= 8:
+        strengths.append("符合高清规格且字幕区对比度清晰")
+    return {
+        "profile": "real_auto",
+        "label": "实测综合评分 (纯客观信号)",
+        "file": str(mp4.relative_to(REPO)) if mp4.is_relative_to(REPO) else str(mp4),
+        "duration_sec": round(meta["duration"], 2),
+        "size_mb": meta["size_mb"],
+        "total_score": total,
+        "grade": "S" if total >= 88 else ("A" if total >= 76 else ("B+" if total >= 64 else "B")),
+        "dimensions": {
+            "hook_20": d1,
+            "contrast_rhythm_20": d2,
+            "pacing_fit_20": d3,
+            "clarity_15": d4,
+            "audio_flow_15": d5,
+            "tech_safezone_10": d6,
+        },
+        "metrics": {**vis, **aud},
+        "strengths": strengths,
+        "weaknesses": weaknesses,
+    }
 
 
 def score_video(mp4: Path, profile_key: str) -> Dict[str, Any]:
@@ -234,6 +319,8 @@ def score_video(mp4: Path, profile_key: str) -> Dict[str, Any]:
         if meta.get("has_audio")
         else {"rms_db": -99.0, "peak_db": -99.0, "silence_ratio": 1.0}
     )
+    if prof.get("real_only"):
+        return _score_real_only(mp4, meta, vis, aud)
 
     # 1. Hook Stopping Power (20 pts)
     hook_motion_pts = min(9.0, (vis["hook_motion_0_3s"] / 14.0) * 9.0)
@@ -357,8 +444,8 @@ def main():
         d = r["dimensions"]
         print(
             f"{r['label']:<38} {r['duration_sec']:>5.1f}s "
-            f"{d['hook_20']:>5.1f} {d['contrast_rhythm_20']:>5.1f} {d['conversion_specs_20']:>5.1f} "
-            f"{d['motion_craft_15']:>5.1f} {d['audio_captions_15']:>5.1f} {d['tech_safezone_10']:>5.1f} | "
+            f"{d['hook_20']:>5.1f} {d['contrast_rhythm_20']:>5.1f} {d.get('conversion_specs_20', d.get('pacing_fit_20', 0)):>5.1f} "
+            f"{d.get('motion_craft_15', d.get('clarity_15', 0)):>5.1f} {d.get('audio_captions_15', d.get('audio_flow_15', 0)):>5.1f} {d['tech_safezone_10']:>5.1f} | "
             f"{r['total_score']:>6.1f}   {r['grade']:<2}"
         )
     print("=" * 96)
