@@ -19,6 +19,13 @@ import { flip } from "@remotion/transitions/flip";
 import { clockWipe } from "@remotion/transitions/clock-wipe";
 import { noise2D } from "@remotion/noise";
 import { FUSION_ACCENTS, FusionAccent } from "./archetypes/fusionTypes";
+import {
+  EASING_PRESETS,
+  KineticChars,
+  LiquidGlassCard,
+  RollingNumber,
+  splitMetricSegments,
+} from "./motion/premiumMotion";
 
 export type SentenceStyle =
   | "editorial"
@@ -340,13 +347,12 @@ const BeatScene: React.FC<{
       ? interpolate(frame, [0, 6], [0.55, 0], { extrapolateRight: "clamp" })
       : 0;
 
-  const enter = spring({
-    frame,
-    fps,
-    config: spec.transitions === "fast_slide" ? { damping: 13, stiffness: 230 } : { damping: 18, stiffness: 140 },
-  });
+  const enterT = Math.max(0, Math.min(1, frame / 18));
+  const enter = spec.transitions === "fast_slide" ? EASING_PRESETS.snappyPop(enterT) : EASING_PRESETS.appleOut(enterT);
   const capY = interpolate(enter, [0, 1], [36, 0]);
-  const capOpacity = interpolate(frame, [0, 6], [0, 1], { extrapolateRight: "clamp" });
+  const capOpacity = interpolate(frame, [0, 7], [0, 1], { extrapolateRight: "clamp" });
+  const useLiquidGlass = spec.captionMode === "glass" || styleKey === "luxury_gold" || styleKey === "prism_wipe";
+  const enableRollingMetrics = styleKey === "bento_spec" || styleKey === "price_tag" || styleKey === "flash_impact" || styleKey === "blueprint_grid";
 
   const hasKaraoke = Array.isArray(beat.karaoke) && beat.karaoke.length > 0;
   const tokens = splitCaptionTokens(beat.text, beat.highlights);
@@ -635,14 +641,14 @@ const BeatScene: React.FC<{
         </div>
       </div>
 
-      {/* Style signature badge on first beat */}
+      {/* Style signature badge on first beat (KineticChars reveal) */}
       {index === 0 && spec.badgeLabel && (
         <div
           style={{
             position: "absolute",
             top: isFramed ? 186 : 154,
             left: isFramed ? 72 : 48,
-            transform: `scale(${interpolate(enter, [0, 1], [0.82, 1])}) ${spec.frameMode === "sticker" ? "rotate(-4deg)" : ""}`,
+            transform: `scale(${interpolate(enter, [0, 1], [0.84, 1])}) ${spec.frameMode === "sticker" ? "rotate(-4deg)" : ""}`,
             padding: "9px 22px",
             borderRadius: spec.frameMode === "luxury" ? 4 : 12,
             background: accent.primary,
@@ -653,7 +659,7 @@ const BeatScene: React.FC<{
             boxShadow: "0 12px 30px rgba(0,0,0,0.34)",
           }}
         >
-          {spec.badgeLabel}
+          <KineticChars text={spec.badgeLabel} startFrame={2} stagger={1.1} durationFrames={12} />
         </div>
       )}
 
@@ -671,17 +677,8 @@ const BeatScene: React.FC<{
           opacity: capOpacity,
         }}
       >
-        <div
-          style={{
-            maxWidth: "100%",
-            textAlign: "center",
-            lineHeight: 1.38,
-            fontSize: spec.captionSize,
-            fontWeight: 800,
-            ...captionBoxStyle,
-          }}
-        >
-          {hasKaraoke
+        {(() => {
+          const captionContent = hasKaraoke
             ? beat.karaoke!.map((w, wi) => {
                 const active = frame >= w.startFrame && frame <= w.endFrame;
                 const passed = frame > w.endFrame;
@@ -704,7 +701,15 @@ const BeatScene: React.FC<{
                             : "0 2px 12px rgba(0,0,0,0.58)",
                     }}
                   >
-                    {w.word}
+                    {enableRollingMetrics
+                      ? splitMetricSegments(w.word).map((seg, si) =>
+                          seg.isMetric ? (
+                            <RollingNumber key={si} text={seg.value} startFrame={Math.max(1, w.startFrame - 2)} durationFrames={18} accentColor={accent.primary} />
+                          ) : (
+                            <React.Fragment key={si}>{seg.value}</React.Fragment>
+                          )
+                        )
+                      : w.word}
                   </span>
                 );
               })
@@ -729,10 +734,52 @@ const BeatScene: React.FC<{
                           : "0 2px 12px rgba(0,0,0,0.55)",
                   }}
                 >
-                  {t.token}
+                  {enableRollingMetrics
+                    ? splitMetricSegments(t.token).map((seg, si) =>
+                        seg.isMetric ? (
+                          <RollingNumber key={si} text={seg.value} startFrame={2} durationFrames={20} accentColor={accent.primary} />
+                        ) : (
+                          <React.Fragment key={si}>{seg.value}</React.Fragment>
+                        )
+                      )
+                    : t.token}
                 </span>
-              ))}
-        </div>
+              ));
+
+          if (useLiquidGlass) {
+            return (
+              <LiquidGlassCard
+                accentColor={accent.primary}
+                radius={styleKey === "luxury_gold" ? 12 : 24}
+                padding="20px 32px"
+                dark={true}
+                style={{
+                  maxWidth: "100%",
+                  textAlign: "center",
+                  lineHeight: 1.38,
+                  fontSize: spec.captionSize,
+                  fontWeight: 800,
+                }}
+              >
+                {captionContent}
+              </LiquidGlassCard>
+            );
+          }
+          return (
+            <div
+              style={{
+                maxWidth: "100%",
+                textAlign: "center",
+                lineHeight: 1.38,
+                fontSize: spec.captionSize,
+                fontWeight: 800,
+                ...captionBoxStyle,
+              }}
+            >
+              {captionContent}
+            </div>
+          );
+        })()}
       </div>
     </AbsoluteFill>
   );
@@ -832,8 +879,12 @@ export const SentenceCover3x4: React.FC<SentenceCoverProps> = (rawProps) => {
         )}
         <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.35) 100%)" }} />
         {props.eyebrow ? (
-          <div style={{ position: "absolute", top: 34, left: 34, padding: "12px 24px", borderRadius: 999, background: "rgba(12,12,16,0.72)", color: accent.primary, fontSize: 30, fontWeight: 800, letterSpacing: "0.06em" }}>
-            {props.eyebrow}
+          <div style={{ position: "absolute", top: 34, left: 34 }}>
+            <LiquidGlassCard accentColor={accent.primary} radius={999} padding="12px 26px" dark={true}>
+              <span style={{ color: accent.primary, fontSize: 30, fontWeight: 800, letterSpacing: "0.06em" }}>
+                {props.eyebrow}
+              </span>
+            </LiquidGlassCard>
           </div>
         ) : null}
         {props.badge ? (
