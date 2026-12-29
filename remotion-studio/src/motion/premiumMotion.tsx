@@ -92,10 +92,11 @@ export const RollingNumber: React.FC<{
         const idx = digitIdx++;
         const localT = Math.max(0, Math.min(1, (raw - idx * 0.06) / 0.78));
         const eased = EASING_PRESETS.appleOut(localT);
-        // Roll from 0 + small spin offset up to target digit
-        const spins = 10 + target;
-        const pos = interpolate(eased, [0, 1], [0, spins]);
-        const offsetPct = (pos % 10) * 10;
+        // Before rolling starts, display the true target digit instead of flashing "0"
+        const offsetPct =
+          frame < startFrame
+            ? target * 10
+            : (interpolate(eased, [0, 1], [0, 10 + target]) % 10) * 10;
 
         return (
           <span
