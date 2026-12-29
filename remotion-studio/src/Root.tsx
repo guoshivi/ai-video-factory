@@ -85,6 +85,15 @@ export const RemotionRoot: React.FC = () => {
         fps={fusionTimeline.fps}
         width={fusionTimeline.width}
         height={fusionTimeline.height}
+        calculateMetadata={({ props }) => {
+          const tl = (props as any)?.timeline ?? fusionTimeline;
+          return {
+            durationInFrames: Math.max(1, Number(tl.totalFrames || fusionTimeline.totalFrames)),
+            fps: Number(tl.fps || fusionTimeline.fps),
+            width: Number(tl.width || fusionTimeline.width),
+            height: Number(tl.height || fusionTimeline.height),
+          };
+        }}
       />
       <Composition
         id="FastCutAd"

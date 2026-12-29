@@ -62,7 +62,13 @@ function pickTransition(pack: FusionDirectorRecipe["transitionPack"], idx: numbe
 }
 
 export const FusionMasterReel: React.FC = () => {
-  const inputProps = (getInputProps() as { recipe?: Partial<FusionDirectorRecipe> }) || {};
+  const inputProps = (getInputProps() as {
+    recipe?: Partial<FusionDirectorRecipe>;
+    config?: any;
+    timeline?: typeof timeline;
+  }) || {};
+  const activeCfg = inputProps.config ?? cfg;
+  const activeTimeline = inputProps.timeline ?? timeline;
   const accentFromKey = inputProps.recipe?.accentKey
     ? FUSION_ACCENTS[inputProps.recipe.accentKey]
     : undefined;
@@ -75,34 +81,34 @@ export const FusionMasterReel: React.FC = () => {
     accent: mergedAccent,
   };
 
-  const tf = timeline.transitionFrames;
+  const tf = activeTimeline.transitionFrames;
   // Support 2 narrative orders while keeping each beat's exact matching audio 100% in sync!
   const orderIndices = recipe.arc === "spec_first" ? [0, 2, 1, 3, 4] : [0, 1, 2, 3, 4];
 
   // Recompute exact effectiveStartFrame per slot so voiceover syncs perfectly even in `spec_first` arc!
   let cursor = 0;
   const scheduled = orderIndices.map((origIdx, slotIdx) => {
-    const beat = cfg.beats[origIdx];
-    const timing = timeline.beats[origIdx];
+    const beat = activeCfg.beats[origIdx];
+    const timing = activeTimeline.beats[origIdx];
     const startFrame = cursor;
     cursor += timing.durationInFrames - (slotIdx < orderIndices.length - 1 ? tf : 0);
     return { origIdx, slotIdx, beat, timing, startFrame };
   });
 
   const renderAct = (origIdx: number, beat: any, timing: BeatTiming) => {
-    if (origIdx === 0) return <HookActRenderer cfg={cfg} beat={beat} timing={timing} recipe={recipe} />;
-    if (origIdx === 1) return <ProofActRenderer cfg={cfg} beat={beat} timing={timing} recipe={recipe} />;
-    if (origIdx === 2) return <SpecActRenderer cfg={cfg} beat={beat} timing={timing} recipe={recipe} />;
-    if (origIdx === 3) return <Color3DActRenderer cfg={cfg} beat={beat} timing={timing} recipe={recipe} />;
-    return <CtaActRenderer cfg={cfg} beat={beat} timing={timing} recipe={recipe} />;
+    if (origIdx === 0) return <HookActRenderer cfg={activeCfg} beat={beat} timing={timing} recipe={recipe} />;
+    if (origIdx === 1) return <ProofActRenderer cfg={activeCfg} beat={beat} timing={timing} recipe={recipe} />;
+    if (origIdx === 2) return <SpecActRenderer cfg={activeCfg} beat={beat} timing={timing} recipe={recipe} />;
+    if (origIdx === 3) return <Color3DActRenderer cfg={activeCfg} beat={beat} timing={timing} recipe={recipe} />;
+    return <CtaActRenderer cfg={activeCfg} beat={beat} timing={timing} recipe={recipe} />;
   };
 
   return (
     <AbsoluteFill style={{ backgroundColor: recipe.accent.studioBg }}>
-      <Audio src={staticFile(timeline.bgmFile)} volume={0.82} />
+      {activeTimeline.bgmFile ? <Audio src={staticFile(activeTimeline.bgmFile)} volume={0.82} /> : null}
       {scheduled.map((s) => (
         <Sequence key={`${s.beat.id}-${s.slotIdx}`} from={s.startFrame} durationInFrames={s.timing.durationInFrames}>
-          <Audio src={staticFile(s.timing.audioFile)} volume={1.0} />
+          {s.timing.audioFile ? <Audio src={staticFile(s.timing.audioFile)} volume={1.0} /> : null}
         </Sequence>
       ))}
 

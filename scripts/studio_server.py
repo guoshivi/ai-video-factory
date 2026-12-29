@@ -171,6 +171,8 @@ class StudioState:
             "remotion": bool(payload.get("remotion", True)),
             "cover_3x4": bool(payload.get("cover_3x4", True)),
             "score": bool(payload.get("score", True)),
+            "trim_silence": bool(payload.get("trim_silence", False)),
+            "smart_shots": bool(payload.get("smart_shots", False)),
         }
         if not any(flags.values()):
             raise ValueError("请至少勾选一项功能")
@@ -297,6 +299,10 @@ class StudioState:
             cmd.append("--cover-3x4")
         if job["flags"].get("score"):
             cmd.append("--score")
+        if job["flags"].get("trim_silence"):
+            cmd.append("--trim-silence")
+        if job["flags"].get("smart_shots"):
+            cmd.append("--smart-shots")
 
         env = dict(os.environ)
         env["PYTHONIOENCODING"] = "utf-8"
@@ -454,6 +460,8 @@ summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#344054}
         <label class="opt"><input type="checkbox" id="chkRemotion" checked><div><b>Remotion 高级渲染版</b><small>按所选风格与配色生成 1080×1920 转场成片</small></div></label>
         <label class="opt"><input type="checkbox" id="chkCover" checked><div><b>生成 3:4 高点击封面</b><small>同步输出 1242×1660 PNG 封面图</small></div></label>
         <label class="opt"><input type="checkbox" id="chkScore" checked><div><b>6 维度客观打分</b><small>纯画面与音轨实测打分（支持赛马排行）</small></div></label>
+        <label class="opt"><input type="checkbox" id="chkTrim"><div><b>自动剪除静音 / 气口</b><small>口播原片预处理（零依赖 FFmpeg）</small></div></label>
+        <label class="opt"><input type="checkbox" id="chkShots"><div><b>自动拆镜高分筛选</b><small>按清晰度/曝光/动态输出 top_shots.json</small></div></label>
         <label class="opt auto"><input type="checkbox" id="chkRandom"><div><b>自动随机模板与配色（跨条去重）</b><small>赛马出多条时自动分配不重复组合</small></div></label>
 
         <div class="row2" style="margin-top:10px">
@@ -578,6 +586,8 @@ async function submitJob(){
       remotion:$('#chkRemotion').checked,
       cover_3x4:$('#chkCover').checked,
       score:$('#chkScore').checked,
+      trim_silence:$('#chkTrim').checked,
+      smart_shots:$('#chkShots').checked,
       auto_random:$('#chkRandom').checked,
       style:$('#selStyle').value,
       accent:$('#selAccent').value,

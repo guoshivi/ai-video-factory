@@ -406,6 +406,8 @@ def main() -> int:
     ap.add_argument("--cover-3x4", action="store_true", help="Render 1242x1660 SentenceCover3x4 PNG")
     ap.add_argument("--ducking", action="store_true", help="Sidechain-duck BGM against voice envelope")
     ap.add_argument("--score", action="store_true", help="Run 6-dimension 100-pt commercial scorer")
+    ap.add_argument("--trim-silence", action="store_true", help="Auto-trim dead air/long pauses before rendering")
+    ap.add_argument("--smart-shots", action="store_true", help="Score best shot segments into top_shots.json")
     ap.add_argument("--keep-stage", action="store_true", help="Keep staged files under remotion-studio/public/bridge/")
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--timeout", type=int, default=900)
@@ -437,6 +439,8 @@ def main() -> int:
             "cover_3x4": bool(args.cover_3x4),
             "ducking": bool(args.ducking),
             "score": bool(args.score),
+            "trim_silence": bool(args.trim_silence),
+            "smart_shots": bool(args.smart_shots),
         },
         "outputs": {},
         "errors": {},
@@ -468,6 +472,30 @@ def main() -> int:
     rel_prefix = f"bridge/{tag}"
 
     try:
+        # 0) Optional zero-dependency preprocessing (trim silence / smart shot picker)
+        if (args.trim_silence or args.smart_shots) and final_mp4 and final_mp4.is_file():
+            sys.path.insert(0, str(REPO_ROOT / "scripts"))
+            import preprocess_tools as _pt
+
+            if args.trim_silence:
+                try:
+                    trimmed_mp4 = out_dir / "trimmed_input.mp4"
+                    t_info = _pt.trim_silence(final_mp4, trimmed_mp4, ffmpeg_dir=args.ffmpeg_dir or "")
+                    result["outputs"]["trim_silence"] = {"path": str(trimmed_mp4), **t_info}
+                    if t_info.get("trimmed") and trimmed_mp4.is_file():
+                        final_mp4 = trimmed_mp4
+                except Exception as e:
+                    result["errors"]["trim_silence"] = str(e)
+
+            if args.smart_shots:
+                try:
+                    shots_info = _pt.smart_shots(final_mp4, top_n=6, ffmpeg_dir=args.ffmpeg_dir or "")
+                    shots_json = out_dir / "top_shots.json"
+                    shots_json.write_text(json.dumps(shots_info, ensure_ascii=False, indent=2), encoding="utf-8")
+                    result["outputs"]["smart_shots"] = {"path": str(shots_json), "shot_count": len(shots_info.get("shots") or [])}
+                except Exception as e:
+                    result["errors"]["smart_shots"] = str(e)
+
         # 1) Render Remotion SentenceReel
         remotion_mp4: Optional[Path] = None
         if args.remotion:
