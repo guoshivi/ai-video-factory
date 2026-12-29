@@ -8,8 +8,11 @@ from __future__ import annotations
 
 import random
 import subprocess
+import wave
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+import numpy as np
 
 HOOK_MODULES = ("kinetic_slam", "split_compare", "magazine_flash", "editorial_banner")
 PROOF_MODULES = ("chalk_circle", "loupe_magnifier", "radar_scan", "glass_spec_rows")
@@ -18,6 +21,85 @@ COLOR_MODULES = ("carousel_3d", "fan_wall_3d", "runway_strips_3d", "lookbook_2x2
 CTA_MODULES = ("glass_arrow_cta", "floating_review_cards", "countdown_poster_cta", "glass_outro_card")
 TRANSITION_PACKS = ("editorial_wipe", "dynamic_flip", "clock_cinema")
 ARCS = ("classic", "spec_first")
+
+# Proven S-grade recipe (90.4/100 on real Buyin fashion showcase reels)
+SGRADE_RECIPES: Dict[str, Dict[str, str]] = {
+    "sgrade_obsidian_video": {
+        "presetName": "黑金画册 S级高视频版",
+        "arc": "spec_first",
+        "hookModule": "magazine_flash",
+        "proofModule": "radar_scan",
+        "specModule": "polaroid_paper",
+        "color3dModule": "lookbook_2x2",
+        "ctaModule": "floating_review_cards",
+        "accentKey": "obsidian_gold",
+        "transitionPack": "dynamic_flip",
+    },
+}
+
+_REQUIRED_SFX = (
+    "audio_archetypes/sfx/sfx_kick.wav",
+    "audio_archetypes/sfx/sfx_marker.wav",
+    "audio_archetypes/sfx/sfx_shimmer.wav",
+    "audio_product/sfx_shutter.wav",
+    "audio_product/sfx_whoosh.wav",
+)
+
+
+def _write_stereo_wav(path: Path, mono: np.ndarray, sr: int = 48000) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pcm = (np.clip(mono, -1.0, 1.0) * 32767.0).astype(np.int16)
+    stereo = np.column_stack([pcm, pcm]).reshape(-1)
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(stereo.tobytes())
+
+
+def ensure_fusion_sfx(public_dir: Path, sr: int = 48000) -> List[str]:
+    """Generate clean fallback SFX WAVs if gitignored files are missing on a fresh clone.
+
+    Existing user-supplied WAVs are never overwritten.
+    """
+    created: List[str] = []
+    rng = np.random.default_rng(2026)
+
+    for rel in _REQUIRED_SFX:
+        dst = public_dir / rel
+        if dst.is_file() and dst.stat().st_size > 100:
+            continue
+        if rel.endswith("sfx_kick.wav"):
+            t = np.linspace(0, 0.28, int(sr * 0.28), endpoint=False)
+            freq = 140.0 * np.exp(-t * 14.0) + 42.0
+            sig = np.sin(2 * np.pi * np.cumsum(freq) / sr) * np.exp(-t * 11.0) * 0.72
+        elif rel.endswith("sfx_marker.wav"):
+            t = np.linspace(0, 0.42, int(sr * 0.42), endpoint=False)
+            sig = (np.sin(2 * np.pi * 880 * t) * 0.5 + np.sin(2 * np.pi * 1320 * t) * 0.3) * np.exp(-t * 9.0) * 0.38
+        elif rel.endswith("sfx_shimmer.wav"):
+            t = np.linspace(0, 0.55, int(sr * 0.55), endpoint=False)
+            env = np.sin(np.pi * t / 0.55) ** 1.4
+            sig = (
+                np.sin(2 * np.pi * 1760 * t)
+                + 0.6 * np.sin(2 * np.pi * 2349 * t)
+                + 0.4 * np.sin(2 * np.pi * 3136 * t)
+            ) * env * 0.16
+        elif rel.endswith("sfx_shutter.wav"):
+            t = np.linspace(0, 0.20, int(sr * 0.20), endpoint=False)
+            noise = rng.standard_normal(len(t)).astype(np.float32)
+            env = np.exp(-t * 38.0) + 0.4 * np.exp(-((t - 0.045) ** 2) / 0.00018)
+            sig = noise * env * 0.32
+        else:  # sfx_whoosh.wav
+            t = np.linspace(0, 0.45, int(sr * 0.45), endpoint=False)
+            noise = rng.standard_normal(len(t)).astype(np.float32)
+            kernel = np.hanning(31)
+            kernel /= kernel.sum()
+            smooth = np.convolve(noise, kernel, mode="same")
+            env = np.sin(np.pi * t / 0.45) ** 1.8
+            sig = smooth * env * 0.85
+        _write_stereo_wav(dst, sig.astype(np.float32), sr=sr)
+        created.append(rel)
+    return created
 
 
 def extract_frame(ffmpeg: str, video: Path, dst: Path, sec: float, env: Dict[str, str]) -> None:
@@ -117,6 +199,7 @@ def build_fusion_props(
     v0 = _pick(rel_video_files, 0)
     v1 = _pick(rel_video_files, 1, v0)
     v2 = _pick(rel_video_files, 2, v0)
+    v_outro = rel_video_files[-1] if len(rel_video_files) >= 4 else v2
 
     config: Dict[str, Any] = {
         "projectId": "bridge-fusion",
@@ -228,7 +311,7 @@ def build_fusion_props(
             {
                 "id": "F05",
                 "kind": "hybrid_trust_cta",
-                "videoFile": v2,
+                "videoFile": v_outro,
                 "videoStartSec": 0,
                 "playbackRate": 0.96,
                 "trustTitle": "真实口碑 · 综合要点",

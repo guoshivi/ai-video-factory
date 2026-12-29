@@ -654,6 +654,10 @@ def main() -> int:
                     sys.path.insert(0, str(REPO_ROOT / "scripts"))
                     import fusion_adapter as _fa
 
+                    sfx_created = _fa.ensure_fusion_sfx(PUBLIC_DIR)
+                    if sfx_created:
+                        print(f"[fusion] auto-generated fallback SFX: {sfx_created}", file=sys.stderr, flush=True)
+
                     rel_imgs: List[str] = []
                     base_vid = final_mp4 if (final_mp4 and final_mp4.is_file()) else None
                     if base_vid:
