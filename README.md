@@ -126,6 +126,21 @@ ai-video-factory/
 - [ ] **剪映草稿导出**：渲染无字幕底片 + 自动生成可编辑的剪映专业版多轨草稿
 - [ ] **出海多语言一键裂变**：同一工程自动切换英/日/西语神经配音与字幕
 
+## 与 `autovvvideo` 联动（可选）
+
+本仓库可完全独立运行，也可作为 [guoshivi/autovvvideo](https://github.com/guoshivi/autovvvideo) 的可选高级包装与质检后端：
+
+- **`SentenceReel` + `SentenceCover3x4`**：通用 N 句 prop 驱动组件，支持 **20 套视觉风格 × 20 套商业配色（400 种组合）**（`FUSION_ACCENTS` 亦同步扩充至 20 套），通过 `--props` 注入不覆盖仓库示例配置。
+- **`scripts/bridge_from_autovvvideo.py`**：跨平台桥接脚本，既可被 `autovvvideo` 的「工坊」勾选面板自动调用，也可独立运行（支持 `--remotion` / `--cover-3x4` / `--ducking` / `--score` 四个独立开关）：
+
+```bash
+# 例：单独给任意已有成片生成 3:4 封面 + 6 维度自动打分
+python scripts/bridge_from_autovvvideo.py --video input.mp4 --cover-3x4 --score
+
+# 例：对接运行中的 autovvvideo 本地服务
+python scripts/bridge_from_autovvvideo.py --api http://127.0.0.1:8765 --job-id <jid> --product-id <pid> --remotion --cover-3x4 --ducking --score
+```
+
 ## License
 
 [MIT](LICENSE)

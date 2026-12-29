@@ -229,7 +229,11 @@ def score_video(mp4: Path, profile_key: str) -> Dict[str, Any]:
     prof = ENGINE_PROFILES[profile_key]
     meta = probe_video(mp4)
     vis = analyze_visual_dynamics(mp4, meta["duration"])
-    aud = analyze_audio_rms(mp4)
+    aud = (
+        analyze_audio_rms(mp4)
+        if meta.get("has_audio")
+        else {"rms_db": -99.0, "peak_db": -99.0, "silence_ratio": 1.0}
+    )
 
     # 1. Hook Stopping Power (20 pts)
     hook_motion_pts = min(9.0, (vis["hook_motion_0_3s"] / 14.0) * 9.0)

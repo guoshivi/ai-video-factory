@@ -11,6 +11,13 @@ import { NativeUGCReel } from "./archetypes/NativeUGCReel";
 import { Showcase3DReel } from "./archetypes/Showcase3DReel";
 import { FusionMasterReel } from "./archetypes/FusionMasterReel";
 import { AgentFlowReel } from "./agent-ui/AgentFlowReel";
+import {
+  DEFAULT_SENTENCE_COVER_PROPS,
+  DEFAULT_SENTENCE_REEL_PROPS,
+  SentenceCover3x4,
+  SentenceReel,
+  SentenceReelProps,
+} from "./SentenceReel";
 import showcaseData from "./generated_timeline.json";
 import reelData from "./reel_timeline.json";
 import cinemaData from "./cinema_timeline.json";
@@ -30,6 +37,39 @@ const fusionTimeline = fusionTimelineRaw as any;
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="SentenceReel"
+        component={SentenceReel as unknown as React.FC<Record<string, unknown>>}
+        durationInFrames={90}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={DEFAULT_SENTENCE_REEL_PROPS as unknown as Record<string, unknown>}
+        calculateMetadata={({ props }) => {
+          const p = props as unknown as SentenceReelProps;
+          const beats = Array.isArray(p.beats) && p.beats.length ? p.beats : DEFAULT_SENTENCE_REEL_PROPS.beats;
+          const tf = Math.max(0, Math.min(18, Number(p.transitionFrames ?? 8)));
+          let total = 0;
+          beats.forEach((b, i) => {
+            const dur = Math.max(1, Number(b.durationInFrames || 90));
+            const overlap = i < beats.length - 1 ? Math.min(tf, Math.max(0, Math.floor(dur / 3))) : 0;
+            total += dur - overlap;
+          });
+          return {
+            durationInFrames: Math.max(1, total),
+            fps: Number(p.fps || 30),
+            width: Number(p.width || 1080),
+            height: Number(p.height || 1920),
+          };
+        }}
+      />
+      <Still
+        id="SentenceCover3x4"
+        component={SentenceCover3x4 as unknown as React.FC<Record<string, unknown>>}
+        width={1242}
+        height={1660}
+        defaultProps={DEFAULT_SENTENCE_COVER_PROPS as unknown as Record<string, unknown>}
+      />
       <Composition
         id="AgentFlowReel"
         component={AgentFlowReel}
