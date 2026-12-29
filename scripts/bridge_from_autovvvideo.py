@@ -20,6 +20,7 @@ import argparse
 import hashlib
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -396,8 +397,11 @@ def main() -> int:
     ap.add_argument("--brand-tag", type=str, default="实拍精选", help="Top masthead tag")
     ap.add_argument("--out-dir", type=str, default=str(DEFAULT_OUT), help="Output directory")
     ap.add_argument("--ffmpeg-dir", type=str, default="", help="Directory containing ffmpeg/ffprobe")
-    ap.add_argument("--style", choices=STYLE_CHOICES, default="editorial")
-    ap.add_argument("--accent", choices=ACCENT_CHOICES, default="champagne_gold")
+    ap.add_argument("--style", choices=("auto",) + STYLE_CHOICES, default="editorial")
+    ap.add_argument("--accent", choices=("auto",) + ACCENT_CHOICES, default="champagne_gold")
+    ap.add_argument("--transition-frames", type=int, default=TRANSITION_FRAMES, help="Transition duration in frames (0-18)")
+    ap.add_argument("--ducking-floor", type=float, default=0.28, help="BGM floor gain during speech (0.05-0.90)")
+    ap.add_argument("--seed", type=str, default="", help="Optional deterministic random seed when style/accent is auto")
     ap.add_argument("--remotion", action="store_true", help="Render SentenceReel MP4 via Remotion 4")
     ap.add_argument("--cover-3x4", action="store_true", help="Render 1242x1660 SentenceCover3x4 PNG")
     ap.add_argument("--ducking", action="store_true", help="Sidechain-duck BGM against voice envelope")
@@ -414,10 +418,20 @@ def main() -> int:
     ffprobe = _find_tool("ffprobe", args.ffmpeg_dir or None)
     npx = _find_npx()
 
+    rng = random.Random(args.seed) if args.seed else random.Random()
+    chosen_style = rng.choice(STYLE_CHOICES) if args.style == "auto" else args.style
+    chosen_accent = rng.choice(ACCENT_CHOICES) if args.accent == "auto" else args.accent
+    transition_frames = max(0, min(18, int(args.transition_frames)))
+    ducking_floor = max(0.05, min(0.90, float(args.ducking_floor)))
+
     result: Dict[str, Any] = {
         "ok": True,
-        "style": args.style,
-        "accent": args.accent,
+        "style": chosen_style,
+        "accent": chosen_accent,
+        "requested_style": args.style,
+        "requested_accent": args.accent,
+        "transition_frames": transition_frames,
+        "ducking_floor": ducking_floor,
         "flags": {
             "remotion": bool(args.remotion),
             "cover_3x4": bool(args.cover_3x4),
@@ -566,7 +580,7 @@ def main() -> int:
                 if bgm_path_raw and settings.get("bgm") and Path(bgm_path_raw).is_file():
                     bgm_raw = stage_dir / "bgm_raw.wav"
                     total_frames = sum(
-                        b["durationInFrames"] - (min(TRANSITION_FRAMES, b["durationInFrames"] // 3) if idx < len(beats) - 1 else 0)
+                        b["durationInFrames"] - (min(transition_frames, b["durationInFrames"] // 3) if idx < len(beats) - 1 else 0)
                         for idx, b in enumerate(beats)
                     )
                     total_sec = max(1.0, total_frames / float(FPS_DEFAULT))
@@ -597,7 +611,7 @@ def main() -> int:
                             raw_b = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
                             bgm_st = raw_b.reshape(-1, 2)
                         voice_full = np.concatenate(voice_concat)
-                        ducked = sidechain_duck(voice_full, bgm_st, sr=SR_OUT, floor=0.28)
+                        ducked = sidechain_duck(voice_full, bgm_st, sr=SR_OUT, floor=ducking_floor)
                         bgm_final = stage_dir / "bgm_ducked.wav"
                         _write_wav_stereo_48k(bgm_final, ducked, sr=SR_OUT)
                         rel_bgm = f"{rel_prefix}/bgm_ducked.wav"
@@ -607,9 +621,9 @@ def main() -> int:
                 props = {
                     "brandTag": args.brand_tag,
                     "title": title,
-                    "style": args.style,
-                    "accentKey": args.accent,
-                    "transitionFrames": TRANSITION_FRAMES,
+                    "style": chosen_style,
+                    "accentKey": chosen_accent,
+                    "transitionFrames": transition_frames,
                     "fps": FPS_DEFAULT,
                     "width": width,
                     "height": height,
@@ -620,7 +634,7 @@ def main() -> int:
                 props_file = out_dir / "sentence_props.json"
                 props_file.write_text(json.dumps(props, ensure_ascii=False, indent=2), encoding="utf-8")
 
-                remotion_mp4 = out_dir / f"remotion_{args.style}.mp4"
+                remotion_mp4 = out_dir / f"remotion_{chosen_style}.mp4"
                 _run(
                     [
                         npx,
@@ -642,8 +656,8 @@ def main() -> int:
                     "path": str(remotion_mp4),
                     "bytes": remotion_mp4.stat().st_size,
                     "sha256": _sha256_file(remotion_mp4),
-                    "style": args.style,
-                    "accent": args.accent,
+                    "style": chosen_style,
+                    "accent": chosen_accent,
                     "ducked": bool(args.ducking and rel_bgm.endswith("bgm_ducked.wav")),
                 }
             except Exception as e:
@@ -669,7 +683,7 @@ def main() -> int:
                     "headlineLine1": h1,
                     "headlineLine2": h2,
                     "subline": sub,
-                    "accentKey": args.accent,
+                    "accentKey": chosen_accent,
                 }
                 cover_props_file = out_dir / "cover_props.json"
                 cover_props_file.write_text(json.dumps(cover_props, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -705,7 +719,7 @@ def main() -> int:
                 target_mp4 = remotion_mp4 if (remotion_mp4 and remotion_mp4.is_file()) else final_mp4
                 if not target_mp4 or not target_mp4.is_file():
                     raise FileNotFoundError("No video file available to score")
-                profile = "v06_fast_cut" if args.style == "fast_cut" else "v05_product_card"
+                profile = "v06_fast_cut" if chosen_style == "fast_cut" else "v05_product_card"
                 score_json = out_dir / "score.json"
                 _run(
                     [
