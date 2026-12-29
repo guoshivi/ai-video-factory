@@ -397,6 +397,7 @@ def main() -> int:
     ap.add_argument("--brand-tag", type=str, default="实拍精选", help="Top masthead tag")
     ap.add_argument("--out-dir", type=str, default=str(DEFAULT_OUT), help="Output directory")
     ap.add_argument("--ffmpeg-dir", type=str, default="", help="Directory containing ffmpeg/ffprobe")
+    ap.add_argument("--template", choices=("sentence", "fusion"), default="sentence", help="sentence (20 N-sentence styles) or fusion (5-act 3D flagship)")
     ap.add_argument("--style", choices=("auto",) + STYLE_CHOICES, default="editorial")
     ap.add_argument("--accent", choices=("auto",) + ACCENT_CHOICES, default="champagne_gold")
     ap.add_argument("--transition-frames", type=int, default=TRANSITION_FRAMES, help="Transition duration in frames (0-18)")
@@ -408,6 +409,7 @@ def main() -> int:
     ap.add_argument("--score", action="store_true", help="Run 6-dimension 100-pt commercial scorer")
     ap.add_argument("--trim-silence", action="store_true", help="Auto-trim dead air/long pauses before rendering")
     ap.add_argument("--smart-shots", action="store_true", help="Score best shot segments into top_shots.json")
+    ap.add_argument("--jianying-draft", action="store_true", help="Export Jianying handoff pack (jy14-headless-plan/v1 + SRT)")
     ap.add_argument("--keep-stage", action="store_true", help="Keep staged files under remotion-studio/public/bridge/")
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--timeout", type=int, default=900)
@@ -428,6 +430,7 @@ def main() -> int:
 
     result: Dict[str, Any] = {
         "ok": True,
+        "template": args.template,
         "style": chosen_style,
         "accent": chosen_accent,
         "requested_style": args.style,
@@ -441,6 +444,7 @@ def main() -> int:
             "score": bool(args.score),
             "trim_silence": bool(args.trim_silence),
             "smart_shots": bool(args.smart_shots),
+            "jianying_draft": bool(args.jianying_draft),
         },
         "outputs": {},
         "errors": {},
@@ -646,48 +650,109 @@ def main() -> int:
                     else:
                         rel_bgm = f"{rel_prefix}/bgm_raw.wav"
 
-                props = {
-                    "brandTag": args.brand_tag,
-                    "title": title,
-                    "style": chosen_style,
-                    "accentKey": chosen_accent,
-                    "transitionFrames": transition_frames,
-                    "fps": FPS_DEFAULT,
-                    "width": width,
-                    "height": height,
-                    "bgmFile": rel_bgm or None,
-                    "bgmVolume": 1.0,
-                    "beats": beats,
-                }
-                props_file = out_dir / "sentence_props.json"
-                props_file.write_text(json.dumps(props, ensure_ascii=False, indent=2), encoding="utf-8")
+                if args.template == "fusion":
+                    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+                    import fusion_adapter as _fa
 
-                remotion_mp4 = out_dir / f"remotion_{chosen_style}.mp4"
-                _run(
-                    [
-                        npx,
-                        "remotion",
-                        "render",
-                        "src/index.ts",
-                        "SentenceReel",
-                        str(remotion_mp4),
-                        f"--props={props_file}",
-                        "--codec=h264",
-                        "--crf=19",
-                        f"--concurrency={max(1, args.concurrency)}",
-                    ],
-                    cwd=STUDIO_DIR,
-                    env=env,
-                    timeout=args.timeout,
-                )
-                result["outputs"]["video"] = {
-                    "path": str(remotion_mp4),
-                    "bytes": remotion_mp4.stat().st_size,
-                    "sha256": _sha256_file(remotion_mp4),
-                    "style": chosen_style,
-                    "accent": chosen_accent,
-                    "ducked": bool(args.ducking and rel_bgm.endswith("bgm_ducked.wav")),
-                }
+                    rel_imgs: List[str] = []
+                    base_vid = final_mp4 if (final_mp4 and final_mp4.is_file()) else None
+                    if base_vid:
+                        vdur = max(1.0, _probe_duration(ffprobe, base_vid, env))
+                        for k, frac in enumerate((0.12, 0.35, 0.62, 0.84)):
+                            img_dst = stage_dir / f"fusion_img_{k}.jpg"
+                            _fa.extract_frame(ffmpeg, base_vid, img_dst, vdur * frac, env)
+                            rel_imgs.append(f"{rel_prefix}/fusion_img_{k}.jpg")
+                    fusion_props = _fa.build_fusion_props(
+                        title=title,
+                        brand_tag=args.brand_tag,
+                        lines=lines or [b["text"] for b in beats],
+                        rel_video_files=[b["videoFile"] for b in beats if b.get("videoFile")],
+                        rel_audio_files=[b["audioFile"] or "" for b in beats],
+                        rel_images=rel_imgs,
+                        durations_sec=[b["durationInFrames"] / float(FPS_DEFAULT) for b in beats],
+                        rel_bgm=rel_bgm or "",
+                        accent_key=chosen_accent,
+                        transition_frames=transition_frames,
+                        fps=FPS_DEFAULT,
+                        width=width,
+                        height=height,
+                        seed_str=args.seed,
+                    )
+                    props_file = out_dir / "fusion_props.json"
+                    props_file.write_text(json.dumps(fusion_props, ensure_ascii=False, indent=2), encoding="utf-8")
+                    remotion_mp4 = out_dir / f"remotion_fusion_{chosen_accent}.mp4"
+                    _run(
+                        [
+                            npx,
+                            "remotion",
+                            "render",
+                            "src/index.ts",
+                            "FusionMasterReel",
+                            str(remotion_mp4),
+                            f"--props={props_file}",
+                            "--codec=h264",
+                            "--crf=19",
+                            f"--concurrency={max(1, args.concurrency)}",
+                            "--gl=angle",
+                        ],
+                        cwd=STUDIO_DIR,
+                        env=env,
+                        timeout=args.timeout,
+                    )
+                    result["fusion_recipe"] = fusion_props["recipe"]
+                    result["outputs"]["video"] = {
+                        "path": str(remotion_mp4),
+                        "bytes": remotion_mp4.stat().st_size,
+                        "sha256": _sha256_file(remotion_mp4),
+                        "template": "fusion",
+                        "style": "fusion",
+                        "accent": chosen_accent,
+                        "ducked": bool(args.ducking and rel_bgm.endswith("bgm_ducked.wav")),
+                    }
+                else:
+                    props = {
+                        "brandTag": args.brand_tag,
+                        "title": title,
+                        "style": chosen_style,
+                        "accentKey": chosen_accent,
+                        "transitionFrames": transition_frames,
+                        "fps": FPS_DEFAULT,
+                        "width": width,
+                        "height": height,
+                        "bgmFile": rel_bgm or None,
+                        "bgmVolume": 1.0,
+                        "beats": beats,
+                    }
+                    props_file = out_dir / "sentence_props.json"
+                    props_file.write_text(json.dumps(props, ensure_ascii=False, indent=2), encoding="utf-8")
+
+                    remotion_mp4 = out_dir / f"remotion_{chosen_style}.mp4"
+                    _run(
+                        [
+                            npx,
+                            "remotion",
+                            "render",
+                            "src/index.ts",
+                            "SentenceReel",
+                            str(remotion_mp4),
+                            f"--props={props_file}",
+                            "--codec=h264",
+                            "--crf=19",
+                            f"--concurrency={max(1, args.concurrency)}",
+                        ],
+                        cwd=STUDIO_DIR,
+                        env=env,
+                        timeout=args.timeout,
+                    )
+                    result["outputs"]["video"] = {
+                        "path": str(remotion_mp4),
+                        "bytes": remotion_mp4.stat().st_size,
+                        "sha256": _sha256_file(remotion_mp4),
+                        "template": "sentence",
+                        "style": chosen_style,
+                        "accent": chosen_accent,
+                        "ducked": bool(args.ducking and rel_bgm.endswith("bgm_ducked.wav")),
+                    }
             except Exception as e:
                 result["errors"]["remotion"] = str(e)
 
@@ -777,6 +842,42 @@ def main() -> int:
                 }
             except Exception as e:
                 result["errors"]["score"] = str(e)
+
+        # 4) Export cross-platform Jianying Pro handoff pack (`jy14-headless-plan/v1` + SRT)
+        if args.jianying_draft:
+            try:
+                sys.path.insert(0, str(REPO_ROOT / "scripts"))
+                import jianying_export as _jy
+
+                jy_beats: List[Dict[str, Any]] = []
+                if timeline:
+                    for i, tl in enumerate(timeline):
+                        sources = tl.get("sources") or []
+                        src0 = sources[0] if sources and isinstance(sources[0], dict) else {}
+                        s_raw = src0.get("path") or tl.get("source") or tl.get("file") or ""
+                        s_start = float(src0.get("start") if src0.get("start") is not None else 0.0)
+                        st_s = float(tl.get("start") or 0.0)
+                        en_s = float(tl.get("end") or (st_s + 3.0))
+                        jy_beats.append({
+                            "abs_video": str(s_raw) if s_raw else (str(final_mp4) if final_mp4 else ""),
+                            "source_start_sec": s_start if s_raw else st_s,
+                            "duration_sec": max(0.3, en_s - st_s),
+                            "text": lines[i] if i < len(lines) else str(tl.get("text") or ""),
+                        })
+                dur_fb = _probe_duration(ffprobe, final_mp4, env) if (final_mp4 and final_mp4.is_file()) else 0.0
+                jy_info = _jy.export_jianying_handoff(
+                    out_dir=out_dir / "jianying_draft",
+                    name=title or "video-studio",
+                    width=width,
+                    height=height,
+                    fps=FPS_DEFAULT,
+                    beats=jy_beats,
+                    fallback_video=final_mp4,
+                    duration_sec=dur_fb,
+                )
+                result["outputs"]["jianying"] = {"path": jy_info["plan_path"], **jy_info}
+            except Exception as e:
+                result["errors"]["jianying_draft"] = str(e)
 
     finally:
         if not args.keep_stage and stage_dir.exists():

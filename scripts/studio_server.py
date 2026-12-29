@@ -173,7 +173,9 @@ class StudioState:
             "score": bool(payload.get("score", True)),
             "trim_silence": bool(payload.get("trim_silence", False)),
             "smart_shots": bool(payload.get("smart_shots", False)),
+            "jianying_draft": bool(payload.get("jianying_draft", False)),
         }
+        template = "fusion" if payload.get("template") == "fusion" else "sentence"
         if not any(flags.values()):
             raise ValueError("请至少勾选一项功能")
 
@@ -227,6 +229,7 @@ class StudioState:
                     "api_product_id": api_product_id,
                     "title": title or (Path(video_path).stem[:16] if video_path else f"联动_{api_job_id[:6]}"),
                     "brand_tag": brand_tag,
+                    "template": template,
                     "style": chosen_style,
                     "style_name": STYLE_NAME.get(chosen_style, chosen_style),
                     "accent": chosen_accent,
@@ -274,6 +277,8 @@ class StudioState:
             str(BRIDGE_SCRIPT),
             "--out-dir",
             str(out_dir),
+            "--template",
+            str(job.get("template") or "sentence"),
             "--style",
             job["style"],
             "--accent",
@@ -303,6 +308,8 @@ class StudioState:
             cmd.append("--trim-silence")
         if job["flags"].get("smart_shots"):
             cmd.append("--smart-shots")
+        if job["flags"].get("jianying_draft"):
+            cmd.append("--jianying-draft")
 
         env = dict(os.environ)
         env["PYTHONIOENCODING"] = "utf-8"
@@ -462,6 +469,9 @@ summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#344054}
         <label class="opt"><input type="checkbox" id="chkScore" checked><div><b>6 维度客观打分</b><small>纯画面与音轨实测打分（支持赛马排行）</small></div></label>
         <label class="opt"><input type="checkbox" id="chkTrim"><div><b>自动剪除静音 / 气口</b><small>口播原片预处理（零依赖 FFmpeg）</small></div></label>
         <label class="opt"><input type="checkbox" id="chkShots"><div><b>自动拆镜高分筛选</b><small>按清晰度/曝光/动态输出 top_shots.json</small></div></label>
+        <label class="opt"><input type="checkbox" id="chkJianying"><div><b>导出剪映交接包</b><small>生成 jy14-headless-plan/v1 + SRT 字幕（兼容 macOS 剪映自动化）</small></div></label>
+
+        <label class="f" style="margin-top:8px">渲染引擎模式<select id="selTemplate"><option value="sentence">SentenceReel · 20 套通用口播风格</option><option value="fusion">FusionMasterReel · 5 幕电商旗舰（3D 展墙 + 放大镜）</option></select></label>
         <label class="opt auto"><input type="checkbox" id="chkRandom"><div><b>自动随机模板与配色（跨条去重）</b><small>赛马出多条时自动分配不重复组合</small></div></label>
 
         <div class="row2" style="margin-top:10px">
@@ -588,6 +598,8 @@ async function submitJob(){
       score:$('#chkScore').checked,
       trim_silence:$('#chkTrim').checked,
       smart_shots:$('#chkShots').checked,
+      jianying_draft:$('#chkJianying').checked,
+      template:$('#selTemplate').value,
       auto_random:$('#chkRandom').checked,
       style:$('#selStyle').value,
       accent:$('#selAccent').value,
@@ -620,6 +632,7 @@ async function refreshJobs(){
       if(hasV){acts.push(`<a href="/api/media/${j.id}/video" target="_blank">▶ 播放成片</a>`);acts.push(`<a href="/api/media/${j.id}/video" download="${j.id}.mp4">下载 MP4</a>`);}
       if(hasC){acts.push(`<a href="/api/media/${j.id}/cover" target="_blank">查看 3:4 封面</a>`);}
       if(sc&&sc.total_score!=null){acts.push(`<a class="score" href="/api/media/${j.id}/score" target="_blank">评分 ${sc.total_score} (${sc.grade||''})</a>`);}
+      if(j.outputs?.jianying?.path){acts.push(`<a href="/api/media/${j.id}/jianying" target="_blank">剪映 plan.json</a>`);}
       const err=j.error?`<div style="color:#b42318;font-size:11.5px;margin-top:4px;word-break:break-all">${j.error.slice(0,220)}</div>`:'';
       return `<div class="job"><div class="jthumb">${thumb}</div><div><div class="jtitle">${j.title}<span class="tag">${j.style_name} × ${j.accent_name}</span><span class="st ${j.status}">${stLabel[j.status]||j.status}</span>${j.batch_total>1?`<span style="font-size:11px;color:#667085">赛马 ${j.batch_index}/${j.batch_total}</span>`:''}</div><div style="font-size:11.5px;color:#667085">角标：${j.brand_tag} · 转场 ${j.transition_frames} 帧 · 任务 #${j.id}</div>${err}<div class="acts">${acts.join('')}</div></div></div>`;
     }).join('');
@@ -720,7 +733,7 @@ def make_handler(state: StudioState):
                 p = Path(meta["path"])
                 if not p.is_file():
                     return self.send_error(404)
-                ctype = {"video": "video/mp4", "cover": "image/png", "score": "application/json; charset=utf-8"}.get(kind, "application/octet-stream")
+                ctype = {"video": "video/mp4", "cover": "image/png", "score": "application/json; charset=utf-8", "jianying": "application/json; charset=utf-8"}.get(kind, "application/octet-stream")
                 return self._send_file(p, ctype)
             self.send_error(404)
 
